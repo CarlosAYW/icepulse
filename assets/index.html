@@ -234,6 +234,84 @@
     .gallery-more { text-align: center; margin-top: 24px; }
     .empty { color: var(--ink-3); padding: 30px 0; }
 
+    /* Model sketch */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 26px;
+      margin-top: 28px;
+      position: relative;
+    }
+    .stage {
+      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 18px 18px 16px; position: relative; display: flex; flex-direction: column; gap: 10px;
+      border-top: 4px solid var(--c, var(--ice));
+    }
+    .stage:not(:last-child)::after {
+      content: ""; position: absolute; right: -22px; top: 50%;
+      width: 18px; height: 18px; transform: translateY(-50%);
+      background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a6aa6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+    }
+    .stage-h { display: flex; align-items: center; gap: 10px; }
+    .stage-n {
+      width: 28px; height: 28px; flex: 0 0 auto; border-radius: 99px; display: grid; place-items: center;
+      background: var(--c, var(--ice)); color: #fff; font-weight: 800; font-size: 13.5px;
+    }
+    .stage h3 { margin: 0; font-size: 16px; line-height: 1.2; }
+    .stage .when { font-size: 12.5px; color: var(--ink-3); margin-top: 1px; }
+    .io { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .io li { font-size: 13.5px; color: var(--ink-2); display: grid; grid-template-columns: 22px 1fr; gap: 6px; line-height: 1.35; }
+    .io li b { color: var(--ink); font-weight: 650; }
+    .eq {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.5;
+      background: #f2f6fa; border: 1px solid var(--line); border-radius: 8px;
+      padding: 8px 10px; color: var(--ink);
+    }
+    .eq .k { color: var(--ice); font-weight: 700; }
+    .eq .m { color: #b4441f; font-weight: 700; }
+    .out {
+      margin-top: auto; font-size: 13px; font-weight: 700; color: var(--c, var(--ice));
+      background: color-mix(in srgb, var(--c, #0a6aa6) 10%, white); border-radius: 8px; padding: 6px 10px;
+    }
+    .layers { display: grid; gap: 4px; }
+    .layer { border-radius: 6px; padding: 6px 9px; font-size: 12.5px; line-height: 1.3; }
+    .layer b { display: block; font-size: 13px; }
+    .layer.s { background: #dff1fc; color: #0b4d78; }
+    .layer.c { background: #9fd3f0; color: #08385a; }
+    .layer.r { background: #3b8fc4; color: #fff; }
+    .loop {
+      margin-top: 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: var(--night); color: #fff; border-radius: var(--radius); padding: 16px 22px;
+    }
+    .loop .eq { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.15); color: #fff; font-size: 14px; }
+    .loop .eq .k { color: #8fd3f5; }
+    .loop .eq .m { color: #ffb38a; }
+    .loop p { margin: 0; font-size: 14px; color: rgba(255,255,255,.8); flex: 1 1 280px; }
+    details.formulas {
+      margin-top: 14px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    details.formulas summary { cursor: pointer; padding: 14px 20px; font-weight: 700; color: var(--ice); list-style: none; }
+    details.formulas summary::-webkit-details-marker { display: none; }
+    details.formulas summary::before { content: "▸ "; }
+    details.formulas[open] summary::before { content: "▾ "; }
+    .ftable { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .ftable th, .ftable td { text-align: left; vertical-align: top; padding: 9px 20px; border-top: 1px solid var(--line); }
+    .ftable th { width: 23%; color: var(--ink); font-weight: 700; }
+    .ftable td { color: var(--ink-2); }
+    .ftable code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; color: var(--ink); background: #f2f6fa; padding: 1px 5px; border-radius: 4px; }
+    @media (max-width: 1020px) {
+      .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage:nth-child(2)::after { display: none; }
+    }
+    @media (max-width: 640px) {
+      .flow { grid-template-columns: 1fr; gap: 28px; }
+      .stage:not(:last-child)::after { display: block; right: auto; left: 50%; top: auto; bottom: -24px; transform: translateX(-50%) rotate(90deg); }
+      .ftable th, .ftable td { display: block; width: 100%; padding: 6px 16px; }
+      .ftable th { padding-top: 12px; }
+      .ftable td { border-top: 0; }
+    }
+
     /* Difference */
     .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
     .compare .col { border-radius: var(--radius); padding: 24px 26px; }
@@ -374,11 +452,100 @@
         <div class="read">
           <div class="chart-frame skeleton" id="readChart"></div>
           <ol class="steps">
-            <li><span class="n">1</span><div><b>Rising line = ice is growing</b><p>Cold hours below freezing, little sun and dry, calm air let the ice build up.</p></div></li>
+            <li><span class="n">1</span><div><b>Rising line = ice is growing</b><p>Hours below freezing let the ice build up – faster in dry and windy air, as long as no sun reaches the route.</p></div></li>
             <li><span class="n">2</span><div><b>Falling line = melt</b><p>Warm air, föhn or direct sun on the route eat into the ice. Sharp drops mean a warm spell.</p></div></li>
             <li><span class="n">3</span><div><b>The right end = today</b><p>The last point is the modeled thickness from today’s run. Compare it with the curve before planning.</p></div></li>
           </ol>
         </div>
+      </div>
+    </section>
+
+    <!-- Model sketch -->
+    <section class="block" id="model">
+      <div class="wrap">
+        <div class="kicker">Under the hood</div>
+        <h2>How the ice thickness is calculated</h2>
+        <p class="sub">For every icefall, the model steps through the season in 10-minute steps, starting on 1 October. Each step takes four stages:</p>
+
+        <div class="flow">
+          <!-- 1 Inputs -->
+          <div class="stage" style="--c:#44546a">
+            <div class="stage-h"><span class="stage-n">1</span><div><h3>Collect the weather</h3><div class="when">every 10 min since 1 Oct</div></div></div>
+            <ul class="io">
+              <li><span>🌡️</span><span><b>Air temperature + humidity</b> from the nearest station (GeoSphere / LWD Tirol)</span></li>
+              <li><span>💨</span><span><b>Wind + global radiation</b> from INCA at the icefall itself</span></li>
+              <li><span>🌫️</span><span><b>Inversion</b> detected from valley vs. mountain stations (Imst, Muttekopf, Maldonkopf)</span></li>
+              <li><span>⛰️</span><span><b>Terrain per route:</b> sun-hours behind the horizon, wall aspect + tilt, wind exposure by direction, cold-air-pool potential</span></li>
+            </ul>
+            <div class="out">→ weather at the station + route profile</div>
+          </div>
+
+          <!-- 2 Temperature at the ice -->
+          <div class="stage" style="--c:#7a4fc0">
+            <div class="stage-h"><span class="stage-n">2</span><div><h3>Move it to the icefall</h3><div class="when">station → route elevation</div></div></div>
+            <div class="eq">
+              T<sub>ice</sub> = T<sub>station</sub> − <span class="k">0.65 K</span>/100 m · Δz<br/>
+              <span style="color:var(--ink-3)">or the measured inversion profile when an inversion is active</span><br/>
+              − <span class="k">cold-air pool</span> (up to 6.5 K)
+            </div>
+            <ul class="io">
+              <li><span>🧊</span><span><b>Freezing degree-hours</b> FDH = how far below 0 °C</span></li>
+              <li><span>💧</span><span><b>Positive degree-hours</b> PDH = how far above 0 °C</span></li>
+            </ul>
+            <div class="out">→ FDH and PDH at the route</div>
+          </div>
+
+          <!-- 3 Growth / melt -->
+          <div class="stage" style="--c:#0a6aa6">
+            <div class="stage-h"><span class="stage-n">3</span><div><h3>Grow and melt</h3><div class="when">per 10-minute step</div></div></div>
+            <div class="eq">
+              <span class="k">Growth</span> = 0.50 mm · FDH<br/>
+              &nbsp;× wind × dry air<br/>
+              &nbsp;× insulation × saturation (max ≈ 0.9 m)
+            </div>
+            <div class="eq">
+              <span class="m">Melt</span> = 0.60 mm · PDH × wind<br/>
+              &nbsp;+ 0.35 mm/MJ · sun absorbed<br/>
+              &nbsp;&nbsp;&nbsp;<span style="color:var(--ink-3)">(only while sun is on the wall, × incidence angle, albedo 0.5)</span><br/>
+              &nbsp;× protection of thick ice × spring factor
+            </div>
+            <div class="out">→ mm of new ice and mm of melt</div>
+          </div>
+
+          <!-- 4 Layers -->
+          <div class="stage" style="--c:#0b4d78">
+            <div class="stage-h"><span class="stage-n">4</span><div><h3>Update the ice layers</h3><div class="when">surface melts first</div></div></div>
+            <div class="layers">
+              <div class="layer s"><b>Surface ice</b>takes most new growth, melts first</div>
+              <div class="layer c"><b>Core ice</b>2–58 % of the growth; melts only with what is left over</div>
+              <div class="layer r"><b>Core reserve</b>protected ice at cold, sheltered routes</div>
+            </div>
+            <div class="out">→ thickness = surface + core</div>
+          </div>
+        </div>
+
+        <div class="loop">
+          <div class="eq">H<sub>next</sub> = H<sub>now</sub> + <span class="k">growth</span> − <span class="m">melt</span></div>
+          <p>144 steps per day – about 30 000 per route over a full season (October to April). The last value is the number you see on the cards, the whole series is the curve.</p>
+        </div>
+
+        <details class="formulas">
+          <summary>Show all factors and parameters</summary>
+          <table class="ftable">
+            <tr><th>Elevation shift</th><td><code>T = T<sub>station</sub> − 0.0065 K/m · Δz</code>. With an active regional inversion the measured gradients of two layers (below / above 1935 m) are used instead.</td></tr>
+            <tr><th>Cold-air pool (CAP)</th><td><code>−6.5 K · CAP difference · confidence · wind · sun · inversion · build-up</code>. Full strength below 1 m/s wind, zero above 2 m/s; weakened by direct radiation (gone at 180 W/m²); 35 % without inversion; builds up with τ = 2.9 h after onset (Rauchöcker et al. 2024). Positive difference: route colder than the station.</td></tr>
+            <tr><th>Wind factor</th><td><code>1 + 0.06 · wind speed (max 15 m/s) · exposure</code>. Exposure 0–9 is looked up for the current wind direction in 5° steps from the terrain around the route. Applies to growth and to warm-air melt.</td></tr>
+            <tr><th>Dry-air factor</th><td><code>1 + 0.25 · (1 − RH/100)</code> on growth.</td></tr>
+            <tr><th>Insulation</th><td><code>exp(−H / 0.20 m)</code>: thick ice grows more slowly.</td></tr>
+            <tr><th>Saturation</th><td>Growth goes smoothly to zero as H approaches 0.90 m (softness 0.15 m).</td></tr>
+            <tr><th>Sun on the wall</th><td>Only between topographic sunrise and sunset of the route. Incidence on the wall (aspect, tilt 45–85° from the terrain) vs. a flat surface, boosted up to 3× · global radiation · (1 − albedo 0.5).</td></tr>
+            <tr><th>Melt protection</th><td>Thick ice loses less: up to 5 % (exposed routes) to 55 % (cold, sheltered routes) less melt, reached at 0.45 m.</td></tr>
+            <tr><th>Spring factor</th><td>Exposed routes melt up to 80 % faster when the 72-hour mean temperature rises from −5 °C to 0 °C.</td></tr>
+            <tr><th>Core ice</th><td>Share of growth goes up with frost and thickness. Melt left over after the surface is gone hits the core at 20–85 %, more with warm air and sun.</td></tr>
+            <tr><th>Retention of a route</th><td>From the structure of each route: height difference to the station, terrain barrier along the flow path and topographic position. Decides core share, melt protection and the reserve.</td></tr>
+            <tr><th>Start values</th><td>16 mm surface ice + 4 mm core (up to 59 mm at cold-retention routes) on 1 October.</td></tr>
+          </table>
+        </details>
       </div>
     </section>
 
