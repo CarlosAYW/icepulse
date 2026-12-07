@@ -10,8 +10,8 @@ terraOptions(progress = 0)
 sf::sf_use_s2(FALSE)
 
 PATH_ICEFALLS <- "data/Koordinaten_Wasserfaelle/eisklettern_links_entries_diff.csv"
-OUT_DIR <- "data/derived/icefall_structure"
-CACHE_DIR <- file.path(OUT_DIR, "cache")
+OUT_DIR <- Sys.getenv("ICEFALL_STRUCTURE_OUT_DIR", "data/derived/icefall_structure")
+CACHE_DIR <- Sys.getenv("ICEFALL_STRUCTURE_CACHE_DIR", file.path(OUT_DIR, "cache"))
 PATH_ANALYSIS <- file.path(OUT_DIR, "icefall_structure_analysis.csv")
 PATH_QA <- file.path(OUT_DIR, "icefall_structure_qa.csv")
 PATH_ROUTES <- file.path(OUT_DIR, "icefall_routes.geojson")
@@ -36,6 +36,19 @@ DEM_SPECS <- list(
     dem_resolution_factor = 1.10,
     coarse_target_res_m = 2,
     final_target_res_m = 0.5,
+    final_corridor_buffer_m = 100,
+    required = FALSE
+  ),
+  # BEV ALS DTM 1 m (EPSG:3035), mosaic of the 3x3 km windows around every Austrian
+  # icefall (scripts/dem_download). Comes after the Oetztal 50 cm DOM, so routes
+  # inside that DOM keep their source; everywhere else in Austria it replaces the 5 m DEMs.
+  list(
+    id = "bev_1m",
+    label = "BEV_ALS_DTM_1m",
+    path = Sys.getenv("ICEFALL_BEV_1M_VRT", "data/DEM/BEV_1m/mosaik/mosaik.vrt"),
+    dem_resolution_factor = 1.05,
+    coarse_target_res_m = 2,
+    final_target_res_m = 1,
     final_corridor_buffer_m = 100,
     required = FALSE
   ),
@@ -337,7 +350,8 @@ choose_dem_for_point <- function(point_ll, dem_catalog) {
   for (entry in dem_catalog) {
     pt_proj <- suppressWarnings(terra::project(point_ll, terra::crs(entry$raster)))
     z <- tryCatch(as.numeric(terra::extract(entry$raster, pt_proj)[1, 2]), error = function(e) NA_real_)
-    if (is.finite(z)) {
+    # Some rasters (e.g. the Oetztal 50 cm DOM) store unflagged 0 as nodata at their edges.
+    if (is.finite(z) && z > 0) {
       return(list(
         spec = entry$spec,
         raster = entry$raster,
@@ -696,7 +710,7 @@ analyze_single_icefall <- function(row, dem_catalog, force_local_cache = FALSE) 
   final_corridor_buffer <- spec_num(dem_choice$spec, "final_corridor_buffer_m", NA_real_)
   if (is.finite(final_target_res) && is.finite(final_corridor_buffer) && final_corridor_buffer > 0) {
     message(
-      "  UID ", base$uid, ": final 50 cm structure pass in ",
+      "  UID ", base$uid, ": final ", final_target_res, " m structure pass in ",
       round(final_corridor_buffer), " m corridor"
     )
     final_bundle <- tryCatch(

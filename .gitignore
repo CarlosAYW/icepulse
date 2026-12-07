@@ -64,3 +64,6 @@ Thumbs.db
 
 # Review cache (tour page details)
 /add_new/_review_cache.json
+
+# BEV 1-m-DTM-Ausschnitte (scripts/dem_download), gross und nur lokal
+/data/DEM/BEV_1m/
