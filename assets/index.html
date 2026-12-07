@@ -100,6 +100,9 @@
     }
     h1 em { font-style: normal; color: #8fd3f5; }
     .lead { font-size: 18px; color: rgba(255,255,255,.84); max-width: 520px; margin: 0 0 26px; }
+    .lead:has(+ .origin) { margin-bottom: 10px; }
+    .origin { font-size: 14px; color: rgba(255,255,255,.7); margin: 0 0 24px; }
+    .origin a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 
     .search { position: relative; max-width: 520px; }
     .search input {
@@ -437,6 +440,7 @@
           <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> <span id="heroUpdate">Daily model run</span></span>
           <h1>How much ice is on your route <em>today?</em></h1>
           <p class="lead">Every day, IcePulse calculates how thick the ice on <b id="heroCount">hundreds of</b> icefalls in and around Tyrol probably is – from weather data, not from reports. Even where nobody has been yet.</p>
+          <p class="origin">🎓 Based on a master thesis at the University of Graz · <a href="https://github.com/CarlosAYW/waterfall-ice-thesis" target="_blank" rel="noopener">about the thesis</a></p>
 
           <div class="search" role="search">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
