@@ -1126,8 +1126,9 @@ if (!SKIP_SITE) {
 }
 
 if (BUILD_MAP) {
-  msg("Refresh map...")
-  run_rscript("scripts/01_build_map.R")
+  # The map is a static page (assets/map.html) that reads icefalls_table.json,
+  # so refreshing the table above is all it needs.
+  msg("Map reads icefalls_table.json; nothing else to build.")
 }
 
 msg("Done. Affected UIDs: ", paste(affected_uids, collapse = ", "))

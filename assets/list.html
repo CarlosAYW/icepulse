@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>IcePulse – All icefalls</title>
+  <link rel="stylesheet" href="assets/explore.css"/>
+  <style>
+    .page { max-width: 1160px; margin: 0 auto; padding: 0 18px 60px; }
+    .head { padding: 30px 0 8px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.02em; line-height: 1.1; }
+    .sub { margin: 6px 0 0; color: var(--ink-2); font-size: 15.5px; }
+
+    .toolbar {
+      position: sticky; top: 56px; z-index: 50; margin: 16px -18px 0; padding: 12px 18px;
+      background: rgba(243,247,251,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      display: grid; gap: 10px;
+    }
+    .row1 { display: grid; grid-template-columns: minmax(0, 1fr) 200px auto; gap: 10px; }
+    .search { position: relative; }
+    .search input { width: 100%; padding-left: 38px; }
+    .search svg { position: absolute; left: 11px; top: 10px; width: 20px; height: 20px; color: var(--ink-3); pointer-events: none; }
+    .row2 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row2 .lbl { font-size: 12.5px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; margin-right: 2px; }
+    .more { display: none; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .more.open { display: grid; }
+    .more .field { width: 100%; }
+    .near { display: flex; gap: 6px; }
+    .near input { flex: 1; min-width: 0; }
+    .summary { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 10px; font-size: 14px; color: var(--ink-2); gap: 10px; flex-wrap: wrap; }
+    .summary b { color: var(--ink); }
+    .linkbtn { border: 0; background: none; color: var(--ice); font-weight: 700; cursor: pointer; padding: 0; font-size: 14px; }
+
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 7px minmax(0, 1fr); overflow: hidden; border: 1px solid transparent;
+    }
+    .card:hover { border-color: var(--ice-2); }
+    .card .bar { width: 7px; }
+    .card .body { padding: 14px 16px 12px; display: grid; gap: 9px; }
+    .card .hd { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .card .nm { font-weight: 750; font-size: 16px; line-height: 1.25; text-decoration: none; }
+    .card .nm:hover { color: var(--ice); }
+    .card .mt { font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+    .card .cm { font-size: 18px; padding: 4px 10px; }
+    .tags { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+    .chart { display: block; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #fff; aspect-ratio: 2.8; }
+    .chart img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .nomodel { font-size: 13px; color: var(--ink-3); background: #f2f5f8; border-radius: 9px; padding: 10px 12px; }
+    .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .acts .btn { min-height: 32px; padding: 4px 11px; font-size: 13.5px; }
+    .showmore { text-align: center; margin-top: 22px; }
+    .empty { text-align: center; padding: 50px 10px; color: var(--ink-3); }
+    body.nocharts .chart { display: none; }
+
+    @media (max-width: 860px) {
+      .cards { grid-template-columns: 1fr; }
+      .row1 { grid-template-columns: 1fr 1fr; }
+      .row1 .search { grid-column: 1 / -1; }
+      .more { grid-template-columns: 1fr 1fr; }
+      .toolbar { top: 56px; }
+    }
+    @media (max-width: 480px) {
+      .more { grid-template-columns: 1fr; }
+      .row2 .lbl { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="IcePulse home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22 L10 22 L13 12 L17 27 L20 17 L22 22 L28 22" fill="none" stroke="#8fd3f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        IcePulse
+      </a>
+      <nav class="nav-links">
+        <a class="keep" href="map.html">Map</a>
+        <a class="keep active" href="list.html">List</a>
+        <a href="index.html#season">This winter</a>
+        <a class="cta" href="add_icefall.html">+ Add icefall</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="head">
+      <div>
+        <h1>All icefalls</h1>
+        <p class="sub" id="sub">Estimated ice today, from the daily model run.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="row1">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="field" id="q" type="search" placeholder="Search name, grade, valley …" autocomplete="off" aria-label="Search icefalls"/>
+        </div>
+        <select class="field" id="sort" aria-label="Sort">
+          <option value="ice">Most ice first</option>
+          <option value="iceAsc">Least ice first</option>
+          <option value="name">Name A–Z</option>
+          <option value="elevDesc">Highest first</option>
+          <option value="elevAsc">Lowest first</option>
+          <option value="sun">Least sun today</option>
+          <option value="dist" disabled>Nearest first</option>
+        </select>
+        <button class="btn" id="moreBtn" aria-expanded="false">⚙︎ More filters</button>
+      </div>
+      <div class="row2" role="group" aria-label="Ice today">
+        <span class="lbl">Ice today</span>
+        <span id="clsChips"></span>
+      </div>
+      <div class="more" id="more">
+        <select class="field" id="elev" aria-label="Elevation">
+          <option value="any">Any elevation</option>
+          <option value="lt1500">below 1500 m</option>
+          <option value="b1520">1500–2000 m</option>
+          <option value="b2025">2000–2500 m</option>
+          <option value="gt2500">above 2500 m</option>
+        </select>
+        <select class="field" id="grade" aria-label="Grade">
+          <option value="any">Any grade</option>
+          <option value="wi23">up to WI3</option>
+          <option value="wi4">WI4</option>
+          <option value="wi5">WI5</option>
+          <option value="wi6">WI6 and harder</option>
+          <option value="mixed">Mixed (M)</option>
+        </select>
+        <select class="field" id="sun" aria-label="Sun today">
+          <option value="any">Sun: any</option>
+          <option value="none">No sun on the ice today</option>
+          <option value="some">Some sun today</option>
+        </select>
+        <div class="near">
+          <input class="field" id="place" placeholder="Near a place, e.g. Imst" aria-label="Near a place"/>
+          <select class="field" id="radius" aria-label="Radius" style="width:86px">
+            <option value="10">10 km</option>
+            <option value="25" selected>25 km</option>
+            <option value="50">50 km</option>
+          </select>
+          <button class="btn" id="geo" title="Near my position" aria-label="Near my position">📍</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <span id="summary">Loading …</span>
+      <span>
+        <label style="font-size:13.5px;cursor:pointer"><input type="checkbox" id="charts" checked/> show charts</label>
+        &nbsp; <button class="linkbtn" id="reset" hidden>Reset filters</button>
+      </span>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="showmore"><button class="btn" id="showMore" hidden>Show more</button></div>
+  </main>
+
+  <script src="assets/explore.js"></script>
+  <script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const { esc, cmHtml, metaLine, sunHtml, COLORS, CLASSES } = IP;
+    const PAGE = 24;
+    let rows = [], view = [], shown = PAGE;
+    const allCls = CLASSES.map((c) => c.key);
+    const state = { q: "", cls: new Set(allCls), elev: "any", grade: "any", sun: "any", sort: "ice", center: null, centerLabel: "", radius: 25 };
+
+    // class chips = legend + filter
+    $("clsChips").innerHTML = CLASSES.map((c) => `<button class="chip cls" data-cls="${c.key}" aria-pressed="true"><span class="dot" style="background:${COLORS[c.key]}"></span>${esc(c.label)}</button>`).join(" ");
+    document.querySelectorAll("[data-cls]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.cls;
+      // first click on a full set selects only this class; afterwards it toggles
+      if (state.cls.size === allCls.length) state.cls = new Set([k]);
+      else if (state.cls.has(k)) state.cls.delete(k); else state.cls.add(k);
+      if (state.cls.size === 0) state.cls = new Set(allCls);
+      syncChips(); update();
+    }));
+    function syncChips() { document.querySelectorAll("[data-cls]").forEach((b) => b.setAttribute("aria-pressed", String(state.cls.has(b.dataset.cls)))); }
+
+    function passes(r) {
+      if (state.q && !state.q.split(/\s+/).every((p) => r._search.includes(p))) return false;
+      if (!state.cls.has(r._cls)) return false;
+      if (!IP.ELEV[state.elev](r)) return false;
+      if (!IP.GRADES[state.grade](r)) return false;
+      if (state.sun === "none" && !(r._sun <= 0.01)) return false;
+      if (state.sun === "some" && !(r._sun > 0.01)) return false;
+      if (state.center && !(r._dist <= state.radius)) return false;
+      return true;
+    }
+    const SORT = {
+      ice: (a, b) => (isFinite(b._t) ? b._t : -1) - (isFinite(a._t) ? a._t : -1),
+      iceAsc: (a, b) => (isFinite(a._t) ? a._t : 99) - (isFinite(b._t) ? b._t : 99),
+      name: (a, b) => a._name.localeCompare(b._name, "de"),
+      elevDesc: (a, b) => (b._e || 0) - (a._e || 0),
+      elevAsc: (a, b) => (a._e || 9e9) - (b._e || 9e9),
+      sun: (a, b) => (isFinite(a._sun) ? a._sun : 99) - (isFinite(b._sun) ? b._sun : 99) || SORT.ice(a, b),
+      dist: (a, b) => (isFinite(a._dist) ? a._dist : 9e9) - (isFinite(b._dist) ? b._dist : 9e9)
+    };
+
+    function update(keepPage) {
+      if (!keepPage) shown = PAGE;
+      if (state.center) for (const r of rows) r._dist = isFinite(r._lat) ? IP.haversineKm(state.center[0], state.center[1], r._lat, r._lon) : NaN;
+      view = rows.filter(passes).sort(SORT[state.sort] || SORT.ice);
+      const filtered = state.q || state.cls.size !== allCls.length || state.elev !== "any" || state.grade !== "any" || state.sun !== "any" || state.center;
+      $("reset").hidden = !filtered;
+      $("summary").innerHTML = `<b>${view.length}</b> of ${rows.length} icefalls` + (state.center ? ` within ${state.radius} km of ${esc(state.centerLabel)}` : "");
+      render();
+    }
+
+    function card(r) {
+      const modeled = r._cls !== "none";
+      const dist = state.center && isFinite(r._dist) ? `<span>📏 ${r._dist.toFixed(1)} km</span>` : "";
+      return `<article class="card">
+        <span class="bar bar-${r._cls}"></span>
+        <div class="body">
+          <div class="hd">
+            <div><a class="nm" href="${esc(r._detail)}">${esc(r._name)}</a><div class="mt">${metaLine(r)}</div></div>
+            ${cmHtml(r._t)}
+          </div>
+          <div class="tags">${sunHtml(r)}${dist}<span class="photo" data-uid="${r.uid}"></span></div>
+          ${modeled
+            ? `<a class="chart" href="${esc(r._detail)}" aria-label="Open details"><img src="${esc(r._plot)}" alt="Ice thickness curve of ${esc(r._name)}" loading="lazy"/></a>`
+            : `<div class="nomodel">Outside the model area – no ice estimate for this route.</div>`}
+          <div class="acts">
+            <a class="btn solid" href="${esc(r._detail)}">Details</a>
+            <a class="btn" href="map.html?uid=${r.uid}">🗺️ On map</a>
+            ${r.topo_url ? `<a class="btn" href="${esc(r.topo_url)}" target="_blank" rel="noopener">Topo ↗</a>` : ""}
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function render() {
+      const list = view.slice(0, shown);
+      $("cards").innerHTML = list.length ? list.map(card).join("") : `<div class="empty" style="grid-column:1/-1">No icefalls match these filters.</div>`;
+      $("showMore").hidden = view.length <= shown;
+      $("showMore").textContent = `Show more (${view.length - shown} left)`;
+      document.querySelectorAll(".photo[data-uid]").forEach((el) => {
+        IP.lastPhoto(el.dataset.uid).then((d) => { if (d) el.innerHTML = `📷 photo ${esc(d)}`; });
+      });
+    }
+
+    // Controls
+    let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { state.q = IP.norm($("q").value.trim()); update(); }, 150); });
+    $("sort").addEventListener("change", () => { state.sort = $("sort").value; update(); });
+    $("elev").addEventListener("change", () => { state.elev = $("elev").value; update(); });
+    $("grade").addEventListener("change", () => { state.grade = $("grade").value; update(); });
+    $("sun").addEventListener("change", () => { state.sun = $("sun").value; update(); });
+    $("radius").addEventListener("change", () => { state.radius = +$("radius").value; if (state.center) update(); });
+    $("moreBtn").addEventListener("click", () => {
+      const open = !$("more").classList.contains("open");
+      $("more").classList.toggle("open", open); $("moreBtn").setAttribute("aria-expanded", String(open));
+    });
+    $("showMore").addEventListener("click", () => { shown += PAGE; render(); });
+    $("charts").addEventListener("change", () => document.body.classList.toggle("nocharts", !$("charts").checked));
+
+    function setCenter(lat, lon, label) {
+      state.center = [lat, lon]; state.centerLabel = label;
+      $("sort").querySelector('[value="dist"]').disabled = false;
+      state.sort = "dist"; $("sort").value = "dist";
+      update();
+    }
+    $("place").addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const q = $("place").value.trim();
+      if (!q) { state.center = null; update(); return; }
+      fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=at,de,it,ch&q=" + encodeURIComponent(q), { headers: { Accept: "application/json" } })
+        .then((r) => r.json())
+        .then((a) => { if (a && a[0]) setCenter(+a[0].lat, +a[0].lon, a[0].display_name.split(",")[0]); else $("summary").textContent = "Place not found."; })
+        .catch(() => { $("summary").textContent = "Place search is not available right now."; });
+    });
+    $("geo").addEventListener("click", () => {
+      if (navigator.geolocation) navigator.geolocation.getCurrentPosition((p) => setCenter(p.coords.latitude, p.coords.longitude, "your position"));
+    });
+    $("reset").addEventListener("click", () => {
+      Object.assign(state, { q: "", cls: new Set(allCls), elev: "any", grade: "any", sun: "any", center: null, centerLabel: "" });
+      $("q").value = ""; $("elev").value = "any"; $("grade").value = "any"; $("sun").value = "any"; $("place").value = "";
+      if (state.sort === "dist") { state.sort = "ice"; $("sort").value = "ice"; }
+      $("sort").querySelector('[value="dist"]').disabled = true;
+      syncChips(); update();
+    });
+
+    IP.load().then((data) => {
+      rows = data;
+      const modeled = rows.filter((r) => r._cls !== "none").length;
+      IP.lastUpdate().then((u) => {
+        $("sub").textContent = `${rows.length} icefalls · ${modeled} with an ice estimate` + (u ? ` · updated ${u}` : "");
+      });
+      const q = new URLSearchParams(location.search).get("q");
+      if (q) { $("q").value = q; state.q = IP.norm(q); }
+      update();
+    }).catch(() => { $("summary").textContent = "The icefall data could not be loaded."; });
+  })();
+  </script>
+</body>
+</html>

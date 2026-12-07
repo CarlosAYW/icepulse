@@ -11,7 +11,7 @@ IcePulse ist eine tägliche Karte der Eisfälle in Nordtirol, basierend auf dem 
 1. `scripts/00_roll_sun_tables.R`: datiert die Sonnentabellen (Saison 2025/26, 1.11. bis 30.4.) auf die laufende Saison um
 2. `scripts/00_build_plots_all.R`: rechnet das Modell für jede Route ab dem 1. Oktober der laufenden Saison
 3. `scripts/02_build_list_page.R`: erzeugt die Routenliste und die Detailseiten
-4. `scripts/01_build_map.R`: erzeugt die Karte aus den INCA-Feldern
+4. `scripts/05_add_pages.sh`: kopiert Startseite, Karte und Liste (`assets/`) nach `site/`. Karte und Liste lesen `icefalls_table.json`; das frühere INCA-Eis-Overlay der Karte (`scripts/01_build_map.R`) wird nicht mehr gebaut
 
 Wetterdaten werden bei jedem Lauf von GeoSphere Austria und dem Lawinenwarndienst Tirol geladen. Generierte Dateien liegen nicht in Git. Die INCA-Felder liegen im Actions-Cache.
 

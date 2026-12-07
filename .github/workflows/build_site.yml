@@ -71,15 +71,6 @@ jobs:
             any::readxl
           needs: check
 
-      # Bereits geladene INCA-Felder der Saison wiederverwenden. Jeder Lauf speichert
-      # einen neuen Stand; der jüngste passende wird beim nächsten Lauf geladen.
-      - name: Restore INCA cache
-        uses: actions/cache@v6
-        with:
-          path: data/inca_nordtirol/*.nc
-          key: inca-v1-${{ github.run_id }}
-          restore-keys: inca-v1-
-
       # Wetterdaten werden einmal im Monat komplett neu geladen, damit spätere
       # Korrekturen der Datenanbieter ankommen. Ändert sich dadurch ein Wert, rechnet
       # das Modell ab genau dieser Stelle neu.
@@ -138,15 +129,9 @@ jobs:
         continue-on-error: true
         run: Rscript scripts/04_pick_read_example.R
 
-      - name: Add homepage assets
-        run: |
-          mkdir -p site/assets
-          cp assets/index.html site/index.html
-          cp assets/add_icefall.html site/add_icefall.html
-          find assets -mindepth 1 -maxdepth 1 ! -name index.html ! -name add_icefall.html -exec cp -R {} site/assets/ \;
-
-      - name: Build map
-        run: Rscript scripts/01_build_map.R
+      # Startseite, Karte und Liste sind statische Seiten, die icefalls_table.json lesen.
+      - name: Add pages
+        run: bash scripts/05_add_pages.sh
 
       # Auch bei einem Abbruch sichern: Die Dateien werden erst nach erfolgreichem
       # Download oder Modelllauf geschrieben. Testläufe würden den Cache nur verkleinern.

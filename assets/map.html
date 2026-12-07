@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>IcePulse – Ice map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin=""/>
+  <link rel="stylesheet" href="assets/explore.css"/>
+  <style>
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; overflow: hidden; }
+    .app { flex: 1; display: grid; grid-template-columns: 380px 1fr; min-height: 0; }
+
+    /* Side panel */
+    .panel { background: var(--bg); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; z-index: 500; }
+    .panel-top { padding: 14px 14px 10px; display: grid; gap: 10px; background: #fff; border-bottom: 1px solid var(--line); }
+    .search { position: relative; }
+    .search input { width: 100%; padding-left: 38px; }
+    .search svg { position: absolute; left: 11px; top: 10px; width: 20px; height: 20px; color: var(--ink-3); pointer-events: none; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .selects { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .selects .field { height: 36px; font-size: 13.5px; width: 100%; }
+    .count { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 6px; font-size: 13.5px; color: var(--ink-2); }
+    .count b { color: var(--ink); }
+    .count button { border: 0; background: none; color: var(--ice); font-weight: 700; cursor: pointer; font-size: 13px; padding: 0; }
+    .results { overflow-y: auto; padding: 4px 10px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; }
+    .results > * { flex: 0 0 auto; }
+    .item {
+      display: grid; grid-template-columns: 6px 1fr auto; gap: 10px; align-items: center;
+      background: #fff; border-radius: 12px; padding: 10px 12px 10px 0; cursor: pointer;
+      box-shadow: 0 1px 2px rgba(13,27,42,.06); border: 1px solid transparent; overflow: hidden;
+    }
+    .item:hover, .item.hover { border-color: var(--ice-2); }
+    .item .bar { width: 6px; align-self: stretch; }
+    .item .nm { font-weight: 700; font-size: 14.5px; line-height: 1.25; }
+    .item .mt { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+    .empty { padding: 30px 16px; text-align: center; color: var(--ink-3); font-size: 14px; }
+
+    /* Map */
+    .mapwrap { position: relative; min-height: 0; }
+    #map { position: absolute; inset: 0; background: #e8eef3; }
+    .legend {
+      position: absolute; left: 12px; bottom: 22px; z-index: 600;
+      background: rgba(255,255,255,.96); border-radius: 12px; box-shadow: var(--shadow); padding: 10px 12px; font-size: 13px;
+    }
+    .legend b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin-bottom: 6px; }
+    .legend .row { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+    .legend .sw { width: 16px; height: 16px; border-radius: 99px; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+    .legend .grp { margin-top: 8px; }
+    .legend .ring { width: 22px; height: 22px; flex: 0 0 auto; border-radius: 99px; background: #fff; box-shadow: 0 0 0 3px #1f86c9; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; margin: 0 1px 0 3px; }
+    .legend .hint { margin-top: 6px; font-size: 12px; color: var(--ink-3); max-width: 190px; line-height: 1.35; }
+    .tools { position: absolute; right: 12px; top: 12px; z-index: 600; display: grid; gap: 8px; justify-items: end; }
+    .seg { display: flex; background: #fff; border-radius: 10px; box-shadow: var(--shadow); overflow: hidden; }
+    .seg button { border: 0; background: #fff; padding: 8px 11px; font-size: 13px; font-weight: 650; cursor: pointer; color: var(--ink-2); }
+    .seg button.on { background: var(--ink); color: #fff; }
+    .round { width: 40px; height: 40px; border-radius: 99px; border: 0; background: #fff; box-shadow: var(--shadow); cursor: pointer; font-size: 18px; }
+
+    /* Markers */
+    .pin {
+      display: grid; place-items: center; border-radius: 99px; color: #fff; font-weight: 800; font-size: 12px;
+      border: 2.5px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3); transition: transform .15s;
+      width: 100%; height: 100%;
+    }
+    .pin.thin, .pin.mid { color: #0b4d78; }
+    .pin.none { border-width: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+    .pin.hl { transform: scale(1.45); box-shadow: 0 0 0 4px rgba(63,169,224,.5), 0 2px 8px rgba(0,0,0,.35); }
+    .leaflet-div-icon { background: none; border: 0; }
+    .cluster {
+      display: grid; place-items: center; width: 100%; height: 100%; border-radius: 99px;
+      background: #fff; font-weight: 800; color: var(--ink); font-size: 13px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+
+    /* Popup */
+    .leaflet-popup-content-wrapper { border-radius: 14px; padding: 0; overflow: hidden; }
+    .leaflet-popup-content { margin: 0; width: 300px !important; }
+    .pop { padding: 14px 14px 12px; display: grid; gap: 8px; }
+    .pop .hd { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .pop .nm { font-weight: 800; font-size: 15.5px; line-height: 1.25; }
+    .pop .mt { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+    .pop .sun { font-size: 13px; color: var(--ink-2); }
+    .pop img { width: 100%; aspect-ratio: 2.8; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .pop .acts { display: flex; gap: 8px; }
+    .pop .acts .btn { flex: 1; }
+    .pop .nomodel { font-size: 12.5px; color: var(--ink-3); background: #f2f5f8; border-radius: 8px; padding: 8px 10px; }
+
+    .sheet-toggle { display: none; }
+    @media (max-width: 760px) {
+      .app { grid-template-columns: 1fr; grid-template-rows: 1fr; position: relative; }
+      .mapwrap { grid-row: 1; grid-column: 1; }
+      .panel {
+        grid-row: 1; grid-column: 1; align-self: end; position: relative; z-index: 700;
+        border-right: 0; border-radius: 16px 16px 0 0; box-shadow: 0 -8px 24px rgba(0,0,0,.18);
+        max-height: 46vh; transition: max-height .25s;
+      }
+      .panel.collapsed { max-height: 150px; }
+      .panel.collapsed .results, .panel.collapsed .count { display: none; }
+      .sheet-toggle { display: block; width: 100%; border: 0; background: #fff; padding: 6px 0 0; cursor: pointer; border-radius: 16px 16px 0 0; }
+      .sheet-toggle span { display: block; width: 44px; height: 5px; border-radius: 9px; background: #cbd5e1; margin: 0 auto; }
+      .panel-top { border-radius: 0; padding-top: 8px; }
+      .selects { display: none; }
+      .panel.expanded .selects { display: grid; }
+      .legend { bottom: auto; top: 8px; left: 8px; right: 8px; padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 11.5px; }
+      .legend b { margin: 0; font-size: 10.5px; }
+      #legendRows { display: contents; }
+      .legend .row { margin: 0; gap: 4px; }
+      .legend .sw { width: 11px; height: 11px; border-width: 1.5px; }
+      .legend .hint, .legend .grp { display: none; }
+      .tools { top: 64px; right: 8px; }
+      .leaflet-control-zoom { display: none; }
+      .leaflet-popup-content { width: 260px !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="IcePulse home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22 L10 22 L13 12 L17 27 L20 17 L22 22 L28 22" fill="none" stroke="#8fd3f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        IcePulse
+      </a>
+      <nav class="nav-links">
+        <a class="keep active" href="map.html">Map</a>
+        <a class="keep" href="list.html">List</a>
+        <a href="index.html#season">This winter</a>
+        <a class="cta" href="add_icefall.html">+ Add icefall</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="panel collapsed" id="panel">
+      <button class="sheet-toggle" id="sheetToggle" aria-label="Show or hide the list"><span></span></button>
+      <div class="panel-top">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="field" id="q" type="search" placeholder="Search name, grade …" autocomplete="off" aria-label="Search icefalls"/>
+        </div>
+        <div class="filters" role="group" aria-label="Ice filter">
+          <button class="chip" data-ice="0" aria-pressed="true">All</button>
+          <button class="chip" data-ice="0.1" aria-pressed="false">Ice ≥ 10 cm</button>
+          <button class="chip" data-ice="0.3" aria-pressed="false">Ice ≥ 30 cm</button>
+          <button class="chip" id="shadeChip" aria-pressed="false">🌑 No sun today</button>
+        </div>
+        <div class="selects">
+          <select class="field" id="elev" aria-label="Elevation">
+            <option value="any">Any elevation</option>
+            <option value="lt1500">below 1500 m</option>
+            <option value="b1520">1500–2000 m</option>
+            <option value="b2025">2000–2500 m</option>
+            <option value="gt2500">above 2500 m</option>
+          </select>
+          <select class="field" id="grade" aria-label="Grade">
+            <option value="any">Any grade</option>
+            <option value="wi23">up to WI3</option>
+            <option value="wi4">WI4</option>
+            <option value="wi5">WI5</option>
+            <option value="wi6">WI6 and harder</option>
+            <option value="mixed">Mixed (M)</option>
+          </select>
+        </div>
+      </div>
+      <div class="count"><span id="count">Loading …</span><button id="resetBtn" hidden>Reset</button></div>
+      <div class="results" id="results"></div>
+    </aside>
+
+    <div class="mapwrap">
+      <div id="map" aria-label="Map of icefalls"></div>
+      <div class="legend" id="legend">
+        <b>Ice today</b>
+        <div id="legendRows"></div>
+        <div class="row grp"><span class="ring">12</span>group of icefalls – zoom in</div>
+        <div class="hint">Filled circle: the number is the estimated ice in cm. Ring colour of a group = most ice in it.</div>
+      </div>
+      <div class="tools">
+        <div class="seg" id="baseSeg">
+          <button data-base="light" class="on">Map</button>
+          <button data-base="topo">Terrain</button>
+          <button data-base="sat">Satellite</button>
+        </div>
+        <button class="round" id="locate" title="Show my position" aria-label="Show my position">📍</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+  <script src="assets/explore.js"></script>
+  <script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const { esc, cmHtml, metaLine, sunHtml, COLORS, CLASSES } = IP;
+    const RANK = { thick: 4, good: 3, mid: 2, thin: 1, none: 0 };
+
+    // ---------- Map + base layers ----------
+    const map = L.map("map", { zoomControl: false, preferCanvas: false }).setView([47.15, 11.4], 8);
+    L.control.zoom({ position: "bottomright" }).addTo(map);
+    const bases = {
+      light: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }),
+      topo: L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+        maxZoom: 17, subdomains: "abc",
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
+      }),
+      sat: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19, attribution: "Tiles &copy; Esri"
+      })
+    };
+    let base = bases.light.addTo(map);
+    document.querySelectorAll("#baseSeg button").forEach((b) => b.addEventListener("click", () => {
+      map.removeLayer(base); base = bases[b.dataset.base].addTo(map); base.bringToBack();
+      document.querySelectorAll("#baseSeg button").forEach((o) => o.classList.toggle("on", o === b));
+    }));
+
+    // Legend
+    $("legendRows").innerHTML = CLASSES.map((c) => `<div class="row"><span class="sw" style="background:${COLORS[c.key]}"></span>${esc(c.label)}</div>`).join("");
+
+    // ---------- Markers ----------
+    const cluster = L.markerClusterGroup({
+      showCoverageOnHover: false,
+      maxClusterRadius: 46,
+      disableClusteringAtZoom: 13,
+      spiderfyOnMaxZoom: true,
+      iconCreateFunction: (c) => {
+        const kids = c.getAllChildMarkers();
+        let best = "none";
+        for (const k of kids) if (RANK[k.options.cls] > RANK[best]) best = k.options.cls;
+        const n = c.getChildCount();
+        const size = n < 10 ? 34 : n < 50 ? 40 : 46;
+        return L.divIcon({
+          html: `<div class="cluster" style="box-shadow:0 0 0 5px ${COLORS[best]}, 0 2px 8px rgba(0,0,0,.3)">${n}</div>`,
+          className: "", iconSize: [size, size]
+        });
+      }
+    });
+    map.addLayer(cluster);
+
+    function iconFor(r, hl) {
+      const modeled = r._cls !== "none";
+      const s = modeled ? 30 : 14;
+      const label = modeled ? Math.round(r._t * 100) : "";
+      return L.divIcon({
+        className: "",
+        iconSize: [s, s],
+        html: `<div class="pin ${r._cls}${hl ? " hl" : ""}" style="background:${COLORS[r._cls]}">${label}</div>`
+      });
+    }
+
+    function popupHtml(r) {
+      const modeled = r._cls !== "none";
+      return `<div class="pop">
+        <div class="hd"><div><div class="nm">${esc(r._name)}</div><div class="mt">${metaLine(r)}</div></div>${cmHtml(r._t)}</div>
+        ${sunHtml(r) ? `<div class="sun">${sunHtml(r)}</div>` : ""}
+        ${modeled ? `<img src="${esc(r._plot)}" alt="Ice thickness curve" loading="lazy"/>` : `<div class="nomodel">This route lies outside the model area, so there is no ice estimate.</div>`}
+        <div class="acts">
+          <a class="btn solid" href="${esc(r._detail)}">Details →</a>
+          ${r.topo_url ? `<a class="btn" href="${esc(r.topo_url)}" target="_blank" rel="noopener">Topo ↗</a>` : ""}
+        </div>
+      </div>`;
+    }
+
+    let rows = [], byUid = new Map(), visible = [];
+    const state = { q: "", minIce: 0, shade: false, elev: "any", grade: "any" };
+
+    function passes(r) {
+      if (state.q && !state.q.split(/\s+/).every((p) => r._search.includes(p))) return false;
+      if (state.minIce > 0 && !(r._t >= state.minIce)) return false;
+      if (state.shade && !(r._sun <= 0.01)) return false;
+      if (!IP.ELEV[state.elev](r)) return false;
+      if (!IP.GRADES[state.grade](r)) return false;
+      return true;
+    }
+
+    function rebuild() {
+      cluster.clearLayers();
+      visible = rows.filter(passes);
+      cluster.addLayers(visible.map((r) => r._marker));
+      const filtered = state.q || state.minIce > 0 || state.shade || state.elev !== "any" || state.grade !== "any";
+      $("resetBtn").hidden = !filtered;
+      renderList();
+    }
+
+    function renderList() {
+      const b = map.getBounds();
+      const inView = visible.filter((r) => b.contains(r._marker.getLatLng()))
+        .sort((a, c) => (isFinite(c._t) ? c._t : -1) - (isFinite(a._t) ? a._t : -1));
+      $("count").innerHTML = `<b>${inView.length}</b> icefalls in this map view` + (visible.length !== rows.length ? ` · ${visible.length} match the filter` : "");
+      const shown = inView.slice(0, 120);
+      $("results").innerHTML = shown.length
+        ? shown.map((r) => `<div class="item" data-uid="${r.uid}" tabindex="0">
+            <span class="bar bar-${r._cls}"></span>
+            <div><div class="nm">${esc(r._name)}</div><div class="mt">${metaLine(r)}</div></div>
+            ${cmHtml(r._t)}
+          </div>`).join("") + (inView.length > shown.length ? `<div class="empty">Zoom in to see the other ${inView.length - shown.length}.</div>` : "")
+        : `<div class="empty">No icefalls here. Zoom out or change the filters.</div>`;
+    }
+
+    function focus(r) {
+      // From zoom 13 on markers are not clustered, so the marker is on the map after the move.
+      const ll = r._marker.getLatLng();
+      const z = Math.max(map.getZoom(), 13);
+      const open = () => cluster.zoomToShowLayer(r._marker, () => r._marker.openPopup());
+      if (map.getZoom() === z && map.getCenter().distanceTo(ll) < 5) { open(); return; }
+      map.once("moveend", () => setTimeout(open, 60));
+      map.setView(ll, z);
+    }
+
+    // List interactions
+    $("results").addEventListener("click", (e) => {
+      const it = e.target.closest(".item"); if (!it) return;
+      const r = byUid.get(+it.dataset.uid); if (r) { focus(r); setSheet(false); }
+    });
+    $("results").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.click(); });
+    let hlUid = null;
+    function highlight(uid) {
+      if (hlUid === uid) return;
+      const old = byUid.get(hlUid); if (old) old._marker.setIcon(iconFor(old, false));
+      hlUid = uid;
+      const r = byUid.get(uid); if (r && map.hasLayer(r._marker)) r._marker.setIcon(iconFor(r, true));
+    }
+    $("results").addEventListener("mouseover", (e) => { const it = e.target.closest(".item"); highlight(it ? +it.dataset.uid : null); });
+    $("results").addEventListener("mouseleave", () => highlight(null));
+
+    // Filters
+    let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { state.q = IP.norm($("q").value.trim()); rebuild(); }, 150); });
+    document.querySelectorAll("[data-ice]").forEach((c) => c.addEventListener("click", () => {
+      state.minIce = +c.dataset.ice;
+      document.querySelectorAll("[data-ice]").forEach((o) => o.setAttribute("aria-pressed", String(o === c)));
+      rebuild();
+    }));
+    $("shadeChip").addEventListener("click", () => {
+      state.shade = !state.shade; $("shadeChip").setAttribute("aria-pressed", String(state.shade)); rebuild();
+    });
+    $("elev").addEventListener("change", () => { state.elev = $("elev").value; rebuild(); });
+    $("grade").addEventListener("change", () => { state.grade = $("grade").value; rebuild(); });
+    $("resetBtn").addEventListener("click", () => {
+      Object.assign(state, { q: "", minIce: 0, shade: false, elev: "any", grade: "any" });
+      $("q").value = ""; $("elev").value = "any"; $("grade").value = "any";
+      document.querySelectorAll("[data-ice]").forEach((o) => o.setAttribute("aria-pressed", String(o.dataset.ice === "0")));
+      $("shadeChip").setAttribute("aria-pressed", "false");
+      rebuild();
+    });
+    map.on("moveend", renderList);
+
+    // Mobile bottom sheet
+    function setSheet(open) {
+      $("panel").classList.toggle("collapsed", !open);
+      $("panel").classList.toggle("expanded", open);
+    }
+    $("sheetToggle").addEventListener("click", () => setSheet($("panel").classList.contains("collapsed")));
+    if (window.matchMedia("(min-width: 761px)").matches) setSheet(true);
+
+    // Locate
+    let me;
+    $("locate").addEventListener("click", () => {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition((p) => {
+        const ll = [p.coords.latitude, p.coords.longitude];
+        if (me) map.removeLayer(me);
+        me = L.circleMarker(ll, { radius: 8, color: "#fff", weight: 3, fillColor: "#e8590c", fillOpacity: 1 }).addTo(map).bindTooltip("You are here");
+        map.setView(ll, 11);
+      });
+    });
+
+    // ---------- Data ----------
+    IP.load().then((data) => {
+      rows = data.filter((r) => isFinite(r._lat) && isFinite(r._lon));
+      for (const r of rows) {
+        r._marker = L.marker([r._lat, r._lon], { icon: iconFor(r, false), cls: r._cls, title: r._name, riseOnHover: true,
+          zIndexOffset: RANK[r._cls] * 100 });
+        r._marker.bindPopup(() => popupHtml(r), { maxWidth: 320, autoPanPadding: [30, 30] });
+        byUid.set(r.uid, r);
+      }
+      rebuild();
+      const modeled = rows.filter((r) => r._cls !== "none");
+      const uid = +new URLSearchParams(location.search).get("uid");
+      if (uid && byUid.get(uid)) focus(byUid.get(uid));
+      else if (modeled.length) map.fitBounds(L.latLngBounds(modeled.map((r) => [r._lat, r._lon])).pad(0.05));
+    }).catch(() => {
+      $("count").textContent = "The icefall data could not be loaded.";
+    });
+  })();
+  </script>
+</body>
+</html>
