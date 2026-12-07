@@ -1319,16 +1319,27 @@ write_csv(mod, PATH_OUT)
 x_min <- as.POSIXct(START_DATE, tz = TZ_LOCAL)
 x_max <- max(mod$time, na.rm = TRUE)
 
+mod_last <- mod[is.finite(mod$thickness_m), , drop = FALSE]
+mod_last <- mod_last[which.max(mod_last$time), , drop = FALSE]
+
 plt <- ggplot(mod, aes(time, thickness_m)) +
-  geom_line(color = "black", linewidth = 0.9, na.rm = TRUE) +
-  coord_cartesian(xlim = c(x_min, x_max)) +
+  geom_area(fill = "#3fa9e0", alpha = 0.22, na.rm = TRUE) +
+  geom_line(color = "#0a6aa6", linewidth = 1.6, na.rm = TRUE, lineend = "round") +
+  geom_point(data = mod_last, color = "#0a6aa6", fill = "white", shape = 21, size = 3.2, stroke = 1.6) +
+  geom_label(
+    data = mod_last,
+    aes(label = paste0(round(thickness_m * 100), " cm")),
+    hjust = 1.25, vjust = 0.5, size = 5, fontface = "bold",
+    color = "#0a6aa6", fill = "white", linewidth = 0
+  ) +
+  coord_cartesian(xlim = c(x_min, x_max), ylim = c(0, NA)) +
   scale_x_datetime(
     date_breaks = "1 month",
     date_labels = "%b",
     timezone = TZ_LOCAL,
     guide = guide_axis(check.overlap = TRUE)
   ) +
-  scale_y_continuous(name = "Ice thickness (m)") +
+  scale_y_continuous(name = "Ice thickness (m)", expand = expansion(mult = c(0.02, 0.15))) +
   labs(
     title = paste0("Modeled ice thickness - ", ice_name, " (UID ", sprintf("%03d", UID_TEST), ")"),
     subtitle = paste(
@@ -1345,10 +1356,16 @@ plt <- ggplot(mod, aes(time, thickness_m)) +
     caption = paste0("10-min model (dt=", MODEL_STEP_MIN, " min): FDH/PDH + CAP + SW(toposun) + Wind(vuln) + Dryness + Saturation"),
     x = "Time"
   ) +
-  theme_minimal(base_size = 12) +
+  theme_minimal(base_size = 13) +
   theme(
-    axis.text.x = element_text(size = 9, lineheight = 0.95),
-    plot.title = element_text(face = "bold")
+    axis.text = element_text(size = 11, color = "#44546a"),
+    axis.title = element_text(color = "#44546a"),
+    plot.title = element_text(face = "bold", color = "#0d1b2a"),
+    plot.subtitle = element_text(color = "#6b7a90"),
+    plot.caption = element_text(color = "#9aa6b5", size = 8),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_line(color = "#e6edf4")
   )
 
 # =====================================================================
