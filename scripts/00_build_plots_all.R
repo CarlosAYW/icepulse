@@ -101,10 +101,21 @@ build_uid <- function(u) {
   })
 }
 
-# mclapply cannot fork on Windows, where builds run one after another.
-n_cores <- if (.Platform$OS.type == "windows") 1L else max(1L, parallel::detectCores())
+# mclapply cannot fork on Windows; there a socket cluster runs the builds in parallel.
+# BUILD_CORES limits the number of parallel builds.
+n_cores <- max(1L, parallel::detectCores())
+n_limit <- suppressWarnings(as.integer(Sys.getenv("BUILD_CORES", "")))
+if (length(n_limit) == 1 && is.finite(n_limit) && n_limit > 0) n_cores <- min(n_cores, n_limit)
 build_uids <- function(x) {
-  res <- parallel::mclapply(x, build_uid, mc.cores = n_cores, mc.preschedule = FALSE)
+  if (length(x) == 0) return(x)
+  if (.Platform$OS.type == "windows" && n_cores > 1) {
+    cl <- parallel::makeCluster(min(n_cores, length(x)))
+    on.exit(parallel::stopCluster(cl), add = TRUE)
+    parallel::clusterExport(cl, c("build_uid", "run_rscript_checked", "plot_script", "rscript_bin"))
+    res <- parallel::parLapplyLB(cl, x, function(u) build_uid(u))
+  } else {
+    res <- parallel::mclapply(x, build_uid, mc.cores = n_cores, mc.preschedule = FALSE)
+  }
   x[!vapply(res, isTRUE, logical(1))]
 }
 

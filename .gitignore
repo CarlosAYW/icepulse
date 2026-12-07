@@ -61,3 +61,6 @@ Thumbs.db
 # Daily weather and model state are kept in the Actions cache
 /data/_cache_weather/
 /data/_cache_model/
+
+# Review cache (tour page details)
+/add_new/_review_cache.json

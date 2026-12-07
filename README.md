@@ -44,6 +44,21 @@ Ein Testlauf mit einzelnen Routen wird nicht veröffentlicht. Das Ergebnis liegt
 gh workflow run build_site.yml -f uids=1,48
 ```
 
+## Lokal rechnen und veröffentlichen
+
+Nach größeren Änderungen (neue oder entfernte Routen, geändertes `diagram_uid.R`) müsste der tägliche Lauf alles neu rechnen. Das geht schneller auf dem eigenen Rechner, wo `00_build_plots_all.R` auch unter Windows alle Kerne nutzt (`BUILD_CORES` begrenzt das):
+
+```bash
+git push                                   # Workflow und Cache-Schlüssel brauchen den gepushten Code
+bash scripts/publish_local_build.sh        # rechnet alles, lädt Seite und Caches ans Release local-build
+```
+
+`.github/workflows/publish_local_build.yml` veröffentlicht dann die lokal gebaute Seite und legt Wetter-, Modell- und INCA-Cache unter den Schlüsseln ab, die der tägliche Lauf sucht. Der rechnet danach nur noch die neuen Tage.
+
+## Eisfälle entfernen
+
+`python scripts/remove_icefalls.py` entfernt alle Einträge, die in `add_new/review_keine_eisfaelle.csv` auf `entfernen` stehen, aus allen Tabellen unter `data/` und löscht ihre Sonnentabellen. Einzelne UIDs gehen auch direkt: `python scripts/remove_icefalls.py 12 345`, Probelauf mit `--dry-run`.
+
 ## Neue Eisfälle
 
 Zeilen in `add_new/new_icefalls.csv` eintragen und dann `Rscript scripts/add_new_icefalls.R` ausführen. Die dafür nötigen großen Höhenmodelle liegen nicht in diesem Repo, sondern nur lokal in `ice-waterfalls/data/DEM`. Details stehen in `add_new/README.md`.

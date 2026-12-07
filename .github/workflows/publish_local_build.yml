@@ -1,0 +1,84 @@
+name: Lokal gebaute Seite veröffentlichen
+
+# Veröffentlicht eine auf dem eigenen Rechner gebaute Seite (scripts/publish_local_build.sh).
+# Die Seite und die Caches liegen als Assets am Release "local-build". Die Caches werden
+# unter den Schlüsseln gespeichert, die build_site.yml beim nächsten Lauf sucht, sodass der
+# tägliche Lauf nur noch die neuen Tage rechnet.
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release mit site.tar.gz und caches.tar.gz"
+        required: false
+        default: "local-build"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Download local build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'site.tar.gz' --pattern 'caches.tar.gz' --dir /tmp/local
+          tar -xzf /tmp/local/site.tar.gz
+          tar -xzf /tmp/local/caches.tar.gz
+          test -s site/map.html
+          test -s site/list.html
+          echo "Seite: $(du -sh site | cut -f1), Diagramme: $(ls site/plots | wc -l)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Set cache month
+        id: month
+        run: echo "value=$(date +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Save weather cache
+        if: hashFiles('data/_cache_weather/*') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: data/_cache_weather
+          key: weather-v2-${{ hashFiles('data/AWS/icefalls_nearest_station.csv') }}-${{ steps.month.outputs.value }}-${{ github.run_id }}
+
+      - name: Save model state cache
+        if: hashFiles('data/_cache_model/*') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: data/_cache_model
+          key: model-v1-${{ hashFiles('scripts/diagram_uid.R') }}-${{ github.run_id }}
+
+      - name: Save INCA cache
+        if: hashFiles('data/inca_nordtirol/*.nc') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: data/inca_nordtirol/*.nc
+          key: inca-v1-${{ github.run_id }}
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

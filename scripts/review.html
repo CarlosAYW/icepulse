@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Review – keine Eisfälle?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #fff; --ink: #1d2430; --muted: #6b7380; --line: #e2e5ea;
+    --keep: #1f8a4c; --keep-bg: #e3f4ea; --drop: #c0392b; --drop-bg: #fbe7e4;
+    --open: #8a93a0; --accent: #2563a8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg);
+         display: grid; grid-template-rows: auto 1fr; }
+  header.top { display: flex; gap: 14px; align-items: center; padding: 8px 14px; background: var(--panel);
+               border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header.top h1 { font-size: 15px; margin: 0 8px 0 0; }
+  .stats { display: flex; gap: 10px; font-variant-numeric: tabular-nums; }
+  .stats span b { font-weight: 650; }
+  .progress { flex: 1; min-width: 160px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; display: flex; }
+  .progress i { display: block; height: 100%; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; background: none; padding: 4px 10px; cursor: pointer; font: inherit; color: var(--muted); }
+  .seg button.on { background: var(--ink); color: #fff; }
+  input[type=search] { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; width: 180px; }
+  label.tog { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); cursor: pointer; }
+  .fetch { color: var(--muted); font-size: 12px; }
+
+  main { display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
+  nav.list { overflow-y: auto; border-right: 1px solid var(--line); background: var(--panel); }
+  nav.list .item { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; padding: 6px 10px;
+                   border-bottom: 1px solid var(--line); cursor: pointer; }
+  nav.list .item:hover { background: #f7f8fa; }
+  nav.list .item.sel { background: #e8f0fa; box-shadow: inset 3px 0 0 var(--accent); }
+  nav.list .dot { width: 10px; height: 10px; border-radius: 50%; background: transparent; border: 2px solid var(--open); }
+  nav.list .dot.behalten { background: var(--keep); border-color: var(--keep); }
+  nav.list .dot.entfernen { background: var(--drop); border-color: var(--drop); }
+  nav.list .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  nav.list .gr { color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+  section.detail { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto 1fr auto; min-height: 0; }
+  .head { grid-column: 1 / -1; padding: 12px 18px 8px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+  .head h2 { margin: 0; font-size: 20px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+  .chip.grade { font-weight: 650; }
+  .chip.sug-entfernen { color: var(--drop); border-color: #f1c4bd; }
+  .chip.sug-prüfen { color: #a36a00; border-color: #f0d9a6; }
+  .photo { padding: 0 8px 8px 18px; min-height: 0; display: flex; }
+  .photo .frame { flex: 1; background: #1b1f26; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+                  overflow: hidden; position: relative; }
+  .photo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; cursor: zoom-in; }
+  .photo .none { color: #9aa3ad; padding: 30px; text-align: center; }
+  .side { padding: 0 18px 8px 8px; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .facts dt { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .facts dd { margin: 0; }
+  .map { height: 200px; padding: 0; overflow: hidden; }
+  .map iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .reason { color: var(--muted); font-size: 13px; }
+  .actions { grid-column: 1 / -1; display: flex; gap: 10px; padding: 10px 18px; background: var(--panel); border-top: 1px solid var(--line);
+             align-items: center; flex-wrap: wrap; }
+  .actions button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
+  .actions button kbd { font: 11px ui-monospace, monospace; background: rgba(0,0,0,.08); border-radius: 3px; padding: 1px 5px; margin-left: 6px; }
+  .actions .keep { background: var(--keep-bg); color: var(--keep); border-color: #b7e0c7; }
+  .actions .drop { background: var(--drop-bg); color: var(--drop); border-color: #f1c4bd; }
+  .actions .keep.on { background: var(--keep); color: #fff; }
+  .actions .drop.on { background: var(--drop); color: #fff; }
+  .actions .topo { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .actions .spacer { flex: 1; }
+  .actions .hint { color: var(--muted); font-size: 12px; }
+  .toast { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff;
+           padding: 6px 14px; border-radius: 6px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: .92; }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; }
+  .zoom.show { display: flex; }
+  .zoom img { max-width: 96vw; max-height: 96vh; }
+  @media (max-width: 1100px) {
+    main { grid-template-columns: 220px 1fr; }
+    section.detail { grid-template-columns: 1fr; grid-template-rows: auto 50vh auto auto; overflow-y: auto; }
+    .side { padding: 0 18px 8px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Review: keine Eisfälle?</h1>
+  <div class="stats" id="stats"></div>
+  <div class="progress" id="progress"></div>
+  <div class="seg" id="filter">
+    <button data-f="offen" class="on">Offen</button>
+    <button data-f="alle">Alle</button>
+    <button data-f="behalten">Behalten</button>
+    <button data-f="entfernen">Entfernen</button>
+  </div>
+  <input type="search" id="q" placeholder="Suche (/)">
+  <label class="tog" title="Hält das Tourfenster beim Blättern auf der aktuellen Tour"><input type="checkbox" id="follow" checked> Tourfenster mitführen</label>
+  <span class="fetch" id="fetch"></span>
+</header>
+<main>
+  <nav class="list" id="list"></nav>
+  <section class="detail" id="detail"></section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="zoom" id="zoom"><img alt=""></div>
+
+<script>
+const S = { rows: [], filter: "offen", q: "", sel: null, tourWin: null, fetch: {} };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function load(keepSel) {
+  const d = await (await fetch("/api/data")).json();
+  S.rows = d.rows; S.fetch = d.fetch;
+  if (!keepSel || !S.rows.some((r) => r.uid === S.sel)) S.sel = (visible()[0] || S.rows[0] || {}).uid;
+  render();
+}
+
+function visible() {
+  const q = S.q.toLowerCase();
+  return S.rows.filter((r) => {
+    const dec = r.deine_entscheidung || "offen";
+    if (S.filter !== "alle" && dec !== S.filter) return false;
+    if (q && !(r.name + " " + r.bewertung + " " + r.uid + " " + r.grund).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function current() { return S.rows.find((r) => r.uid === S.sel); }
+
+function render() { renderTop(); renderList(); renderDetail(); }
+
+function renderTop() {
+  const n = S.rows.length, k = S.rows.filter((r) => r.deine_entscheidung === "behalten").length,
+        e = S.rows.filter((r) => r.deine_entscheidung === "entfernen").length, o = n - k - e;
+  $("stats").innerHTML = `<span><b>${o}</b> offen</span><span style="color:var(--keep)"><b>${k}</b> behalten</span><span style="color:var(--drop)"><b>${e}</b> entfernen</span>`;
+  $("progress").innerHTML = `<i style="width:${k / n * 100}%;background:var(--keep)"></i><i style="width:${e / n * 100}%;background:var(--drop)"></i>`;
+  const f = S.fetch || {};
+  $("fetch").textContent = f.running ? `Tourdaten laden … ${f.done}/${f.total}` : "";
+}
+
+function renderList() {
+  const vis = visible();
+  $("list").innerHTML = vis.map((r) => `
+    <div class="item ${r.uid === S.sel ? "sel" : ""}" data-uid="${esc(r.uid)}">
+      <span class="dot ${esc(r.deine_entscheidung)}"></span>
+      <span class="nm" title="${esc(r.name)}">${esc(r.name)}</span>
+      <span class="gr">${esc(r.bewertung)}</span>
+    </div>`).join("") || `<div style="padding:16px;color:var(--muted)">Nichts in diesem Filter.</div>`;
+  const el = $("list").querySelector(".sel");
+  if (el) el.scrollIntoView({ block: "nearest" });
+}
+
+function mapUrl(r) {
+  const la = parseFloat(r.lat), lo = parseFloat(r.lon);
+  if (!isFinite(la) || !isFinite(lo) || (la === 0 && lo === 0)) return "";
+  const d = 0.03;
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${lo - d * 1.5},${la - d},${lo + d * 1.5},${la + d}&layer=cyclemap&marker=${la},${lo}`;
+}
+
+function renderDetail() {
+  const r = current();
+  if (!r) { $("detail").innerHTML = ""; return; }
+  const facts = r.facts || {};
+  const order = ["Charakter", "Ergänzung zur Schwierigkeit", "Höhe Einstieg", "Berg", "Gebirge", "Zustieg zur Wand", "Genaue Routenbeschreibung", "Infostand"];
+  const factHtml = order.filter((k) => facts[k]).map((k) => `<dt>${esc(k)}</dt><dd>${esc(facts[k])}</dd>`).join("");
+  const map = mapUrl(r);
+  const dec = r.deine_entscheidung;
+  const pos = visible().findIndex((x) => x.uid === r.uid);
+  $("detail").innerHTML = `
+    <div class="head">
+      <h2>${esc(r.name)}</h2>
+      <div class="chips">
+        <span class="chip grade">${esc(r.bewertung || "–")}</span>
+        <span class="chip">${r.hoehe_m ? esc(r.hoehe_m) + " m" : "Höhe ?"}</span>
+        ${r.aspect ? `<span class="chip">Exp. ${esc(r.aspect)}</span>` : ""}
+        <span class="chip sug-${esc(r.vorschlag)}">Vorschlag: ${esc(r.vorschlag)}</span>
+        <span class="chip">UID ${esc(r.uid)}</span>
+      </div>
+    </div>
+    <div class="photo"><div class="frame">
+      ${r.image ? `<img src="${esc(r.image)}" referrerpolicy="no-referrer" alt="Titelbild ${esc(r.name)}" id="ph">`
+                 : `<div class="none">${S.fetch.running ? "Bild wird noch geladen …" : "Kein öffentliches Titelbild."}<br>Topo über <b>T</b> öffnen.</div>`}
+    </div></div>
+    <div class="side">
+      <div class="card"><h3>Warum auf der Liste</h3><div class="reason">${esc(r.grund)}</div></div>
+      ${factHtml ? `<div class="card"><h3>Tourbeschreibung</h3><dl class="facts">${factHtml}</dl></div>` : ""}
+      ${r.description ? `<div class="card"><h3>Notiz IcePulse</h3>${esc(r.description)}</div>` : ""}
+      ${map ? `<div class="card map"><iframe src="${map}" loading="lazy" title="Karte"></iframe></div>` : ""}
+    </div>
+    <div class="actions">
+      <button class="keep ${dec === "behalten" ? "on" : ""}" data-act="behalten">Behalten<kbd>B</kbd></button>
+      <button class="drop ${dec === "entfernen" ? "on" : ""}" data-act="entfernen">Entfernen<kbd>E</kbd></button>
+      <button data-act="">Offen<kbd>0</kbd></button>
+      <button class="topo" data-act="topo">Topo / Tourseite<kbd>T</kbd></button>
+      <span class="spacer"></span>
+      <span class="hint">${pos + 1} / ${visible().length} · ← → blättern · / suchen · Z Bild groß</span>
+      <button data-act="prev">←</button><button data-act="next">→</button>
+    </div>`;
+  const ph = $("ph");
+  if (ph) ph.onclick = showZoom;
+  follow();
+}
+
+function follow() {
+  const r = current();
+  if (!r || !$("follow").checked || !S.tourWin || S.tourWin.closed || S.followed === r.uid) return;
+  S.followed = r.uid;
+  try { S.tourWin.location.href = r.topo_url; } catch (e) { /* window gone */ }
+}
+
+function openTour() {
+  const r = current(); if (!r) return;
+  S.followed = r.uid;
+  if (S.tourWin && !S.tourWin.closed) { S.tourWin.location.href = r.topo_url; S.tourWin.focus(); return; }
+  const w = Math.round(screen.availWidth * 0.45);
+  S.tourWin = window.open(r.topo_url, "bs_tour", `popup,width=${w},height=${screen.availHeight},left=${screen.availWidth - w},top=0`);
+}
+
+function move(step) {
+  const vis = visible(); if (!vis.length) return;
+  let i = vis.findIndex((r) => r.uid === S.sel);
+  i = Math.min(vis.length - 1, Math.max(0, (i < 0 ? 0 : i) + step));
+  S.sel = vis[i].uid; renderList(); renderDetail();
+}
+
+let toastT;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1200); }
+
+async function decide(value) {
+  const r = current(); if (!r) return;
+  const before = visible(); const idx = before.findIndex((x) => x.uid === r.uid);
+  const res = await fetch("/api/decide", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ uid: r.uid, value }) });
+  if (!res.ok) { toast("Speichern fehlgeschlagen: " + (await res.text())); return; }
+  r.deine_entscheidung = value;
+  toast(`${r.name}: ${value || "offen"} ✓`);
+  const after = visible();
+  if (after.some((x) => x.uid === r.uid)) {
+    const j = after.findIndex((x) => x.uid === r.uid);
+    S.sel = (after[j + 1] || after[j]).uid;
+  } else {
+    S.sel = (after[Math.min(idx, after.length - 1)] || {}).uid;
+  }
+  render();
+}
+
+function showZoom() { const ph = $("ph"); if (!ph) return; const z = $("zoom"); z.querySelector("img").src = ph.src; z.querySelector("img").referrerPolicy = "no-referrer"; z.classList.add("show"); }
+
+document.addEventListener("click", (ev) => {
+  const it = ev.target.closest(".item");
+  if (it) { S.sel = it.dataset.uid; renderList(); renderDetail(); return; }
+  const b = ev.target.closest("[data-act]");
+  if (b) {
+    const a = b.dataset.act;
+    if (a === "topo") openTour(); else if (a === "prev") move(-1); else if (a === "next") move(1); else decide(a);
+    return;
+  }
+  const f = ev.target.closest("#filter button");
+  if (f) { S.filter = f.dataset.f; document.querySelectorAll("#filter button").forEach((x) => x.classList.toggle("on", x === f)); S.sel = (visible()[0] || {}).uid; render(); }
+  if (ev.target.closest("#zoom")) $("zoom").classList.remove("show");
+});
+
+$("q").addEventListener("input", (e) => { S.q = e.target.value; const v = visible(); if (!v.some((r) => r.uid === S.sel)) S.sel = (v[0] || {}).uid; render(); });
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" && e.target.type === "search") { if (e.key === "Escape" || e.key === "Enter") e.target.blur(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if ($("zoom").classList.contains("show")) { $("zoom").classList.remove("show"); e.preventDefault(); return; }
+  if (k === "b") decide("behalten");
+  else if (k === "e" || k === "x") decide("entfernen");
+  else if (k === "0" || k === "backspace") decide("");
+  else if (k === "t" || k === "enter") openTour();
+  else if (k === "arrowright" || k === "arrowdown" || k === "j") move(1);
+  else if (k === "arrowleft" || k === "arrowup") move(-1);
+  else if (k === "z") showZoom();
+  else if (k === "/") $("q").focus();
+  else return;
+  e.preventDefault();
+});
+
+load(false);
+setInterval(() => { if (S.fetch && S.fetch.running) load(true); }, 5000);
+</script>
+</body>
+</html>
