@@ -20,7 +20,11 @@
     .search svg { position: absolute; left: 11px; top: 10px; width: 20px; height: 20px; color: var(--ink-3); pointer-events: none; }
     .filters { display: flex; flex-wrap: wrap; gap: 6px; }
     .fbtn { justify-self: start; }
-    .fbox { max-height: 42vh; overflow-y: auto; padding: 4px 4px 4px 0; border-top: 1px solid var(--line); padding-top: 12px; }
+    .fbox { max-height: 40vh; overflow-y: auto; padding: 12px 4px 4px 0; border-top: 1px solid var(--line); }
+    .fbox .rngs { grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+    .fbox .rng-top { font-size: 12px; }
+    .fhint { margin: 8px 0 0; font-size: 12px; color: var(--ink-3); }
+    .fbtn .arr { font-size: 11px; color: var(--ink-3); }
     .count { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 6px; font-size: 13.5px; color: var(--ink-2); }
     .count b { color: var(--ink); }
     .count button { border: 0; background: none; color: var(--ice); font-weight: 700; cursor: pointer; font-size: 13px; padding: 0; }
@@ -140,14 +144,14 @@
         </div>
         <div class="filters" role="group" aria-label="Ice filter">
           <button class="chip" data-ice="0" aria-pressed="true">All</button>
-          <button class="chip" data-ice="0.1" aria-pressed="false">Ice ≥ 10 cm</button>
-          <button class="chip" data-ice="0.3" aria-pressed="false">Ice ≥ 30 cm</button>
-          <button class="chip" id="shadeChip" aria-pressed="false">🌑 No sun today</button>
+          <button class="chip" data-ice="15" aria-pressed="false">Ice ≥ 15 cm</button>
+          <button class="chip" data-ice="30" aria-pressed="false">Ice ≥ 30 cm</button>
         </div>
-        <button class="btn fbtn" id="fbtn" aria-expanded="false" aria-controls="fbox">⚙︎ All filters <span class="badge" id="fcount"></span></button>
+        <button class="btn fbtn" id="fbtn" aria-expanded="false" aria-controls="fbox">⚙︎ All filters <span class="badge" id="fcount"></span> <span class="arr" id="farr">▾</span></button>
         <div class="fbox" id="fbox" hidden>
           <div class="rngs" id="rngs"></div>
-          <button class="btn" id="fclear" style="margin-top:12px">Reset sliders</button>
+          <p class="fhint">Routes without a grade stay in as long as the left handle is at the start.</p>
+          <button class="btn" id="fclear" style="margin-top:10px">Reset sliders</button>
         </div>
       </div>
       <div class="count"><span id="count">Loading …</span><button id="resetBtn" hidden>Reset</button></div>
@@ -314,29 +318,26 @@
 
     // Filters
     let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { state.q = IP.norm($("q").value.trim()); rebuild(); }, 150); });
-    // Quick chips are presets for the sliders
+    // Quick chips are presets for the ice slider
     function syncChips() {
-      const ice = F.ctl.ice, sun = F.ctl.sun;
+      const ice = F.ctl.ice;
       document.querySelectorAll("[data-ice]").forEach((o) => {
-        const v = +o.dataset.ice * 100;
-        o.setAttribute("aria-pressed", String(v === 0 ? !ice.active() : ice.lo === v && ice.hi >= ice.def.max));
+        const v = +o.dataset.ice;
+        o.setAttribute("aria-pressed", String(v === 0 ? !ice.active() : Math.round(ice.lo) === v && ice.hi >= ice.def.max));
       });
-      $("shadeChip").setAttribute("aria-pressed", String(sun.lo === 0 && sun.hi === 0));
     }
     document.querySelectorAll("[data-ice]").forEach((c) => c.addEventListener("click", () => {
-      const v = +c.dataset.ice * 100;
+      const v = +c.dataset.ice;
       if (v === 0) F.ctl.ice.reset(); else F.ctl.ice.set(v, null);
       rebuild();
     }));
-    $("shadeChip").addEventListener("click", () => {
-      const s = F.ctl.sun;
-      if (s.lo === 0 && s.hi === 0) s.reset(); else s.set(0, 0);
-      rebuild();
-    });
-    $("fbtn").addEventListener("click", () => {
-      const open = $("fbox").hidden;
+    function setFilters(open) {
       $("fbox").hidden = !open; $("fbtn").setAttribute("aria-expanded", String(open));
-    });
+      $("farr").textContent = open ? "▴" : "▾";
+    }
+    $("fbtn").addEventListener("click", () => setFilters($("fbox").hidden));
+    // Fold the filters away as soon as the list below is scrolled
+    $("results").addEventListener("scroll", () => { if (!$("fbox").hidden && $("results").scrollTop > 20) setFilters(false); }, { passive: true });
     $("fclear").addEventListener("click", () => { F.reset(); rebuild(); });
     $("resetBtn").addEventListener("click", () => {
       state.q = ""; $("q").value = ""; F.reset(); rebuild();

@@ -12,6 +12,11 @@ find assets -mindepth 1 -maxdepth 1 \
   ! -name index.html ! -name add_icefall.html ! -name map.html ! -name list.html \
   -exec cp -R {} site/assets/ \;
 
+# Version the shared scripts/styles so browsers do not keep an old copy after a deploy
+V="$(date +%s)"
+shopt -s nullglob
+sed -i -E "s#(assets/(explore|detail)\.(js|css))(['\"])#\1?v=${V}\4#g" site/*.html site/icefalls/*.html
+
 # Leftovers of the old R/leaflet map with the INCA ice overlay
 rm -rf site/map_files site/img
 

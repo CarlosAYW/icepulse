@@ -27,6 +27,7 @@
     .more.open { display: grid; }
     .more .rngs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .more .near { max-width: 560px; }
+    .fhint { margin: -4px 0 0; font-size: 12.5px; color: var(--ink-3); }
     .more .near .lbl2 { align-self: center; font-size: 13px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
     .near { display: flex; gap: 6px; }
     .near input { flex: 1; min-width: 0; }
@@ -34,22 +35,23 @@
     .summary b { color: var(--ink); }
     .linkbtn { border: 0; background: none; color: var(--ice); font-weight: 700; cursor: pointer; padding: 0; font-size: 14px; }
 
-    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 980px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .card {
       background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
       display: grid; grid-template-columns: 7px minmax(0, 1fr); overflow: hidden; border: 1px solid transparent;
     }
     .card:hover { border-color: var(--ice-2); }
     .card .bar { width: 7px; }
-    .card .body { padding: 14px 16px 12px; display: grid; gap: 9px; }
+    .card .body { padding: 12px 14px 11px; display: grid; gap: 7px; align-content: start; }
     .card .hd { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
     .card .nm { font-weight: 750; font-size: 16px; line-height: 1.25; text-decoration: none; }
     .card .nm:hover { color: var(--ice); }
     .card .mt { font-size: 13px; color: var(--ink-3); margin-top: 2px; }
     .card .cm { font-size: 18px; padding: 4px 10px; }
     .tags { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
-    .chart { display: block; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #fff; aspect-ratio: 2.8; }
-    .chart img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .chart { display: block; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: #fff; aspect-ratio: 3.4; }
+    .chart img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 92%; display: block; }
     .nomodel { font-size: 13px; color: var(--ink-3); background: #f2f5f8; border-radius: 9px; padding: 10px 12px; }
     .acts { display: flex; gap: 8px; flex-wrap: wrap; }
     .acts .btn { min-height: 32px; padding: 4px 11px; font-size: 13.5px; }
@@ -109,14 +111,17 @@
           <option value="sun">Least sun today</option>
           <option value="dist" disabled>Nearest first</option>
         </select>
-        <button class="btn fbtn" id="moreBtn" aria-expanded="false">⚙︎ All filters <span class="badge" id="fcount"></span></button>
+        <button class="btn fbtn" id="moreBtn" aria-expanded="false">⚙︎ All filters <span class="badge" id="fcount"></span> <span class="muted" id="farr" style="font-size:11px">▾</span></button>
       </div>
       <div class="row2" role="group" aria-label="Ice today">
         <span class="lbl">Ice today</span>
-        <span id="clsChips"></span>
+        <button class="chip" data-ice="0" aria-pressed="true">All</button>
+          <button class="chip" data-ice="15" aria-pressed="false">Ice ≥ 15 cm</button>
+          <button class="chip" data-ice="30" aria-pressed="false">Ice ≥ 30 cm</button>
       </div>
       <div class="more" id="more">
         <div class="rngs" id="rngs"></div>
+        <p class="fhint">Routes without a grade stay in as long as the left handle is at the start.</p>
         <div class="near">
           <span class="lbl2">Near</span>
           <input class="field" id="place" placeholder="a place, e.g. Imst (Enter)" aria-label="Near a place"/>
@@ -149,24 +154,26 @@
     const PAGE = 24;
     let rows = [], view = [], shown = PAGE;
     const allCls = CLASSES.map((c) => c.key);
-    const state = { q: "", cls: new Set(allCls), sort: "ice", center: null, centerLabel: "", radius: 25 };
+    const state = { q: "", sort: "ice", center: null, centerLabel: "", radius: 25 };
     const F = IP.rangeFilters($("rngs"), () => update());
+    // Quick chips are presets for the ice slider
+    function syncChips() {
+      const ice = F.ctl.ice;
+      document.querySelectorAll("[data-ice]").forEach((o) => {
+        const v = +o.dataset.ice;
+        o.setAttribute("aria-pressed", String(v === 0 ? !ice.active() : Math.round(ice.lo) === v && ice.hi >= ice.def.max));
+      });
+    }
+    document.querySelectorAll("[data-ice]").forEach((c) => c.addEventListener("click", () => {
+      const v = +c.dataset.ice;
+      if (v === 0) F.ctl.ice.reset(); else F.ctl.ice.set(v, null);
+      update();
+    }));
 
     // class chips = legend + filter
-    $("clsChips").innerHTML = CLASSES.map((c) => `<button class="chip cls" data-cls="${c.key}" aria-pressed="true"><span class="dot" style="background:${COLORS[c.key]}"></span>${esc(c.label)}</button>`).join(" ");
-    document.querySelectorAll("[data-cls]").forEach((b) => b.addEventListener("click", () => {
-      const k = b.dataset.cls;
-      // first click on a full set selects only this class; afterwards it toggles
-      if (state.cls.size === allCls.length) state.cls = new Set([k]);
-      else if (state.cls.has(k)) state.cls.delete(k); else state.cls.add(k);
-      if (state.cls.size === 0) state.cls = new Set(allCls);
-      syncChips(); update();
-    }));
-    function syncChips() { document.querySelectorAll("[data-cls]").forEach((b) => b.setAttribute("aria-pressed", String(state.cls.has(b.dataset.cls)))); }
 
     function passes(r) {
       if (state.q && !state.q.split(/\s+/).every((p) => r._search.includes(p))) return false;
-      if (!state.cls.has(r._cls)) return false;
       if (!F.pass(r)) return false;
       if (state.center && !(r._dist <= state.radius)) return false;
       return true;
@@ -187,7 +194,8 @@
       view = rows.filter(passes).sort(SORT[state.sort] || SORT.ice);
       const n = F.count() + (state.center ? 1 : 0);
       $("fcount").textContent = n ? n : "";
-      const filtered = state.q || state.cls.size !== allCls.length || n;
+      const filtered = state.q || n;
+      syncChips();
       $("reset").hidden = !filtered;
       $("summary").innerHTML = `<b>${view.length}</b> of ${rows.length} icefalls` + (state.center ? ` within ${state.radius} km of ${esc(state.centerLabel)}` : "");
       render();
@@ -230,10 +238,17 @@
     let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { state.q = IP.norm($("q").value.trim()); update(); }, 150); });
     $("sort").addEventListener("change", () => { state.sort = $("sort").value; update(); });
     $("radius").addEventListener("change", () => { state.radius = +$("radius").value; if (state.center) update(); });
-    $("moreBtn").addEventListener("click", () => {
-      const open = !$("more").classList.contains("open");
+    // Open filters fold away as soon as the page is scrolled down
+    let openedAt = 0;
+    function setMore(open) {
       $("more").classList.toggle("open", open); $("moreBtn").setAttribute("aria-expanded", String(open));
-    });
+      $("farr").textContent = open ? "▴" : "▾";
+      openedAt = window.scrollY;
+    }
+    $("moreBtn").addEventListener("click", () => setMore(!$("more").classList.contains("open")));
+    window.addEventListener("scroll", () => {
+      if ($("more").classList.contains("open") && window.scrollY > openedAt + 60) setMore(false);
+    }, { passive: true });
     $("showMore").addEventListener("click", () => { shown += PAGE; render(); });
     $("charts").addEventListener("change", () => document.body.classList.toggle("nocharts", !$("charts").checked));
 
@@ -256,7 +271,7 @@
       if (navigator.geolocation) navigator.geolocation.getCurrentPosition((p) => setCenter(p.coords.latitude, p.coords.longitude, "your position"));
     });
     $("reset").addEventListener("click", () => {
-      Object.assign(state, { q: "", cls: new Set(allCls), center: null, centerLabel: "" });
+      Object.assign(state, { q: "", center: null, centerLabel: "" });
       $("q").value = ""; $("place").value = ""; F.reset();
       if (state.sort === "dist") { state.sort = "ice"; $("sort").value = "ice"; }
       $("sort").querySelector('[value="dist"]').disabled = true;

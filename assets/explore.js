@@ -204,12 +204,17 @@
       ctl,
       count: () => Object.values(ctl).filter((c) => c.active()).length,
       reset: () => Object.values(ctl).forEach((c) => c.reset()),
-      // An active slider excludes routes without that value (as in the old filters).
+      // A route without a value (e.g. no A grade) only drops out once the lower handle
+      // is moved up; with the lower handle at the start it is kept. Ice is the exception:
+      // routes outside the model area drop out as soon as the ice slider is used.
       pass: (r) => {
         for (const c of Object.values(ctl)) {
           if (!c.active()) continue;
           const v = c.def.get(r);
-          if (!isFinite(v)) return false;
+          if (!isFinite(v)) {
+            if (c.def.key === "ice" || c.lo > c.def.min + 1e-9) return false;
+            continue;
+          }
           if (v < c.lo - 1e-9) return false;
           if (!(c.def.key === "ice" && c.hi >= c.def.max) && v > c.hi + 1e-9) return false;
         }
