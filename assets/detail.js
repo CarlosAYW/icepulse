@@ -84,7 +84,23 @@
     ${modeled ? `<section class="card sec">
       <h2>Ice thickness this season</h2>
       <p class="sub">Modeled every 10 minutes since 1 October. Rising = growing, falling = melting, right end = today.</p>
-      <a class="chartimg" href="${esc(plot)}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(plot)}" alt="Modeled ice thickness of ${esc(name)}"/></a>
+      <div class="ice-range" role="group" aria-label="Time range">
+        <button type="button" class="btn" data-days="0" aria-pressed="true">Whole season</button>
+        <button type="button" class="btn" data-days="30" aria-pressed="false">Last 30 days</button>
+        <button type="button" class="btn" data-days="7" aria-pressed="false">Last 7 days</button>
+      </div>
+      <figure class="icefig">
+        <div class="icechart" id="icechart"><div class="hint">Loading chart …</div></div>
+        <figcaption>
+          <p class="hint" id="icehint" aria-live="polite"></p>
+          <p class="icesum" id="icesum"></p>
+        </figcaption>
+      </figure>
+      <details class="icetable" id="icetable" hidden>
+        <summary>Show values as a table</summary>
+        <div class="tblwrap"></div>
+      </details>
+      <p class="small icedl" id="icedl"></p>
     </section>` : ""}
 
     <div class="two">
@@ -135,6 +151,170 @@
     </section>`;
 
   document.title = `${name} – IcePulse`;
+
+  // ---------- ice thickness: interactive chart from plots/uid_XXX.json ----------
+  // The JSON is written by diagram_uid.R. If it is missing, the PNG is shown instead.
+  if (modeled) (async function iceChart() {
+    const box = $("icechart"), hint = $("icehint"), sumEl = $("icesum");
+    const seriesUrl = plot.replace(/\.png$/i, ".json");
+    const TZ = "Europe/Vienna";
+    const fDay = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "numeric", month: "long" });
+    const fDayShort = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short" });
+    const fTime = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" });
+    const fMonth = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, month: "short" });
+    const fKey = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
+    const fWd = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short" });
+    const cmTxt = (v) => (v < 0.5 ? "no ice" : `${Math.round(v)} cm`);
+
+    function fallback() {
+      box.innerHTML = `<a class="chartimg" href="${esc(plot)}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(plot)}" alt="Modeled ice thickness of ${esc(name)} this season. Today: ${modeled ? Math.round(t * 100) + " cm" : "not modeled"}."/></a>`;
+      document.querySelector(".ice-range").hidden = true;
+      $("icedl").innerHTML = "";
+    }
+
+    let S;
+    try {
+      const r = await fetch(seriesUrl, { cache: "no-cache" });
+      if (!r.ok) throw new Error(r.status);
+      S = await r.json();
+    } catch (e) { fallback(); return; }
+    const t0 = Date.parse(S.start), step = (Number(S.step_h) || 1) * 3600e3;
+    let pts = (Array.isArray(S.cm) ? S.cm : []).map((v, i) => ({ t: t0 + i * step, v: v === null ? NaN : Number(v) }));
+    const lastT = Date.parse(S.last_time), lastV = num(S.last_cm);
+    if (isFinite(lastT) && isFinite(lastV) && (!pts.length || lastT > pts[pts.length - 1].t)) pts.push({ t: lastT, v: lastV });
+    pts = pts.filter((p) => isFinite(p.t) && isFinite(p.v));
+    if (pts.length < 2) { fallback(); return; }
+    const TH = num(S.threshold_cm) || 15;
+
+    // ---- text alternative: summary sentence ----
+    const last = pts[pts.length - 1];
+    const peak = pts.reduce((a, b) => (b.v > a.v ? b : a));
+    const weekAgo = pts.find((p) => p.t >= last.t - 7 * 864e5);
+    const d7 = weekAgo ? last.v - weekAgo.v : NaN;
+    let since = -1;
+    for (let i = pts.length - 1; i >= 0 && pts[i].v >= TH; i--) since = i;
+    const days = new Map();
+    pts.forEach((p) => {
+      const k = fKey.format(p.t);
+      const d = days.get(k) || { t: p.t, min: Infinity, max: -Infinity };
+      d.min = Math.min(d.min, p.v); d.max = Math.max(d.max, p.v); days.set(k, d);
+    });
+    const dayList = [...days.values()];
+    const daysAbove = dayList.filter((d) => d.max >= TH).length;
+    const parts = [`Latest model value (${fDay.format(last.t)}, ${fTime.format(last.t)}): <b>${cmTxt(last.v)}</b>.`];
+    if (peak.v >= 0.5) parts.push(`Highest this season: ${cmTxt(peak.v)} on ${fDay.format(peak.t)}.`);
+    if (isFinite(d7)) parts.push(Math.abs(d7) < 1 ? "About unchanged over the last 7 days." : `${d7 > 0 ? "Grown" : "Melted"} by ${Math.abs(Math.round(d7))} cm over the last 7 days.`);
+    if (since === 0) parts.push(`Above ${TH} cm since the start of the model run.`);
+    else if (since > 0) parts.push(`Above ${TH} cm since ${fDay.format(pts[since].t)}.`);
+    else parts.push(daysAbove ? `Currently below ${TH} cm; above it on ${daysAbove} day${daysAbove > 1 ? "s" : ""} this season.` : `Not yet above ${TH} cm this season.`);
+    sumEl.innerHTML = parts.join(" ");
+
+    // ---- text alternative: daily table (newest first) ----
+    const tbl = $("icetable");
+    tbl.querySelector(".tblwrap").innerHTML = `<table>
+      <caption>Modeled ice thickness per day, ${esc(name)} (cm)</caption>
+      <thead><tr><th scope="col">Date</th><th scope="col">Lowest</th><th scope="col">Highest</th></tr></thead>
+      <tbody>${dayList.slice().reverse().map((d) => `<tr><th scope="row">${esc(fDayShort.format(d.t))}</th><td>${Math.round(d.min)}</td><td>${Math.round(d.max)}</td></tr>`).join("")}</tbody></table>`;
+    tbl.hidden = false;
+    $("icedl").innerHTML = `Data: <a href="${esc(seriesUrl)}" download>hourly values (JSON)</a> · <a href="${esc(plot)}" target="_blank" rel="noopener">chart as image (PNG)</a>`;
+
+    // ---- SVG chart ----
+    // Chart is drawn at the box's real pixel width, so text stays readable on phones.
+    let W = 900, Hh = 300;
+    const m = { l: 42, r: 14, t: 26, b: 30 };
+    const KEYHINT = "Hover or tap the chart, or focus it and use the arrow keys (Shift = one week).";
+    let view = pts, x, y, idx = -1, svg;
+
+    function draw() {
+      W = Math.round(Math.max(320, Math.min(1000, box.clientWidth - 8 || 900)));
+      Hh = W < 600 ? 250 : 300;
+      const ta = view[0].t, tb = view[view.length - 1].t;
+      const maxV = Math.max(TH + 5, ...view.map((p) => p.v));
+      const stepV = maxV > 120 ? 40 : maxV > 60 ? 20 : maxV > 30 ? 10 : 5;
+      const top = Math.ceil((maxV * 1.08) / stepV) * stepV;
+      x = (tt) => m.l + ((tt - ta) / Math.max(1, tb - ta)) * (W - m.l - m.r);
+      y = (v) => Hh - m.b - (Math.max(0, v) / top) * (Hh - m.t - m.b);
+      let g = "";
+      for (let v = 0; v <= top; v += stepV) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e6edf4"/><text x="${m.l - 7}" y="${y(v) + 4}" font-size="12" fill="#56657a" text-anchor="end">${v}</text>`;
+      g += `<text x="${m.l - 7}" y="12" font-size="11.5" fill="#56657a" text-anchor="end">cm</text>`;
+      // x ticks: months for long ranges, days for short ones
+      const span = (tb - ta) / 864e5;
+      let lastLab = "";
+      view.forEach((p) => {
+        const lab = span > 45 ? fMonth.format(p.t) : fKey.format(p.t);
+        if (lab === lastLab) return;
+        const first = lastLab === ""; lastLab = lab;
+        if (first && span <= 45) return;
+        if (span > 10 && span <= 45 && fWd.format(p.t) !== "Mon") return; // weekly ticks on Mondays
+        const txt = span > 45 ? lab : new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "numeric", month: "short" }).format(p.t);
+        g += `<line x1="${x(p.t)}" x2="${x(p.t)}" y1="${m.t}" y2="${Hh - m.b}" stroke="#f1f4f7"/><text x="${x(p.t) + 3}" y="${Hh - 10}" font-size="12" fill="#44546a" font-weight="600">${esc(txt)}</text>`;
+      });
+      // threshold
+      g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(TH)}" y2="${y(TH)}" stroke="#56657a" stroke-dasharray="5 4" stroke-width="1"/><text x="${W - m.r - 4}" y="${y(TH) - 5}" font-size="11.5" fill="#56657a" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">${TH} cm: roughly climbable</text>`;
+      // series
+      const line = view.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
+      g += `<path d="${line}L${x(tb).toFixed(1)},${y(0)}L${x(ta).toFixed(1)},${y(0)}Z" fill="rgba(63,169,224,.22)"/><path d="${line}" fill="none" stroke="#0a6aa6" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const lp = view[view.length - 1];
+      g += `<circle cx="${x(lp.t)}" cy="${y(lp.v)}" r="5" fill="#fff" stroke="#0a6aa6" stroke-width="2.4"/><text x="${x(lp.t) - 10}" y="${y(lp.v) - 10}" font-size="15" font-weight="800" fill="#0a6aa6" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(cmTxt(lp.v))}</text>`;
+      g += `<line id="ihl" x1="0" x2="0" y1="${m.t}" y2="${Hh - m.b}" stroke="#44546a" opacity="0"/><circle id="ihc" r="5.5" fill="#0a6aa6" stroke="#fff" stroke-width="2" opacity="0"/>`;
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" tabindex="0" role="img" aria-describedby="icesum" aria-label="Chart: modeled ice thickness of ${esc(name)}, ${esc(fDay.format(ta))} to ${esc(fDay.format(tb))}. Use the arrow keys to read single values; all values are in the table below.">${g}</svg>`;
+      svg = box.querySelector("svg");
+      idx = -1;
+      hint.textContent = KEYHINT;
+      bind();
+    }
+
+    function show(i) {
+      idx = Math.max(0, Math.min(view.length - 1, i));
+      const p = view[idx];
+      const hl = svg.querySelector("#ihl"), hc = svg.querySelector("#ihc");
+      hl.setAttribute("x1", x(p.t)); hl.setAttribute("x2", x(p.t)); hl.setAttribute("opacity", ".45");
+      hc.setAttribute("cx", x(p.t)); hc.setAttribute("cy", y(p.v)); hc.setAttribute("opacity", "1");
+      hint.textContent = `${fDayShort.format(p.t)}, ${fTime.format(p.t)}: ${cmTxt(p.v)}${p.v >= TH ? "" : ` (below ${TH} cm)`}`;
+    }
+    function hide() {
+      svg.querySelector("#ihl").setAttribute("opacity", "0"); svg.querySelector("#ihc").setAttribute("opacity", "0");
+      idx = -1; hint.textContent = KEYHINT;
+    }
+    function nearest(clientX) {
+      const r = svg.getBoundingClientRect();
+      const px = ((clientX - r.left) / r.width) * W;
+      let lo = 0, hi = view.length - 1;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (x(view[mid].t) < px) lo = mid; else hi = mid; }
+      return Math.abs(x(view[lo].t) - px) <= Math.abs(x(view[hi].t) - px) ? lo : hi;
+    }
+    function bind() {
+      svg.addEventListener("pointermove", (e) => show(nearest(e.clientX)));
+      svg.addEventListener("pointerdown", (e) => show(nearest(e.clientX)));
+      svg.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && document.activeElement !== svg) hide(); });
+      svg.addEventListener("blur", hide);
+      svg.addEventListener("keydown", (e) => {
+        const hrs = step / 3600e3, day = Math.round(24 / hrs), jump = e.shiftKey ? 7 * day : day;
+        const cur = idx < 0 ? view.length - 1 : idx;
+        let n = null;
+        if (e.key === "ArrowLeft" || e.key === "ArrowDown") n = idx < 0 ? cur : cur - jump;
+        else if (e.key === "ArrowRight" || e.key === "ArrowUp") n = idx < 0 ? cur : cur + jump;
+        else if (e.key === "Home") n = 0;
+        else if (e.key === "End") n = view.length - 1;
+        else if (e.key === "Escape") { hide(); return; }
+        if (n !== null) { e.preventDefault(); show(n); }
+      });
+    }
+
+    document.querySelectorAll(".ice-range button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".ice-range button").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+      const d = Number(b.dataset.days);
+      const v = d ? pts.filter((p) => p.t >= last.t - d * 864e5) : pts;
+      view = v.length >= 2 ? v : pts;
+      draw();
+    }));
+    draw();
+    let rw = box.clientWidth;
+    window.addEventListener("resize", () => {
+      if (Math.abs(box.clientWidth - rw) < 24) return;
+      rw = box.clientWidth; const keep = idx; draw(); if (keep >= 0) show(keep);
+    });
+  })();
 
   // ---------- sun: today bar + season chart ----------
   (function sun() {
