@@ -12,6 +12,7 @@ Aufruf aus dem IcePulse-Ordner:
     python scripts/structure_fehlende.py              # alle fehlenden
     python scripts/structure_fehlende.py --uids=866,869
     python scripts/structure_fehlende.py --trocken    # nur auflisten
+    python scripts/structure_fehlende.py --uids=2,3 --ersetzen   # vorhandene neu rechnen
 Braucht RSCRIPT_BIN (oder Rscript im PATH) und ICEFALL_DEM_DIR wie die anderen Skripte.
 """
 from __future__ import annotations
@@ -59,13 +60,42 @@ def anhaengen(ziel: Path, neu: Path):
     return len(zeilen) - 1
 
 
+def ersetzen(ziel: Path, neu: dict[int, str], alle_neu: set[int]):
+    """Zeilen der UIDs in alle_neu ersetzen (an ihrer Stelle) bzw. entfernen; neue anhängen."""
+    if not ziel.exists():
+        return
+    z = ziel.read_text(encoding="utf-8").splitlines()
+    out, gesetzt = [z[0]], set()
+    for l in z[1:]:
+        k = l.split(",", 1)[0]
+        u = int(k) if k.isdigit() else None
+        if u in alle_neu:
+            if u in neu and u not in gesetzt:
+                out.append(neu[u]); gesetzt.add(u)
+            continue
+        out.append(l)
+    out += [neu[u] for u in sorted(set(neu) - gesetzt)]
+    ziel.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+
+
+def zeilen_nach_uid(p: Path) -> dict[int, str]:
+    if not p.exists():
+        return {}
+    z = p.read_text(encoding="utf-8").splitlines()
+    return {int(l.split(",", 1)[0]): l for l in z[1:] if l.split(",", 1)[0].isdigit()}
+
+
 def main():
     args = sys.argv[1:]
     alle = uids(ROUTEN, ";")
     fertig = uids(ANALYSIS) | uids(QA)
     wahl = [a for a in args if a.startswith("--uids=")]
+    neu_rechnen = "--ersetzen" in args
+    if neu_rechnen and not wahl:
+        sys.exit("--ersetzen nur zusammen mit --uids=")
     if wahl:
-        ziel = sorted({int(u) for u in wahl[0][7:].split(",") if u.strip()} - fertig)
+        ziel = {int(u) for u in wahl[0][7:].split(",") if u.strip()}
+        ziel = sorted(ziel if neu_rechnen else ziel - fertig)
     else:
         ziel = sorted(alle - fertig)
     print(f"{len(alle)} Routen, {len(fertig)} mit Struktur (inkl. QA), {len(ziel)} zu rechnen.")
@@ -83,6 +113,12 @@ def main():
         if r.returncode != 0:
             sys.exit(f"03_build_icefall_structure.R ist mit Fehler {r.returncode} abgebrochen; nichts übernommen.")
         tmp = Path(tmp)
+        if neu_rechnen:
+            na = zeilen_nach_uid(tmp / "icefall_structure_analysis.csv")
+            nq = zeilen_nach_uid(tmp / "icefall_structure_qa.csv")
+            ersetzen(ANALYSIS, na, set(ziel))
+            ersetzen(QA, nq, set(ziel))
+            n_a, n_q = len(na), len(nq)
         # nur UIDs übernehmen, die noch fehlen (Schutz gegen Doppelte)
         for name in ("icefall_structure_analysis.csv", "icefall_structure_qa.csv"):
             p = tmp / name
@@ -91,9 +127,10 @@ def main():
                 if not z:
                     continue
                 rows = [z[0]] + [l for l in z[1:] if l.split(",", 1)[0].isdigit() and int(l.split(",", 1)[0]) not in fertig]
-                p.write_text("\n".join(rows) + "\n", encoding="utf-8")
-        n_a = anhaengen(ANALYSIS, tmp / "icefall_structure_analysis.csv")
-        n_q = anhaengen(QA, tmp / "icefall_structure_qa.csv")
+                p.write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
+        if not neu_rechnen:
+            n_a = anhaengen(ANALYSIS, tmp / "icefall_structure_analysis.csv")
+            n_q = anhaengen(QA, tmp / "icefall_structure_qa.csv")
         g_neu = tmp / "icefall_routes.geojson"
         if g_neu.exists():
             neu = json.loads(g_neu.read_text(encoding="utf-8"))
@@ -103,7 +140,7 @@ def main():
                 alt["features"] = [f for f in alt["features"] if f["properties"]["uid"] not in weg] + neu["features"]
             else:
                 alt = neu
-            GEOJSON.write_text(json.dumps(alt), encoding="utf-8")
+            GEOJSON.write_text(json.dumps(alt), encoding="utf-8", newline="\n")
     print(f"Übernommen: {n_a} Routen mit Struktur, {n_q} nur QA (Route nicht sicher erkannt).")
 
 
