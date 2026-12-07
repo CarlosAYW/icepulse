@@ -130,3 +130,7 @@ select.field { padding-right: 28px; }
   background: var(--ice); color: #fff; font-size: 12px; font-weight: 800;
 }
 .fbtn .badge:empty { display: none; }
+
+/* Imprint / privacy links at the bottom of every page */
+.legal-foot { text-align: center; padding: 18px 12px 26px; font-size: 13px; color: var(--ink-3); }
+.legal-foot a { color: var(--ink-3); }

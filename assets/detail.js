@@ -145,8 +145,9 @@
         <textarea id="comment" rows="2" placeholder="Comment (optional): ice state, conditions, hazards …"></textarea>
         <label class="drop" id="drop" for="file">📷 <b>Choose photos</b> or drop them here<br/><span class="small" id="fileStatus">No files selected</span></label>
         <input id="file" type="file" accept="image/*" multiple hidden/>
+        <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin:4px 0"><input type="checkbox" id="consent" style="margin-top:3px"/><span>I agree that my photos, date, rating and comment are stored and shown publicly on this website and used to improve the model (<a href="../privacy.html" target="_blank" rel="noopener">privacy policy</a>). I own the rights to the photos. I can withdraw my consent at any time by e-mail.</span></label>
         <div class="rowf"><button class="btn solid" id="btnUpload" type="button">Upload</button><span class="small" id="upStatus"></span></div>
-        <div class="small">Uploads are public. By uploading you confirm that you own the rights to the image. Please do not include personal data. Photos may be used to improve the model.</div>
+        <div class="small">Uploads are public. Please do not show recognisable people, licence plates or other personal data.</div>
       </div>
     </section>`;
 
@@ -447,6 +448,7 @@
   $("btnUpload").addEventListener("click", async () => {
     const up = $("upStatus");
     if (!picked.length) { up.textContent = "Please choose a photo."; return; }
+    if (!$("consent").checked) { up.textContent = "Please tick the consent box first."; return; }
     const shot = $("shotDate").value;
     if (!shot) { up.textContent = "Please set a date."; return; }
     const comment = $("comment").value.trim();
