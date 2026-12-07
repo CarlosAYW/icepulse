@@ -1324,6 +1324,10 @@ mod_last <- mod_last[which.max(mod_last$time), , drop = FALSE]
 
 plt <- ggplot(mod, aes(time, thickness_m)) +
   geom_area(fill = "#3fa9e0", alpha = 0.22, na.rm = TRUE) +
+  # 15 cm: from experience the ice is just climbable from here
+  geom_hline(yintercept = 0.15, linewidth = 0.35, linetype = "dashed", color = "#6b7a90") +
+  annotate("text", x = x_min, y = 0.15, label = "15 cm", hjust = -0.1, vjust = -0.5,
+           size = 3.4, color = "#6b7a90") +
   geom_line(color = "#0a6aa6", linewidth = 1.6, na.rm = TRUE, lineend = "round") +
   geom_point(data = mod_last, color = "#0a6aa6", fill = "white", shape = 21, size = 3.2, stroke = 1.6) +
   geom_label(

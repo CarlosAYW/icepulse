@@ -128,6 +128,8 @@
     .suggest a:hover, .suggest a.active { background: var(--ice-soft); }
     .suggest .s-name { font-weight: 650; }
     .suggest .s-meta { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+    .first-visit { display: inline-block; margin-top: 18px; color: #bfe3f7; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+    .first-visit:hover { color: #fff; }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px;
@@ -234,17 +236,85 @@
     .gallery-more { text-align: center; margin-top: 24px; }
     .empty { color: var(--ink-3); padding: 30px 0; }
 
+    /* Quick start */
+    .quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+    .q-step {
+      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 18px 18px 16px; display: grid; grid-template-columns: 54px 1fr; gap: 14px; align-items: start;
+    }
+    .q-ico {
+      width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--ice-soft); font-size: 26px; position: relative;
+    }
+    .q-ico span {
+      position: absolute; top: -7px; left: -7px; width: 22px; height: 22px; border-radius: 99px;
+      background: var(--ice); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center;
+    }
+    .q-step h3 { margin: 2px 0 4px; font-size: 16.5px; }
+    .q-step p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+    .q-step .ex { display: inline-block; margin-top: 6px; font-weight: 800; color: var(--ice); background: var(--ice-soft); border-radius: 6px; padding: 1px 7px; font-size: 13.5px; }
+    .note-safe {
+      margin-top: 14px; display: flex; gap: 10px; align-items: center;
+      background: #fff7e0; border: 1px solid #f0d58a; color: #5c4a00; border-radius: 10px; padding: 10px 14px; font-size: 14px;
+    }
+
+    /* Season comparison */
+    .season {
+      display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 0;
+      margin-top: 26px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+    }
+    .season-chart { padding: 16px 12px 8px 8px; }
+    .season-chart svg { display: block; width: 100%; height: auto; }
+    .season-chart svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .season-chart .past { fill: none; stroke: #c3cfdc; stroke-width: 1.6; transition: stroke .15s, stroke-width .15s; }
+    .season-chart .past.hi { stroke: #44546a; stroke-width: 2.6; }
+    .season-chart .typ { fill: none; stroke: #44546a; stroke-width: 2.2; stroke-dasharray: 7 5; }
+    .season-chart .cur-halo { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+    .season-chart .cur { fill: none; stroke: #0a6aa6; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .season-side {
+      background: var(--night); color: #fff; padding: 24px 24px 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .season-side .lab { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8fd3f5; }
+    .season-side .val { font-size: 46px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+    .season-side .val small { font-size: 20px; margin-left: 3px; }
+    .season-side .sm { font-size: 13.5px; color: rgba(255,255,255,.7); }
+    .cmp { border-radius: 10px; padding: 10px 12px; font-size: 15px; font-weight: 650; line-height: 1.35; background: rgba(255,255,255,.08); }
+    .cmp b { font-size: 18px; }
+    .cmp.up b { color: #6cc0ec; }
+    .cmp.down b { color: #ffb38a; }
+    .season-legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 4px 14px 14px; font-size: 13px; color: var(--ink-2); align-items: center; }
+    .season-legend i { display: inline-block; width: 26px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 4px solid #0a6aa6; border-radius: 2px; }
+    .season-legend i.t { border-top: 2px dashed #44546a; }
+    .season-legend i.p { border-top: 2px solid #c3cfdc; }
+    .winters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .winters button {
+      font: inherit; font-size: 12.5px; font-weight: 650; padding: 4px 10px; border-radius: 99px; cursor: pointer;
+      border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+    }
+    .winters button:hover, .winters button.on { background: #44546a; border-color: #44546a; color: #fff; }
+    .season-note { font-size: 12.5px; color: var(--ink-3); margin-top: 10px; max-width: 900px; }
+    @media (max-width: 900px) {
+      .quick { grid-template-columns: 1fr; }
+      .season { grid-template-columns: 1fr; }
+      .season-side { flex-direction: row; flex-wrap: wrap; }
+      .season-side > * { flex: 1 1 200px; }
+    }
+
     /* Model sketch */
+    .scene {
+      margin-top: 26px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 10px; overflow: hidden;
+    }
+    .scene svg { display: block; width: 100%; height: auto; }
+    .scene { overflow-x: auto; }
+    .scene-hint { display: none; text-align: center; font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+    .scene text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     .flow {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 26px;
-      margin-top: 28px;
-      position: relative;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-top: 22px;
     }
     .stage {
       background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
-      padding: 18px 18px 16px; position: relative; display: flex; flex-direction: column; gap: 10px;
+      padding: 16px; position: relative; display: flex; flex-direction: column; gap: 8px;
       border-top: 4px solid var(--c, var(--ice));
     }
     .stage:not(:last-child)::after {
@@ -252,42 +322,25 @@
       width: 18px; height: 18px; transform: translateY(-50%);
       background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a6aa6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
     }
-    .stage-h { display: flex; align-items: center; gap: 10px; }
+    .stage-h { display: flex; align-items: center; gap: 9px; }
     .stage-n {
-      width: 28px; height: 28px; flex: 0 0 auto; border-radius: 99px; display: grid; place-items: center;
-      background: var(--c, var(--ice)); color: #fff; font-weight: 800; font-size: 13.5px;
+      width: 26px; height: 26px; flex: 0 0 auto; border-radius: 99px; display: grid; place-items: center;
+      background: var(--c, var(--ice)); color: #fff; font-weight: 800; font-size: 13px;
     }
     .stage h3 { margin: 0; font-size: 16px; line-height: 1.2; }
-    .stage .when { font-size: 12.5px; color: var(--ink-3); margin-top: 1px; }
-    .io { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-    .io li { font-size: 13.5px; color: var(--ink-2); display: grid; grid-template-columns: 22px 1fr; gap: 6px; line-height: 1.35; }
-    .io li b { color: var(--ink); font-weight: 650; }
-    .eq {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 12.5px; line-height: 1.5;
-      background: #f2f6fa; border: 1px solid var(--line); border-radius: 8px;
-      padding: 8px 10px; color: var(--ink);
-    }
-    .eq .k { color: var(--ice); font-weight: 700; }
-    .eq .m { color: #b4441f; font-weight: 700; }
-    .out {
-      margin-top: auto; font-size: 13px; font-weight: 700; color: var(--c, var(--ice));
-      background: color-mix(in srgb, var(--c, #0a6aa6) 10%, white); border-radius: 8px; padding: 6px 10px;
-    }
-    .layers { display: grid; gap: 4px; }
-    .layer { border-radius: 6px; padding: 6px 9px; font-size: 12.5px; line-height: 1.3; }
-    .layer b { display: block; font-size: 13px; }
-    .layer.s { background: #dff1fc; color: #0b4d78; }
-    .layer.c { background: #9fd3f0; color: #08385a; }
-    .layer.r { background: #3b8fc4; color: #fff; }
+    .stage svg { width: 100%; height: auto; display: block; }
+    .stage svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .stage .cap { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
     .loop {
-      margin-top: 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-      background: var(--night); color: #fff; border-radius: var(--radius); padding: 16px 22px;
+      margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: center;
+      background: var(--night); color: #fff; border-radius: var(--radius); padding: 14px 22px;
     }
-    .loop .eq { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.15); color: #fff; font-size: 14px; }
-    .loop .eq .k { color: #8fd3f5; }
-    .loop .eq .m { color: #ffb38a; }
-    .loop p { margin: 0; font-size: 14px; color: rgba(255,255,255,.8); flex: 1 1 280px; }
+    .loop svg { width: 100%; height: auto; display: block; }
+    .loop svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .loop .big { font-size: 22px; font-weight: 800; letter-spacing: -.01em; margin: 0 0 4px; }
+    .loop .big .k { color: #8fd3f5; }
+    .loop .big .m { color: #ffb38a; }
+    .loop p { margin: 0; font-size: 14px; color: rgba(255,255,255,.78); }
     details.formulas {
       margin-top: 14px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
     }
@@ -307,6 +360,10 @@
     @media (max-width: 640px) {
       .flow { grid-template-columns: 1fr; gap: 28px; }
       .stage:not(:last-child)::after { display: block; right: auto; left: 50%; top: auto; bottom: -24px; transform: translateX(-50%) rotate(90deg); }
+      .loop { grid-template-columns: 1fr; }
+      .scene { padding: 4px; }
+      .scene svg { min-width: 760px; }
+      .scene-hint { display: block; }
       .ftable th, .ftable td { display: block; width: 100%; padding: 6px 16px; }
       .ftable th { padding-top: 12px; }
       .ftable td { border-top: 0; }
@@ -366,7 +423,8 @@
       <nav class="nav-links">
         <a class="keep" href="map.html">Map</a>
         <a href="list.html">All icefalls</a>
-        <a href="#how">How it works</a>
+        <a href="#season">This winter</a>
+        <a href="#model">How it works</a>
         <a class="cta" href="add_icefall.html">+ Add icefall</a>
       </nav>
     </div>
@@ -378,7 +436,7 @@
         <div>
           <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> <span id="heroUpdate">Daily model run</span></span>
           <h1>How much ice is on your route <em>today?</em></h1>
-          <p class="lead">IcePulse runs a physical ice-growth model every day for <b id="heroCount">hundreds of</b> icefalls in and around Tyrol. Every route gets its own ice-thickness curve – even where nobody has been yet.</p>
+          <p class="lead">Every day, IcePulse calculates how thick the ice on <b id="heroCount">hundreds of</b> icefalls in and around Tyrol probably is – from weather data, not from reports. Even where nobody has been yet.</p>
 
           <div class="search" role="search">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -390,6 +448,7 @@
             <a class="btn light" href="map.html">🗺️ Open the ice map</a>
             <a class="btn light" href="list.html">📋 Browse all icefalls</a>
           </div>
+          <a class="first-visit" href="#start">New here? See how it works in 3 steps ↓</a>
         </div>
 
         <a class="feature" id="feature" href="list.html" aria-label="Featured icefall chart">
@@ -401,12 +460,12 @@
             </div>
             <div class="big-num">
               <b id="featureNum">–</b>
-              <span>modeled ice</span>
+              <span>estimated ice today</span>
             </div>
           </div>
           <div class="chart-frame skeleton" id="featureChart"></div>
           <div class="feature-foot">
-            <span>Modeled ice thickness since 1 October</span>
+            <span>Ice thickness since 1 October</span>
             <span class="go">Open route →</span>
           </div>
         </a>
@@ -415,12 +474,65 @@
 
     <div class="wrap">
       <div class="stats" aria-label="Key figures">
-        <div class="stat"><b id="sCount">–</b><span>icefalls modeled</span></div>
-        <div class="stat"><b id="sIce">–</b><span>with ≥ 30 cm modeled ice</span></div>
-        <div class="stat"><b id="sAny">–</b><span>with any ice at all</span></div>
-        <div class="stat"><b id="sUpdate">–</b><span>last model run</span></div>
+        <div class="stat"><b id="sCount">–</b><span>icefalls tracked daily</span></div>
+        <div class="stat"><b id="sIce">–</b><span>with 30 cm or more ice</span></div>
+        <div class="stat"><b id="sAny">–</b><span>with some ice</span></div>
+        <div class="stat"><b id="sUpdate">–</b><span>last update</span></div>
       </div>
     </div>
+
+    <!-- Quick start for first-time visitors -->
+    <section class="block" id="start" style="padding-top:56px">
+      <div class="wrap">
+        <div class="kicker">New here? Start in 3 steps</div>
+        <h2>What you see on IcePulse</h2>
+        <div class="quick">
+          <div class="q-step">
+            <div class="q-ico" aria-hidden="true"><span>1</span>🔎</div>
+            <div><h3>Find your icefall</h3><p>Type a name in the search box above, or browse the <a href="map.html">map</a> or the <a href="list.html">list</a>.</p></div>
+          </div>
+          <div class="q-step">
+            <div class="q-ico" aria-hidden="true"><span>2</span>🧊</div>
+            <div><h3>Read the number</h3><p>How thick the ice probably is today – <b>calculated from weather data</b>, not measured.</p><span class="ex">e.g. 45 cm</span></div>
+          </div>
+          <div class="q-step">
+            <div class="q-ico" aria-hidden="true"><span>3</span>📈</div>
+            <div><h3>Look at the curve</h3><p>Going up: the ice is growing. Going down: it is melting. The right end is today.</p></div>
+          </div>
+        </div>
+        <div class="note-safe"><span aria-hidden="true">⚠️</span><span>A model estimate, not a safety rating. Always judge the ice on site.</span></div>
+      </div>
+    </section>
+
+    <!-- Season comparison -->
+    <section class="block" id="season" hidden>
+      <div class="wrap">
+        <div class="kicker">This winter vs. past winters</div>
+        <h2>Is it a good ice winter so far?</h2>
+        <p class="sub">Typical ice thickness of <span class="nRef">107</span> reference icefalls across Tyrol – this winter in blue, every winter since 2012/13 in grey.</p>
+        <div class="season">
+          <div>
+            <div class="season-chart" id="seasonChart"></div>
+            <div class="season-legend">
+              <span><i></i>this winter</span>
+              <span><i class="t"></i>typical winter</span>
+              <span><i class="p"></i>past winters</span>
+            </div>
+          </div>
+          <div class="season-side">
+            <div>
+              <div class="lab">This winter, <span id="seasonDate">today</span></div>
+              <div class="val" id="seasonVal">–</div>
+              <div class="sm">typical ice on the reference icefalls</div>
+            </div>
+            <div class="cmp" id="seasonCmp">&nbsp;</div>
+            <div class="cmp" id="seasonRank">&nbsp;</div>
+          </div>
+        </div>
+        <div class="winters" id="winterBtns" aria-label="Highlight a past winter"></div>
+        <p class="season-note">Median over the same <span class="nRef">107</span> routes every day. Past winters come from the decadal model runs of the master thesis (station data, 2012/13–2025/26); this winter from the daily IcePulse run. The model was slightly corrected after the thesis, so small differences between the two are possible.</p>
+      </div>
+    </section>
 
     <!-- Gallery -->
     <section class="block" id="curves">
@@ -465,68 +577,224 @@
       <div class="wrap">
         <div class="kicker">Under the hood</div>
         <h2>How the ice thickness is calculated</h2>
-        <p class="sub">For every icefall, the model steps through the season in 10-minute steps, starting on 1 October. Each step takes four stages:</p>
+        <p class="sub">One sketch, four steps – repeated every 10 minutes for every icefall.</p>
 
+        <!-- Big scene -->
+        <div class="scene">
+          <svg viewBox="0 0 1100 400" role="img" aria-label="Sketch of a valley: weather station on the valley floor, cold-air pool and inversion above it, an icefall on a cliff higher up, wind and sun reaching the icefall, INCA grid in the sky, and a zoom into the ice layers.">
+            <defs>
+              <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcecf8"/><stop offset="1" stop-color="#f6fafd"/></linearGradient>
+              <linearGradient id="rockG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aabbe"/><stop offset="1" stop-color="#5d6f84"/></linearGradient>
+              <linearGradient id="iceG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8fd3f5"/></linearGradient>
+              <marker id="aO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+              <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#44546a"/></marker>
+              <marker id="aP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a4fc0"/></marker>
+              <clipPath id="zoomClip"><circle cx="945" cy="292" r="80"/></clipPath>
+            </defs>
+
+            <rect width="1100" height="400" fill="url(#skyG)"/>
+
+            <!-- INCA grid -->
+            <g stroke="#7a4fc0" stroke-dasharray="5 4" stroke-width="1.4" fill="rgba(122,79,192,.05)">
+              <rect x="760" y="22" width="70" height="50"/><rect x="830" y="22" width="70" height="50"/><rect x="900" y="22" width="70" height="50"/>
+              <rect x="760" y="72" width="70" height="50"/><rect x="830" y="72" width="70" height="50"/><rect x="900" y="72" width="70" height="50"/>
+            </g>
+            <text x="985" y="44" font-size="15" font-weight="800" fill="#7a4fc0">INCA</text>
+            <text x="985" y="62" font-size="12.5" fill="#7a4fc0">wind + sun</text>
+            <text x="985" y="78" font-size="12.5" fill="#7a4fc0">at the icefall</text>
+
+            <!-- Sun path -->
+            <path d="M70,160 Q400,-60 760,150" fill="none" stroke="#f6b93b" stroke-width="2" stroke-dasharray="3 6" opacity=".8"/>
+            <!-- low sun, blocked -->
+            <circle cx="112" cy="122" r="13" fill="#f6b93b" opacity=".45"/>
+            <line x1="124" y1="124" x2="304" y2="148" stroke="#5d6f84" stroke-width="3" stroke-dasharray="7 5"/>
+            <g stroke="#d64545" stroke-width="4" stroke-linecap="round"><line x1="302" y1="141" x2="316" y2="155"/><line x1="316" y1="141" x2="302" y2="155"/></g>
+            <!-- high sun, hitting the wall -->
+            <g stroke="#f6b93b" stroke-width="3" stroke-linecap="round">
+              <line x1="430" y1="12" x2="430" y2="20"/><line x1="430" y1="84" x2="430" y2="92"/>
+              <line x1="390" y1="52" x2="398" y2="52"/><line x1="462" y1="52" x2="470" y2="52"/>
+              <line x1="402" y1="24" x2="408" y2="30"/><line x1="452" y1="74" x2="458" y2="80"/>
+              <line x1="458" y1="24" x2="452" y2="30"/><line x1="408" y1="74" x2="402" y2="80"/>
+            </g>
+            <circle cx="430" cy="52" r="22" fill="#f6b93b"/>
+            <line x1="452" y1="66" x2="700" y2="200" stroke="#f59e0b" stroke-width="3.2" marker-end="url(#aO)"/>
+
+            <!-- Wind -->
+            <g fill="none" stroke="#44546a" stroke-width="2.6" stroke-linecap="round" marker-end="url(#aG)">
+              <path d="M488,178 q30,-10 60,0 t60,0 t58,4"/>
+              <path d="M500,212 q30,-10 60,0 t60,0 t48,4"/>
+            </g>
+            <text x="488" y="164" font-size="13.5" font-weight="700" fill="#44546a">wind</text>
+
+            <!-- Terrain -->
+            <path d="M0,400 L0,205 L110,130 L200,70 L290,140 L380,190 L460,290 L520,338 L640,342 L700,322 L716,300 L718,172 L790,150 L880,104 L970,146 L1100,178 L1100,400 Z" fill="url(#rockG)"/>
+            <path d="M178,86 L200,70 L224,88 L211,86 L201,94 L190,86 Z" fill="#fff"/>
+            <path d="M858,116 L880,104 L904,117 L890,116 L880,124 L870,117 Z" fill="#fff"/>
+            <text x="150" y="214" font-size="13" font-weight="700" fill="#fff">terrain shadow</text>
+            <text x="150" y="231" font-size="12.5" fill="#e8eef5">= no sun melt</text>
+
+            <!-- Inversion + cold-air pool -->
+            <line x1="430" y1="262" x2="716" y2="262" stroke="#7a4fc0" stroke-width="2" stroke-dasharray="7 5"/>
+            <text x="438" y="255" font-size="13" font-weight="700" fill="#7a4fc0">inversion</text>
+            <path d="M462,292 L712,292 L716,300 L700,322 L640,342 L520,338 Z" fill="#3fa9e0" opacity=".38"/>
+            <text x="500" y="314" font-size="13" font-weight="800" fill="#0b4d78">cold-air pool</text>
+
+            <!-- Station -->
+            <line x1="610" y1="341" x2="610" y2="300" stroke="#1f2d3d" stroke-width="3"/>
+            <rect x="600" y="290" width="20" height="13" rx="2" fill="#1f2d3d"/>
+            <line x1="602" y1="286" x2="618" y2="286" stroke="#1f2d3d" stroke-width="2"/>
+            <circle cx="602" cy="285" r="3" fill="#1f2d3d"/><circle cx="618" cy="285" r="3" fill="#1f2d3d"/>
+            <text x="560" y="372" font-size="13.5" font-weight="800" fill="#fff">station</text>
+            <text x="560" y="389" font-size="12.5" fill="#e8eef5">temperature, humidity</text>
+
+            <!-- Δz -->
+            <g stroke="#7a4fc0" stroke-width="2.2"><line x1="672" y1="338" x2="672" y2="240" marker-start="url(#aP)" marker-end="url(#aP)"/></g>
+            <text x="652" y="234" font-size="15" font-weight="800" fill="#7a4fc0">Δz</text>
+
+            <!-- Icefall -->
+            <path d="M703,176 L719,176 L719,298 L714,286 L711,300 L707,284 L703,296 L701,278 L702,230 Z" fill="url(#iceG)" stroke="#3fa9e0" stroke-width="1.5"/>
+            <g stroke="#bfe3f7" stroke-width="1.2"><line x1="707" y1="186" x2="707" y2="276"/><line x1="712" y1="182" x2="712" y2="290"/><line x1="716" y1="184" x2="716" y2="282"/></g>
+            <text x="730" y="214" font-size="14" font-weight="800" fill="#fff">icefall</text>
+
+            <!-- Zoom into layers -->
+            <line x1="720" y1="250" x2="866" y2="276" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="945" cy="292" r="82" fill="#fff"/>
+            <g clip-path="url(#zoomClip)">
+              <rect x="860" y="200" width="200" height="190" fill="#f6fafd"/>
+              <rect x="896" y="200" width="34" height="190" fill="#dff1fc"/>
+              <rect x="930" y="200" width="30" height="190" fill="#9fd3f0"/>
+              <rect x="960" y="200" width="16" height="190" fill="#3b8fc4"/>
+              <rect x="976" y="200" width="80" height="190" fill="#7d8ea3"/>
+            </g>
+            <circle cx="945" cy="292" r="80" fill="none" stroke="#0b4d78" stroke-width="2.5"/>
+            <g font-size="12" font-weight="800" text-anchor="middle">
+              <text transform="translate(917,292) rotate(-90)" fill="#0b4d78">surface</text>
+              <text transform="translate(949,292) rotate(-90)" fill="#08385a">core</text>
+              <text transform="translate(972,292) rotate(-90)" fill="#fff">reserve</text>
+              <text transform="translate(1004,292) rotate(-90)" fill="#fff">rock</text>
+            </g>
+            <line x1="868" y1="262" x2="892" y2="262" stroke="#f59e0b" stroke-width="3" marker-end="url(#aO)"/>
+            <line x1="868" y1="322" x2="892" y2="322" stroke="#0a6aa6" stroke-width="3" marker-end="url(#aG)"/>
+
+            <!-- Step badges -->
+            <g font-size="14" font-weight="800" text-anchor="middle" fill="#fff">
+              <circle cx="638" cy="292" r="14" fill="#44546a"/><text x="638" y="297">1</text>
+              <circle cx="744" cy="47" r="14" fill="#44546a"/><text x="744" y="52">1</text>
+              <circle cx="696" cy="270" r="14" fill="#7a4fc0"/><text x="696" y="275">2</text>
+              <circle cx="690" cy="168" r="14" fill="#0a6aa6"/><text x="690" y="173">3</text>
+              <circle cx="945" cy="204" r="14" fill="#0b4d78"/><text x="945" y="209">4</text>
+            </g>
+          </svg>
+        </div>
+        <div class="scene-hint">← swipe to see the whole sketch →</div>
+
+        <!-- Four steps -->
         <div class="flow">
-          <!-- 1 Inputs -->
           <div class="stage" style="--c:#44546a">
-            <div class="stage-h"><span class="stage-n">1</span><div><h3>Collect the weather</h3><div class="when">every 10 min since 1 Oct</div></div></div>
-            <ul class="io">
-              <li><span>🌡️</span><span><b>Air temperature + humidity</b> from the nearest station (GeoSphere / LWD Tirol)</span></li>
-              <li><span>💨</span><span><b>Wind + global radiation</b> from INCA at the icefall itself</span></li>
-              <li><span>🌫️</span><span><b>Inversion</b> detected from valley vs. mountain stations (Imst, Muttekopf, Maldonkopf)</span></li>
-              <li><span>⛰️</span><span><b>Terrain per route:</b> sun-hours behind the horizon, wall aspect + tilt, wind exposure by direction, cold-air-pool potential</span></li>
-            </ul>
-            <div class="out">→ weather at the station + route profile</div>
+            <div class="stage-h"><span class="stage-n">1</span><h3>Weather in</h3></div>
+            <svg viewBox="0 0 240 120" aria-hidden="true">
+              <!-- thermometer + drop -->
+              <rect x="26" y="14" width="14" height="66" rx="7" fill="#fff" stroke="#44546a" stroke-width="2"/>
+              <rect x="30" y="42" width="6" height="42" fill="#e8743b"/>
+              <circle cx="33" cy="88" r="11" fill="#e8743b" stroke="#44546a" stroke-width="2"/>
+              <path d="M60,46 C60,46 50,60 50,67 a10,10 0 0 0 20,0 C70,60 60,46 60,46 Z" fill="#3fa9e0"/>
+              <!-- INCA grid with wind + sun -->
+              <g stroke="#7a4fc0" stroke-dasharray="4 3" fill="none" stroke-width="1.3"><rect x="94" y="16" width="30" height="30"/><rect x="124" y="16" width="30" height="30"/><rect x="94" y="46" width="30" height="30"/><rect x="124" y="46" width="30" height="30"/></g>
+              <circle cx="139" cy="31" r="8" fill="#f6b93b"/>
+              <path d="M98,62 q10,-6 20,0 t20,0 t14,2" fill="none" stroke="#44546a" stroke-width="2.4" stroke-linecap="round" marker-end="url(#aG)"/>
+              <!-- terrain with half-hidden sun -->
+              <circle cx="206" cy="42" r="12" fill="#f6b93b"/>
+              <path d="M172,82 L198,36 L214,58 L232,82 Z" fill="#7d8ea3"/>
+              <path d="M192,47 L198,36 L205,46 Z" fill="#fff"/>
+              <g font-size="12" font-weight="700" fill="#44546a" text-anchor="middle">
+                <text x="46" y="114">station</text><text x="124" y="114">INCA</text><text x="202" y="114">terrain</text>
+              </g>
+            </svg>
+            <p class="cap">Temperature + humidity, wind + sun, shadow + aspect.</p>
           </div>
 
-          <!-- 2 Temperature at the ice -->
           <div class="stage" style="--c:#7a4fc0">
-            <div class="stage-h"><span class="stage-n">2</span><div><h3>Move it to the icefall</h3><div class="when">station → route elevation</div></div></div>
-            <div class="eq">
-              T<sub>ice</sub> = T<sub>station</sub> − <span class="k">0.65 K</span>/100 m · Δz<br/>
-              <span style="color:var(--ink-3)">or the measured inversion profile when an inversion is active</span><br/>
-              − <span class="k">cold-air pool</span> (up to 6.5 K)
-            </div>
-            <ul class="io">
-              <li><span>🧊</span><span><b>Freezing degree-hours</b> FDH = how far below 0 °C</span></li>
-              <li><span>💧</span><span><b>Positive degree-hours</b> PDH = how far above 0 °C</span></li>
-            </ul>
-            <div class="out">→ FDH and PDH at the route</div>
+            <div class="stage-h"><span class="stage-n">2</span><h3>Shift to the route</h3></div>
+            <svg viewBox="0 0 240 120" aria-hidden="true">
+              <line x1="24" y1="104" x2="230" y2="104" stroke="#9aa6b2" stroke-width="1.5" marker-end="url(#aG)"/>
+              <line x1="24" y1="104" x2="24" y2="8" stroke="#9aa6b2" stroke-width="1.5" marker-end="url(#aG)"/>
+              <text x="228" y="117" font-size="11" fill="#6b7a90" text-anchor="end">warmer →</text>
+              <text transform="translate(14,60) rotate(-90)" font-size="11" fill="#6b7a90" text-anchor="middle">higher →</text>
+              <ellipse cx="150" cy="92" rx="46" ry="10" fill="#3fa9e0" opacity=".3"/>
+              <line x1="150" y1="92" x2="96" y2="24" stroke="#44546a" stroke-width="2.6"/>
+              <path d="M150,92 L186,60 L150,24" fill="none" stroke="#7a4fc0" stroke-width="2.4" stroke-dasharray="6 4"/>
+              <circle cx="150" cy="92" r="6" fill="#1f2d3d"/>
+              <circle cx="96" cy="24" r="6.5" fill="#8fd3f5" stroke="#0a6aa6" stroke-width="2"/>
+              <circle cx="150" cy="24" r="6.5" fill="#fff" stroke="#7a4fc0" stroke-width="2"/>
+              <text x="108" y="96" font-size="11.5" font-weight="700" fill="#1f2d3d" text-anchor="end">station</text>
+              <text x="84" y="20" font-size="11.5" font-weight="700" fill="#0a6aa6" text-anchor="end">icefall</text>
+              <text x="190" y="52" font-size="11" font-weight="700" fill="#7a4fc0">inversion</text>
+              <text x="146" y="117" font-size="10.5" font-weight="700" fill="#0b4d78" text-anchor="middle">cold pool</text>
+            </svg>
+            <p class="cap">Colder higher up – unless an inversion turns it around.</p>
           </div>
 
-          <!-- 3 Growth / melt -->
           <div class="stage" style="--c:#0a6aa6">
-            <div class="stage-h"><span class="stage-n">3</span><div><h3>Grow and melt</h3><div class="when">per 10-minute step</div></div></div>
-            <div class="eq">
-              <span class="k">Growth</span> = 0.50 mm · FDH<br/>
-              &nbsp;× wind × dry air<br/>
-              &nbsp;× insulation × saturation (max ≈ 0.9 m)
-            </div>
-            <div class="eq">
-              <span class="m">Melt</span> = 0.60 mm · PDH × wind<br/>
-              &nbsp;+ 0.35 mm/MJ · sun absorbed<br/>
-              &nbsp;&nbsp;&nbsp;<span style="color:var(--ink-3)">(only while sun is on the wall, × incidence angle, albedo 0.5)</span><br/>
-              &nbsp;× protection of thick ice × spring factor
-            </div>
-            <div class="out">→ mm of new ice and mm of melt</div>
+            <div class="stage-h"><span class="stage-n">3</span><h3>Grow &amp; melt</h3></div>
+            <svg viewBox="0 0 240 120" aria-hidden="true">
+              <path d="M108,10 L132,10 L132,96 L126,84 L122,104 L117,86 L112,98 L108,80 Z" fill="url(#iceG)" stroke="#3fa9e0" stroke-width="1.6"/>
+              <g stroke="#0a6aa6" stroke-width="2.8" stroke-linecap="round" marker-end="url(#aG)">
+                <line x1="58" y1="28" x2="100" y2="34"/><line x1="58" y1="56" x2="100" y2="56"/><line x1="58" y1="84" x2="100" y2="78"/>
+              </g>
+              <g stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round" marker-end="url(#aO)">
+                <line x1="140" y1="34" x2="182" y2="28"/><line x1="140" y1="74" x2="182" y2="80"/>
+              </g>
+              <g font-size="12" font-weight="700">
+                <text x="52" y="32" fill="#0a6aa6" text-anchor="end">frost</text>
+                <text x="52" y="60" fill="#0a6aa6" text-anchor="end">wind</text>
+                <text x="52" y="88" fill="#0a6aa6" text-anchor="end">dry air</text>
+                <text x="188" y="32" fill="#c46a0a">sun</text>
+                <text x="188" y="84" fill="#c46a0a">warm air</text>
+              </g>
+              <text x="56" y="116" font-size="11.5" font-weight="800" fill="#0a6aa6" text-anchor="middle">+ ice</text>
+              <text x="190" y="116" font-size="11.5" font-weight="800" fill="#c46a0a" text-anchor="middle">− ice</text>
+            </svg>
+            <p class="cap">Thick ice grows slower and is capped near 0.9 m.</p>
           </div>
 
-          <!-- 4 Layers -->
           <div class="stage" style="--c:#0b4d78">
-            <div class="stage-h"><span class="stage-n">4</span><div><h3>Update the ice layers</h3><div class="when">surface melts first</div></div></div>
-            <div class="layers">
-              <div class="layer s"><b>Surface ice</b>takes most new growth, melts first</div>
-              <div class="layer c"><b>Core ice</b>2–58 % of the growth; melts only with what is left over</div>
-              <div class="layer r"><b>Core reserve</b>protected ice at cold, sheltered routes</div>
-            </div>
-            <div class="out">→ thickness = surface + core</div>
+            <div class="stage-h"><span class="stage-n">4</span><h3>Ice layers</h3></div>
+            <svg viewBox="0 0 240 120" aria-hidden="true">
+              <rect x="70" y="8" width="44" height="96" fill="#dff1fc"/>
+              <rect x="114" y="8" width="36" height="96" fill="#9fd3f0"/>
+              <rect x="150" y="8" width="20" height="96" fill="#3b8fc4"/>
+              <rect x="170" y="8" width="56" height="96" fill="#7d8ea3"/>
+              <g font-size="11.5" font-weight="800" text-anchor="middle">
+                <text transform="translate(96,56) rotate(-90)" fill="#0b4d78">surface</text>
+                <text transform="translate(136,56) rotate(-90)" fill="#08385a">core</text>
+                <text transform="translate(164,56) rotate(-90)" fill="#fff">reserve</text>
+                <text transform="translate(202,56) rotate(-90)" fill="#fff">rock</text>
+              </g>
+              <line x1="16" y1="34" x2="64" y2="34" stroke="#f59e0b" stroke-width="3" marker-end="url(#aO)"/>
+              <line x1="16" y1="78" x2="64" y2="78" stroke="#0a6aa6" stroke-width="3" marker-end="url(#aG)"/>
+              <text x="16" y="26" font-size="11.5" font-weight="700" fill="#c46a0a">melt</text>
+              <text x="16" y="96" font-size="11.5" font-weight="700" fill="#0a6aa6">growth</text>
+              <text x="148" y="118" font-size="11.5" font-weight="800" fill="#0b4d78" text-anchor="middle">thickness = surface + core</text>
+            </svg>
+            <p class="cap">Melt eats the surface first – the core holds longer.</p>
           </div>
         </div>
 
+        <!-- Loop -->
         <div class="loop">
-          <div class="eq">H<sub>next</sub> = H<sub>now</sub> + <span class="k">growth</span> − <span class="m">melt</span></div>
-          <p>144 steps per day – about 30 000 per route over a full season (October to April). The last value is the number you see on the cards, the whole series is the curve.</p>
+          <svg viewBox="0 0 430 112" aria-hidden="true">
+            <line x1="12" y1="98" x2="420" y2="98" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+            <polyline fill="none" stroke="#8fd3f5" stroke-width="2.6" stroke-linejoin="round"
+              points="12,91.2 22,91.2 22,86.4 32,86.4 32,81.6 42,81.6 42,76.8 52,76.8 52,72.0 62,72.0 62,67.2 72,67.2 72,62.4 82,62.4 82,57.6 92,57.6 92,52.8 102,52.8 102,48.0 112,48.0 112,55.5 122,55.5 122,51.0 132,51.0 132,46.5 142,46.5 142,40.5 152,40.5 152,54.0 162,54.0 162,67.5 172,67.5 172,63.0 182,63.0 182,58.5 192,58.5 192,52.5 202,52.5 202,46.5 212,46.5 212,43.5 222,43.5 222,39.0 232,39.0 232,33.0 242,33.0 242,40.5 252,40.5 252,37.5 262,37.5 262,34.5 272,34.5 272,37.5 282,37.5 282,33.0 292,33.0 292,30.0 302,30.0 302,25.5 312,25.5 312,21.0 322,21.0 322,28.5 332,28.5 332,22.5 342,22.5 342,18.0 352,18.0 352,24.0 362,24.0 362,30.0 372,30.0 372,36.0 382,36.0 382,42.0 392,42.0 392,48.0 402,48.0 402,54.0 412,54.0"/>
+            <circle cx="412" cy="54" r="5" fill="#fff"/>
+            <text x="12" y="110" font-size="11" fill="rgba(255,255,255,.6)">1 Oct</text>
+            <text x="420" y="110" font-size="11" fill="#fff" font-weight="700" text-anchor="end">today</text>
+            <text x="157" y="36" font-size="11" fill="#ffb38a" font-weight="700" text-anchor="middle">warm spell</text>
+          </svg>
+          <div>
+            <p class="big">H + <span class="k">growth</span> − <span class="m">melt</span></p>
+            <p>Every 10 minutes, 144 × a day, from 1 October until today. The last point is the number on the cards.</p>
+          </div>
         </div>
 
         <details class="formulas">
@@ -623,6 +891,8 @@
 
   <script>
     (function () {
+      const scene = document.querySelector(".scene");
+      if (scene && scene.scrollWidth > scene.clientWidth) scene.scrollLeft = (scene.scrollWidth - scene.clientWidth) * 0.72;
       const $ = (id) => document.getElementById(id);
       const pad = (u) => String(u).padStart(3, "0");
       const detailUrl = (r) => `icefalls/uid_${pad(r.uid)}.html`;
@@ -646,6 +916,136 @@
       }
 
       // ---------- Last update ----------
+      // ---------- Season comparison ----------
+      fetch("season_compare.json", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then(drawSeason)
+        .catch(() => {});
+
+      function drawSeason(d) {
+        const past = (d.past || []).filter((p) => Array.isArray(p.values) && p.values.length);
+        if (!past.length) return;
+        $("season").hidden = false;
+        document.querySelectorAll(".nRef").forEach((e) => (e.textContent = d.n_reference_routes));
+
+        const N = d.season_days || 212;
+        const narrow = $("seasonChart").clientWidth < 620;
+        const W = narrow ? 520 : 1000, H = narrow ? 400 : 440, m = { l: 66, r: narrow ? 14 : 24, t: 22, b: 44 };
+        const cur = (d.current && d.current.values) || [];
+        const all = past.flatMap((p) => p.values).concat(cur, d.typical || []).filter((v) => v != null);
+        const ymax = Math.max(0.1, Math.ceil(Math.max(...all) * 10) / 10);
+        const X = (i) => m.l + (i / (N - 1)) * (W - m.l - m.r);
+        const Y = (v) => H - m.b - (v / ymax) * (H - m.t - m.b);
+        const path = (vals) => {
+          let s = "", pen = false;
+          vals.forEach((v, i) => {
+            if (v == null) { pen = false; return; }
+            s += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1);
+            pen = true;
+          });
+          return s;
+        };
+
+        let g = "";
+        // grid + y labels (cm)
+        const step = ymax > 0.5 ? 0.2 : 0.1;
+        for (let v = 0; v <= ymax + 1e-9; v += step) {
+          g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6ecf2"/>`;
+          g += `<text x="${m.l - 8}" y="${Y(v) + 4}" font-size="16" fill="#6b7a90" text-anchor="end">${Math.round(v * 100)} cm</text>`;
+        }
+        // months
+        const months = [["Oct", 0], ["Nov", 31], ["Dec", 61], ["Jan", 92], ["Feb", 123], ["Mar", 151], ["Apr", 182], ["", N]];
+        for (let k = 0; k < months.length - 1; k++) {
+          const a = months[k][1], b = Math.min(months[k + 1][1], N - 1);
+          g += `<line x1="${X(a)}" x2="${X(a)}" y1="${m.t}" y2="${H - m.b}" stroke="#eef2f6"/>`;
+          g += `<text x="${(X(a) + X(b)) / 2}" y="${H - m.b + 24}" font-size="17" font-weight="600" fill="#44546a" text-anchor="middle">${months[k][0]}</text>`;
+        }
+        g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#9aa6b2"/>`;
+        // 15 cm: from experience the ice is just climbable from here
+        if (ymax >= 0.15) {
+          g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0.15)}" y2="${Y(0.15)}" stroke="#6b7a90" stroke-width="1" stroke-dasharray="5 4"/>`;
+          g += `<text x="${m.l + 6}" y="${Y(0.15) - 6}" font-size="14" fill="#6b7a90">15 cm</text>`;
+        }
+        // past winters
+        past.forEach((p, i) => { g += `<path class="past" data-i="${i}" d="${path(p.values)}"><title>${esc(p.winter)} – peak ${Math.round(p.peak_m * 100)} cm</title></path>`; });
+        g += `<g id="hiLabel"></g>`;
+        // typical winter
+        if (d.typical && d.typical.length) {
+          g += `<path class="typ" d="${path(d.typical)}"/>`;
+          const ti = Math.min(d.typical.length - 1, 196);
+          g += `<text x="${X(ti)}" y="${Y(d.typical[ti]) - 10}" font-size="16" font-weight="700" fill="#44546a" text-anchor="end">typical</text>`;
+        }
+        // current winter on top
+        let lastI = -1;
+        for (let i = cur.length - 1; i >= 0; i--) if (cur[i] != null) { lastI = i; break; }
+        if (lastI >= 0) {
+          const pd = path(cur);
+          g += `<line x1="${X(lastI)}" x2="${X(lastI)}" y1="${m.t}" y2="${H - m.b}" stroke="#0a6aa6" stroke-dasharray="3 4" opacity=".5"/>`;
+          g += `<path class="cur-halo" d="${pd}"/><path class="cur" d="${pd}"/>`;
+          g += `<circle cx="${X(lastI)}" cy="${Y(cur[lastI])}" r="8" fill="#0a6aa6" stroke="#fff" stroke-width="3"/>`;
+          const lx = X(lastI) + 14, anchor = lastI > N * 0.75 ? "end" : "start";
+          g += `<text x="${anchor === "end" ? X(lastI) - 14 : lx}" y="${Y(cur[lastI]) - 14}" font-size="19" font-weight="800" fill="#0a6aa6" text-anchor="${anchor}" stroke="#fff" stroke-width="5" paint-order="stroke">${esc(d.current.winter)}: ${Math.round(cur[lastI] * 100)} cm</text>`;
+        }
+        $("seasonChart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ice thickness this winter compared with past winters">${g}</svg>`;
+
+        // highlight a past winter
+        const svg = $("seasonChart").querySelector("svg");
+        const hiLabel = svg.querySelector("#hiLabel");
+        function highlight(i) {
+          svg.querySelectorAll(".past").forEach((el) => el.classList.toggle("hi", +el.dataset.i === i));
+          document.querySelectorAll("#winterBtns button").forEach((b) => b.classList.toggle("on", +b.dataset.i === i));
+          hiLabel.innerHTML = "";
+          if (i == null || i < 0) return;
+          const p = past[i];
+          let pi = 0; p.values.forEach((v, k) => { if (v != null && v > p.values[pi]) pi = k; });
+          hiLabel.innerHTML = `<text x="${X(pi)}" y="${Y(p.values[pi]) - 10}" font-size="17" font-weight="800" fill="#44546a" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">${esc(p.winter)}</text>`;
+          const el = svg.querySelector(`.past[data-i="${i}"]`);
+          if (el) el.parentNode.insertBefore(el, hiLabel);
+        }
+        svg.querySelectorAll(".past").forEach((el) => {
+          el.style.cursor = "pointer";
+          el.addEventListener("mouseenter", () => highlight(+el.dataset.i));
+          el.addEventListener("mouseleave", () => highlight(-1));
+        });
+        $("winterBtns").innerHTML = past.map((p, i) => `<button type="button" data-i="${i}">${esc(p.winter)}</button>`).join("");
+        $("winterBtns").querySelectorAll("button").forEach((b) => {
+          b.addEventListener("mouseenter", () => highlight(+b.dataset.i));
+          b.addEventListener("mouseleave", () => { if (!b.classList.contains("pinned")) highlight(-1); });
+          b.addEventListener("click", () => {
+            const on = !b.classList.contains("pinned");
+            $("winterBtns").querySelectorAll("button").forEach((o) => o.classList.remove("pinned"));
+            if (on) b.classList.add("pinned");
+            highlight(on ? +b.dataset.i : -1);
+          });
+        });
+
+        // side panel
+        if (lastI < 0) {
+          $("seasonVal").textContent = "–";
+          $("seasonCmp").textContent = "The new season starts on 1 October.";
+          $("seasonRank").style.display = "none";
+          return;
+        }
+        const v = cur[lastI];
+        const dt = new Date(d.season_start + "T12:00:00");
+        dt.setDate(dt.getDate() + lastI);
+        const dateTxt = dt.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+        $("seasonDate").textContent = dateTxt;
+        $("seasonVal").innerHTML = `${Math.round(v * 100)}<small>cm</small>`;
+        const typ = d.typical && d.typical[lastI];
+        if (typ != null) {
+          const diff = Math.round((v - typ) * 100);
+          const cls = diff >= 0 ? "up" : "down";
+          $("seasonCmp").className = "cmp " + cls;
+          $("seasonCmp").innerHTML = Math.abs(diff) < 1
+            ? `<b>About typical</b> for ${esc(dateTxt)}`
+            : `<b>${diff > 0 ? "▲ " + diff : "▼ " + Math.abs(diff)} cm</b> ${diff > 0 ? "more" : "less"} than a typical winter on ${esc(dateTxt)}`;
+        }
+        const vals = past.map((p) => p.values[lastI]).filter((x) => x != null);
+        const rank = vals.filter((x) => x > v).length + 1;
+        $("seasonRank").innerHTML = `<b>#${rank}</b> of ${vals.length + 1} winters on this date${rank === 1 ? " – the best start since 2012" : rank === vals.length + 1 ? " – the weakest start since 2012" : ""}`;
+      }
+
       fetch("last_update.json", { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then((d) => {

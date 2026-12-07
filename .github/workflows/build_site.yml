@@ -128,6 +128,11 @@ jobs:
       - name: Build list page
         run: Rscript scripts/02_build_list_page.R
 
+      # Saisonvergleich für die Startseite. Fehlt er, blendet die Seite das Diagramm aus.
+      - name: Build season comparison
+        continue-on-error: true
+        run: Rscript scripts/03_build_season_compare.R
+
       - name: Add homepage assets
         run: |
           mkdir -p site/assets
