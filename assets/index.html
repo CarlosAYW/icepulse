@@ -256,6 +256,28 @@
     .q-step h3 { margin: 2px 0 4px; font-size: 16.5px; }
     .q-step p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
     .q-step .ex { display: inline-block; margin-top: 6px; font-weight: 800; color: var(--ice); background: var(--ice-soft); border-radius: 6px; padding: 1px 7px; font-size: 13.5px; }
+    .note-water {
+      margin-top: 18px; display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: center;
+      background: #e3f1fb; border: 1px solid #9fd3f0; color: #0b3a5c; border-radius: 12px; padding: 14px 18px; font-size: 15px; line-height: 1.5;
+    }
+    .note-water b { display: block; font-size: 16.5px; color: #08385a; margin-bottom: 2px; }
+    .note-water a { font-weight: 700; color: var(--ice); white-space: nowrap; }
+    .nw-ico { width: 46px; height: 46px; border-radius: 12px; background: #fff; display: grid; place-items: center; font-size: 24px; }
+    .limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+    .lim { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 18px 16px; border-top: 4px solid var(--c, #44546a); }
+    .lim .li { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; font-size: 22px; background: color-mix(in srgb, var(--c, #44546a) 12%, white); }
+    .lim h3 { margin: 12px 0 6px; font-size: 16.5px; line-height: 1.25; }
+    .lim p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+    .reliab { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .reliab > div { border-radius: var(--radius); padding: 18px 22px; }
+    .reliab .good { background: #e6f6ec; color: #14532d; }
+    .reliab .weak { background: #fdeee6; color: #7c2d12; }
+    .reliab h3 { margin: 0 0 8px; font-size: 16px; }
+    .reliab ul { margin: 0; padding-left: 20px; font-size: 14.5px; }
+    .reliab li { margin: 4px 0; }
+    .lim-src { font-size: 13px; color: var(--ink-3); margin-top: 12px; }
+    @media (max-width: 900px) { .limits { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .limits, .reliab { grid-template-columns: 1fr; } .note-water { grid-template-columns: 1fr; } }
     .note-safe {
       margin-top: 14px; display: flex; gap: 10px; align-items: center;
       background: #fff7e0; border: 1px solid #f0d58a; color: #5c4a00; border-radius: 10px; padding: 10px 14px; font-size: 14px;
@@ -504,7 +526,15 @@
             <div><h3>Look at the curve</h3><p>Going up: the ice is growing. Going down: it is melting. The right end is today.</p></div>
           </div>
         </div>
-        <div class="note-safe"><span aria-hidden="true">⚠️</span><span>A model estimate, not a safety rating. Always judge the ice on site.</span></div>
+        <div class="note-water">
+          <div class="nw-ico" aria-hidden="true">💧</div>
+          <div>
+            <b>Only for icefalls fed by a spring or stream.</b>
+            IcePulse assumes that water runs all winter. Ice that depends on snowmelt or rain is not calculated – in a dry winter the real ice can be much thinner than shown.
+            <a href="#limits">Limits of the model ↓</a>
+          </div>
+        </div>
+        <div class="note-safe"><span aria-hidden="true">⚠️</span><span>A model estimate of potential ice, not a safety rating. Always judge the ice on site.</span></div>
       </div>
     </section>
 
@@ -815,6 +845,7 @@
             <tr><th>Spring factor</th><td>Exposed routes melt up to 80 % faster when the 72-hour mean temperature rises from −5 °C to 0 °C.</td></tr>
             <tr><th>Core ice</th><td>Share of growth goes up with frost and thickness. Melt left over after the surface is gone hits the core at 20–85 %, more with warm air and sun.</td></tr>
             <tr><th>Retention of a route</th><td>From the structure of each route: height difference to the station, terrain barrier along the flow path and topographic position. Decides core share, melt protection and the reserve.</td></tr>
+            <tr><th>Water supply</th><td>Assumed always available (spring or stream). Snowmelt, rain and artificial watering are not calculated – every frost hour can become ice.</td></tr>
             <tr><th>Start values</th><td>16 mm surface ice + 4 mm core (up to 59 mm at cold-retention routes) on 1 October.</td></tr>
           </table>
         </details>
@@ -865,6 +896,66 @@
         </div>
       </div>
     </section>
+
+    <!-- Limits of the model -->
+    <section class="block" id="limits">
+      <div class="wrap">
+        <div class="kicker">Limits of the model</div>
+        <h2>What IcePulse can – and cannot – tell you</h2>
+        <p class="sub">The number shows the <b>potential ice</b>: how much ice the weather allows to form. It does not show how good the ice is.</p>
+        <div class="limits">
+          <div class="lim" style="--c:#0a6aa6">
+            <div class="li" aria-hidden="true">💧</div>
+            <h3>Water is assumed, not calculated</h3>
+            <p>The model assumes a spring or stream feeds the icefall all winter. Snowmelt and rain are not calculated. Where water runs short – a dry autumn, little snow – it shows too much ice. Artificially watered venues are not included either.</p>
+          </div>
+          <div class="lim" style="--c:#7a4fc0">
+            <div class="li" aria-hidden="true">🧊</div>
+            <h3>Thickness, not quality</h3>
+            <p>It says nothing about whether the ice is brittle, hollow, wet, detached or covered in snow. In the test it could not tell “medium” from “good” conditions.</p>
+          </div>
+          <div class="lim" style="--c:#44546a">
+            <div class="li" aria-hidden="true">📏</div>
+            <h3>Not accurate to the centimetre</h3>
+            <p>No measured ice thicknesses exist to calibrate it. It was tuned on photos and reports from one winter (2025/26) and matched the ice state in 82 % of the photo cases. It tends to be optimistic.</p>
+          </div>
+          <div class="lim" style="--c:#c2410c">
+            <div class="li" aria-hidden="true">🏚️</div>
+            <h3>Ice only disappears by melting</h3>
+            <p>Collapse, detaching from the rock, sublimation and evaporation are not modelled. A real icefall can fall apart while the model still shows ice.</p>
+          </div>
+          <div class="lim" style="--c:#0b4d78">
+            <div class="li" aria-hidden="true">🕳️</div>
+            <h3>Deep gorges are the weak spot</h3>
+            <p>The temperature comes from a nearby station, shifted to the height of the route. Cold-air pools, spray and narrow walls in gorges are captured only roughly – there the model can be far off.</p>
+          </div>
+          <div class="lim" style="--c:#d0993f">
+            <div class="li" aria-hidden="true">☀️</div>
+            <h3>Sun is simplified</h3>
+            <p>Shading comes from a 5 m terrain model; the exact wall angle is known only for 45 routes in the Ötztal. Warm rock or forest around a sunny icefall is not considered, so it may melt faster than shown.</p>
+          </div>
+        </div>
+        <div class="reliab">
+          <div class="good">
+            <h3>✔ Most reliable for</h3>
+            <ul>
+              <li>whether there is ice and when it forms or melts</li>
+              <li>comparing routes, valleys and elevations</li>
+              <li>open icefalls with a steady spring or stream</li>
+            </ul>
+          </div>
+          <div class="weak">
+            <h3>✖ Least reliable for</h3>
+            <ul>
+              <li>icefalls that depend on snowmelt or rain, and dry winters</li>
+              <li>deep, narrow gorges</li>
+              <li>exact centimetres and the quality of the ice</li>
+            </ul>
+          </div>
+        </div>
+        <p class="lim-src">Details: section 4.1.2 “Difficulties and Limitations” of the master thesis · <a href="https://github.com/CarlosAYW/waterfall-ice-thesis" target="_blank" rel="noopener">thesis repository</a></p>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
@@ -886,7 +977,8 @@
         </div>
         <div>
           <h4>Please note</h4>
-          <p>The model is experimental. Values are estimates, not observations – always judge conditions on site. All information without guarantee; no liability is assumed.</p>
+          <p>The model is experimental. Values are estimates of potential ice for icefalls fed by a spring or stream, not observations – always judge conditions on site. All information without guarantee; no liability is assumed.</p>
+          <p><a href="#limits">Limits of the model</a></p>
         </div>
       </div>
       <div class="small">IcePulse · part of a master thesis on waterfall ice in Tyrol · © 2026</div>
