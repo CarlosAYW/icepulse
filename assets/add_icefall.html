@@ -4,8 +4,8 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>IcePulse - Add an icefall</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="assets/vendor/leaflet-1.9.4/leaflet.css"/>
+  <script src="assets/vendor/leaflet-1.9.4/leaflet.js"></script>
   <style>
     :root { --line: #dddddd; --muted: #666666; --accent: #0b5cad; --warn: #8a5a00; --warn-bg: #fff6e0; }
     * { box-sizing: border-box; }
@@ -58,6 +58,7 @@
       <button type="submit">Continue on GitHub</button>
     </form>
   </main>
+  <footer style="text-align:center;padding:18px 12px 26px;font-size:13px;color:#666666"><a href="imprint.html" style="color:#666666">Imprint</a> · <a href="privacy.html" style="color:#666666">Privacy</a></footer>
 
   <script>
     var ISSUE_URL = "https://github.com/CarlosAYW/icepulse/issues/new";
@@ -68,6 +69,7 @@
     var parseCoord = function (v) { return Number(String(v).trim().replace(",", ".")); };
 
     var map = L.map("map").fitBounds([[RASTER.south, RASTER.west], [RASTER.north, RASTER.east]]);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: "&copy; OpenStreetMap contributors"

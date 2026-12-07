@@ -5,11 +5,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-PAGES="index.html add_icefall.html map.html list.html"
+PAGES="index.html add_icefall.html map.html list.html imprint.html privacy.html"
 mkdir -p site/assets
 for p in $PAGES; do cp "assets/$p" "site/$p"; done
 find assets -mindepth 1 -maxdepth 1 \
-  ! -name index.html ! -name add_icefall.html ! -name map.html ! -name list.html \
+  ! -name index.html ! -name add_icefall.html ! -name map.html ! -name list.html ! -name imprint.html ! -name privacy.html \
   -exec cp -R {} site/assets/ \;
 
 # Version the shared scripts/styles so browsers do not keep an old copy after a deploy
