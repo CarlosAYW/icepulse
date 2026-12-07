@@ -1391,3 +1391,39 @@ ggsave(
 )
 
 message("Plot written: ", plot_file)
+
+# =====================================================================
+# Export for the web: hourly series as JSON for the interactive chart
+# (assets/detail.js). Times are full UTC hours from `start`, values in cm;
+# the browser converts to local time. The PNG above stays as fallback.
+# =====================================================================
+write_series_json <- function(mod, uid, path) {
+  ok <- is.finite(as.numeric(mod$time)) & is.finite(mod$thickness_m)
+  if (!any(ok)) return(invisible(FALSE))
+  t_num <- as.numeric(mod$time[ok])
+  v_cm  <- mod$thickness_m[ok] * 100
+  t0 <- ceiling(min(t_num) / 3600) * 3600
+  t1 <- floor(max(t_num) / 3600) * 3600
+  grid <- if (t1 >= t0) seq(t0, t1, by = 3600) else numeric()
+  cm <- round(v_cm[match(grid, t_num)], 1)
+  i_last <- which.max(t_num)
+  fmt_utc <- function(x) format(as.POSIXct(x, origin = "1970-01-01", tz = "UTC"), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+  out <- list(
+    uid = as.integer(uid),
+    unit = "cm",
+    step_h = 1L,
+    start = if (length(grid)) fmt_utc(t0) else fmt_utc(t_num[i_last]),
+    cm = I(if (length(grid)) cm else round(v_cm[i_last], 1)),
+    last_time = fmt_utc(t_num[i_last]),
+    last_cm = round(v_cm[i_last], 1),
+    threshold_cm = 15
+  )
+  jsonlite::write_json(out, path, auto_unbox = TRUE, na = "null", digits = NA)
+  invisible(TRUE)
+}
+
+series_file <- sprintf("site/plots/uid_%03d.json", UID_TEST)
+tryCatch({
+  write_series_json(mod, UID_TEST, series_file)
+  message("Series written: ", series_file)
+}, error = function(e) message("Series JSON failed (PNG still available): ", e$message))
