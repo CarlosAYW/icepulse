@@ -458,7 +458,7 @@
         <a class="feature" id="feature" href="list.html" aria-label="Featured icefall chart">
           <div class="feature-top">
             <div>
-              <span class="tag" id="featureTag">Most ice right now</span>
+              <span class="tag" id="featureTag">Random icefall · below 2500 m</span>
               <div class="feature-name" id="featureName">Loading today’s model run…</div>
               <div class="feature-meta" id="featureMeta">&nbsp;</div>
             </div>
@@ -549,7 +549,7 @@
           </div>
         </div>
         <div class="chips" role="group" aria-label="Choose a selection">
-          <button class="chip" data-set="top" aria-pressed="true">🧊 Most ice</button>
+          <button class="chip" data-set="top" aria-pressed="true">🧊 Most ice below 2500 m</button>
           <button class="chip" data-set="low" aria-pressed="false">⛰️ Below 1800 m</button>
           <button class="chip" data-set="shade" aria-pressed="false">🌑 No sun today</button>
           <button class="chip" data-set="sun" aria-pressed="false">☀️ Sun on the ice today</button>
@@ -1083,8 +1083,11 @@
         $("sIce").textContent = withT.filter((r) => r._t >= 0.3).length.toLocaleString("en");
         $("sAny").textContent = withT.filter((r) => r._t > 0.005).length.toLocaleString("en");
 
-        // Featured (hero)
-        const feat = byT[0];
+        // Featured (hero): a random icefall below 2500 m with more than 15 cm of ice
+        const MAX_ELEV = 2500;
+        const below = byT.filter((r) => isFinite(r._e) && r._e < MAX_ELEV);
+        const heroPool = below.filter((r) => r._t > 0.15);
+        const feat = heroPool.length ? heroPool[Math.floor(Math.random() * heroPool.length)] : (below[0] || byT[0]);
         if (feat) {
           $("feature").href = detailUrl(feat);
           $("featureName").textContent = feat.name || `UID ${feat.uid}`;
@@ -1093,13 +1096,18 @@
           chartImg($("featureChart"), feat);
         }
 
-        // "How to read" example: a mid-elevation route with ice, ideally with some melt history
-        const readEx = byT.find((r) => r._e > 1200 && r._e < 2400 && r._t > 0.15) || byT[1] || feat;
-        if (readEx) chartImg($("readChart"), readEx);
+        // "How to read" example: picked by scripts/04_pick_read_example.R (route below
+        // 2500 m with the most growth and melt this season); fallback if that file is missing
+        const readFallback = below.find((r) => r._e > 1200 && r._t > 0.15 && r !== feat) || below[1] || feat;
+        fetch("read_example.json", { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : Promise.reject()))
+          .then((ex) => rows.find((r) => String(r.uid) === String(ex.uid)) || readFallback)
+          .catch(() => readFallback)
+          .then((readEx) => { if (readEx) chartImg($("readChart"), readEx); });
 
         // Gallery sets
         const sets = {
-          top: () => byT.slice(1, 10),
+          top: () => below.filter((r) => r !== feat).slice(0, 9),
           low: () => byT.filter((r) => r._e < 1800).slice(0, 9),
           shade: () => byT.filter((r) => isFinite(r._sun) && r._sun <= 0.01 && r._t > 0.005).slice(0, 9),
           sun: () => byT.filter((r) => isFinite(r._sun) && r._sun > 0.01 && r._t > 0.005).slice(0, 9),

@@ -20,6 +20,7 @@ if [ "${1:-}" != "--no-build" ]; then
   Rscript scripts/00_build_plots_all.R
   Rscript scripts/02_build_list_page.R
   Rscript scripts/03_build_season_compare.R || echo "Season comparison failed; the homepage hides it."
+  Rscript scripts/04_pick_read_example.R || echo "Example chart pick failed; the homepage uses a fallback."
   mkdir -p site/assets
   cp assets/index.html site/index.html
   cp assets/add_icefall.html site/add_icefall.html

@@ -133,6 +133,11 @@ jobs:
         continue-on-error: true
         run: Rscript scripts/03_build_season_compare.R
 
+      # Beispieldiagramm für "How to read" auf der Startseite. Fehlt es, nimmt die Seite ein Ersatzbeispiel.
+      - name: Pick example chart
+        continue-on-error: true
+        run: Rscript scripts/04_pick_read_example.R
+
       - name: Add homepage assets
         run: |
           mkdir -p site/assets
