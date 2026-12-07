@@ -60,7 +60,8 @@
     .hero {
       position: relative;
       color: #fff;
-      background: var(--night) url("assets/hero.png") center/cover no-repeat;
+      background: var(--night) url("assets/hero.jpg") center/cover no-repeat;
+      background-image: image-set(url("assets/hero.avif") type("image/avif"), url("assets/hero.webp") type("image/webp"), url("assets/hero.jpg") type("image/jpeg"));
       overflow: hidden;
     }
     .hero::before {
@@ -1013,7 +1014,7 @@
 
       // ---------- Last update ----------
       // ---------- Season comparison ----------
-      fetch("season_compare.json", { cache: "no-store" })
+      fetch("season_compare.json", { cache: "no-cache" })
         .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then(drawSeason)
         .catch(() => {});
@@ -1142,7 +1143,7 @@
         $("seasonRank").innerHTML = `<b>#${rank}</b> of ${vals.length + 1} winters on this date${rank === 1 ? " – the best start since 2012" : rank === vals.length + 1 ? " – the weakest start since 2012" : ""}`;
       }
 
-      fetch("last_update.json", { cache: "no-store" })
+      fetch("last_update.json", { cache: "no-cache" })
         .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then((d) => {
           const t = (d && d.last_update) || "";
@@ -1153,7 +1154,7 @@
         .catch(() => {});
 
       // ---------- Data ----------
-      fetch("icefalls_table.json", { cache: "no-store" })
+      fetch("icefalls_table.json", { cache: "no-cache" })
         .then((r) => (r.ok ? r.json() : Promise.reject()))
         .then((data) => init(Array.isArray(data) ? data : (data.rows || [])))
         .catch(() => {
@@ -1191,7 +1192,7 @@
         // "How to read" example: picked by scripts/04_pick_read_example.R (route below
         // 2500 m with the most growth and melt this season); fallback if that file is missing
         const readFallback = below.find((r) => r._e > 1200 && r._t > 0.15 && r !== feat) || below[1] || feat;
-        fetch("read_example.json", { cache: "no-store" })
+        fetch("read_example.json", { cache: "no-cache" })
           .then((r) => (r.ok ? r.json() : Promise.reject()))
           .then((ex) => rows.find((r) => String(r.uid) === String(ex.uid)) || readFallback)
           .catch(() => readFallback)

@@ -65,13 +65,13 @@
   }
 
   function load() {
-    return fetch("icefalls_table.json", { cache: "no-store" })
+    return fetch("icefalls_table.json", { cache: "no-cache" })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error("no data"))))
       .then((data) => (Array.isArray(data) ? data : data.rows || []).filter((r) => r && r.uid != null).map(enrich));
   }
 
   function lastUpdate() {
-    return fetch("last_update.json", { cache: "no-store" })
+    return fetch("last_update.json", { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => (d && d.last_update) || "")
       .catch(() => "");
