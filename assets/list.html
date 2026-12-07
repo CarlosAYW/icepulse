@@ -23,9 +23,11 @@
     .search svg { position: absolute; left: 11px; top: 10px; width: 20px; height: 20px; color: var(--ink-3); pointer-events: none; }
     .row2 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .row2 .lbl { font-size: 12.5px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; margin-right: 2px; }
-    .more { display: none; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .more { display: none; gap: 14px; padding: 6px 0 4px; }
     .more.open { display: grid; }
-    .more .field { width: 100%; }
+    .more .rngs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .more .near { max-width: 560px; }
+    .more .near .lbl2 { align-self: center; font-size: 13px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
     .near { display: flex; gap: 6px; }
     .near input { flex: 1; min-width: 0; }
     .summary { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 10px; font-size: 14px; color: var(--ink-2); gap: 10px; flex-wrap: wrap; }
@@ -59,11 +61,11 @@
       .cards { grid-template-columns: 1fr; }
       .row1 { grid-template-columns: 1fr 1fr; }
       .row1 .search { grid-column: 1 / -1; }
-      .more { grid-template-columns: 1fr 1fr; }
+      .more .rngs { grid-template-columns: 1fr 1fr; }
       .toolbar { top: 56px; }
     }
     @media (max-width: 480px) {
-      .more { grid-template-columns: 1fr; }
+      .more .rngs { grid-template-columns: 1fr; }
       .row2 .lbl { display: none; }
     }
   </style>
@@ -107,35 +109,17 @@
           <option value="sun">Least sun today</option>
           <option value="dist" disabled>Nearest first</option>
         </select>
-        <button class="btn" id="moreBtn" aria-expanded="false">⚙︎ More filters</button>
+        <button class="btn fbtn" id="moreBtn" aria-expanded="false">⚙︎ All filters <span class="badge" id="fcount"></span></button>
       </div>
       <div class="row2" role="group" aria-label="Ice today">
         <span class="lbl">Ice today</span>
         <span id="clsChips"></span>
       </div>
       <div class="more" id="more">
-        <select class="field" id="elev" aria-label="Elevation">
-          <option value="any">Any elevation</option>
-          <option value="lt1500">below 1500 m</option>
-          <option value="b1520">1500–2000 m</option>
-          <option value="b2025">2000–2500 m</option>
-          <option value="gt2500">above 2500 m</option>
-        </select>
-        <select class="field" id="grade" aria-label="Grade">
-          <option value="any">Any grade</option>
-          <option value="wi23">up to WI3</option>
-          <option value="wi4">WI4</option>
-          <option value="wi5">WI5</option>
-          <option value="wi6">WI6 and harder</option>
-          <option value="mixed">Mixed (M)</option>
-        </select>
-        <select class="field" id="sun" aria-label="Sun today">
-          <option value="any">Sun: any</option>
-          <option value="none">No sun on the ice today</option>
-          <option value="some">Some sun today</option>
-        </select>
+        <div class="rngs" id="rngs"></div>
         <div class="near">
-          <input class="field" id="place" placeholder="Near a place, e.g. Imst" aria-label="Near a place"/>
+          <span class="lbl2">Near</span>
+          <input class="field" id="place" placeholder="a place, e.g. Imst (Enter)" aria-label="Near a place"/>
           <select class="field" id="radius" aria-label="Radius" style="width:86px">
             <option value="10">10 km</option>
             <option value="25" selected>25 km</option>
@@ -165,7 +149,8 @@
     const PAGE = 24;
     let rows = [], view = [], shown = PAGE;
     const allCls = CLASSES.map((c) => c.key);
-    const state = { q: "", cls: new Set(allCls), elev: "any", grade: "any", sun: "any", sort: "ice", center: null, centerLabel: "", radius: 25 };
+    const state = { q: "", cls: new Set(allCls), sort: "ice", center: null, centerLabel: "", radius: 25 };
+    const F = IP.rangeFilters($("rngs"), () => update());
 
     // class chips = legend + filter
     $("clsChips").innerHTML = CLASSES.map((c) => `<button class="chip cls" data-cls="${c.key}" aria-pressed="true"><span class="dot" style="background:${COLORS[c.key]}"></span>${esc(c.label)}</button>`).join(" ");
@@ -182,10 +167,7 @@
     function passes(r) {
       if (state.q && !state.q.split(/\s+/).every((p) => r._search.includes(p))) return false;
       if (!state.cls.has(r._cls)) return false;
-      if (!IP.ELEV[state.elev](r)) return false;
-      if (!IP.GRADES[state.grade](r)) return false;
-      if (state.sun === "none" && !(r._sun <= 0.01)) return false;
-      if (state.sun === "some" && !(r._sun > 0.01)) return false;
+      if (!F.pass(r)) return false;
       if (state.center && !(r._dist <= state.radius)) return false;
       return true;
     }
@@ -203,7 +185,9 @@
       if (!keepPage) shown = PAGE;
       if (state.center) for (const r of rows) r._dist = isFinite(r._lat) ? IP.haversineKm(state.center[0], state.center[1], r._lat, r._lon) : NaN;
       view = rows.filter(passes).sort(SORT[state.sort] || SORT.ice);
-      const filtered = state.q || state.cls.size !== allCls.length || state.elev !== "any" || state.grade !== "any" || state.sun !== "any" || state.center;
+      const n = F.count() + (state.center ? 1 : 0);
+      $("fcount").textContent = n ? n : "";
+      const filtered = state.q || state.cls.size !== allCls.length || n;
       $("reset").hidden = !filtered;
       $("summary").innerHTML = `<b>${view.length}</b> of ${rows.length} icefalls` + (state.center ? ` within ${state.radius} km of ${esc(state.centerLabel)}` : "");
       render();
@@ -245,9 +229,6 @@
     // Controls
     let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { state.q = IP.norm($("q").value.trim()); update(); }, 150); });
     $("sort").addEventListener("change", () => { state.sort = $("sort").value; update(); });
-    $("elev").addEventListener("change", () => { state.elev = $("elev").value; update(); });
-    $("grade").addEventListener("change", () => { state.grade = $("grade").value; update(); });
-    $("sun").addEventListener("change", () => { state.sun = $("sun").value; update(); });
     $("radius").addEventListener("change", () => { state.radius = +$("radius").value; if (state.center) update(); });
     $("moreBtn").addEventListener("click", () => {
       const open = !$("more").classList.contains("open");
@@ -275,8 +256,8 @@
       if (navigator.geolocation) navigator.geolocation.getCurrentPosition((p) => setCenter(p.coords.latitude, p.coords.longitude, "your position"));
     });
     $("reset").addEventListener("click", () => {
-      Object.assign(state, { q: "", cls: new Set(allCls), elev: "any", grade: "any", sun: "any", center: null, centerLabel: "" });
-      $("q").value = ""; $("elev").value = "any"; $("grade").value = "any"; $("sun").value = "any"; $("place").value = "";
+      Object.assign(state, { q: "", cls: new Set(allCls), center: null, centerLabel: "" });
+      $("q").value = ""; $("place").value = ""; F.reset();
       if (state.sort === "dist") { state.sort = "ice"; $("sort").value = "ice"; }
       $("sort").querySelector('[value="dist"]').disabled = true;
       syncChips(); update();

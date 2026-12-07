@@ -29,11 +29,17 @@
 
   function parseDifficulty(d) {
     const s = String(d || "").toUpperCase();
-    const out = { a: NaN, m: NaN, wi: NaN };
+    const out = { a: NaN, m: NaN, wi: NaN, r: NaN };
     const signed = (b, sign) => Number(b) + (sign === "+" ? 0.25 : sign === "-" ? -0.25 : 0);
     let m = s.match(/(?:^|[^A-Z])WI\s*(\d{1,2})\s*([+\-])?/); if (m) out.wi = signed(m[1], m[2]);
     m = s.match(/(?:^|[^A-Z])M\s*(\d{1,2})\s*([+\-])?/); if (m) out.m = signed(m[1], m[2]);
     m = s.match(/(?:^|[^A-Z])A\s*(\d{1,2})\s*([+\-])?/); if (m) out.a = signed(m[1], m[2]);
+    // standalone rock grades (UIAA 1-12, optional +/-), as in the old list: take the highest
+    const re = /(?:^|[^A-Z0-9°])(1[0-2]|[1-9])\s*([+\-])?(?=\b|[^0-9°])/g;
+    while ((m = re.exec(s)) !== null) {
+      const v = signed(m[1], m[2]);
+      if (isFinite(v)) out.r = isFinite(out.r) ? Math.max(out.r, v) : v;
+    }
     return out;
   }
 
@@ -142,5 +148,75 @@
     }
   }
 
-  window.IP = { CLASSES, COLORS, cls, cmHtml, esc, norm, num, load, lastUpdate, metaLine, sunHtml, haversineKm, GRADES, ELEV, lastPhoto };
+  // ---------- Range sliders (shared filter UI) ----------
+  function fmtGrade(x) {
+    const b = Math.round(x), d = x - b;
+    return String(b) + (d > 0.1 ? "+" : d < -0.1 ? "-" : "");
+  }
+  const RANGES = [
+    { key: "ice", label: "Ice today", min: 0, max: 100, step: 5, get: (r) => (isFinite(r._t) ? r._t * 100 : NaN),
+      fmt: (v, hi) => (hi && v >= 100 ? "100+ cm" : `${v} cm`) },
+    { key: "elev", label: "Elevation", min: 400, max: 4000, step: 50, get: (r) => r._e, fmt: (v) => `${v} m` },
+    { key: "sun", label: "Sun today", min: 0, max: 12, step: 0.25, get: (r) => r._sun, fmt: (v) => `${v.toFixed(1)} h` },
+    { key: "wi", label: "Water ice (WI)", min: 0.75, max: 7.25, step: 0.25, get: (r) => r._g.wi, fmt: (v) => "WI" + fmtGrade(v) },
+    { key: "m", label: "Mixed (M)", min: 0.75, max: 13.25, step: 0.25, get: (r) => r._g.m, fmt: (v) => "M" + fmtGrade(v) },
+    { key: "a", label: "Aid (A)", min: 0.75, max: 4.25, step: 0.25, get: (r) => r._g.a, fmt: (v) => "A" + fmtGrade(v) },
+    { key: "r", label: "Rock (UIAA)", min: 0.75, max: 12.25, step: 0.25, get: (r) => r._g.r, fmt: (v) => fmtGrade(v) }
+  ];
+
+  // Builds the sliders into `host`; calls onChange() whenever a value changes.
+  function rangeFilters(host, onChange) {
+    const ctl = {};
+    host.innerHTML = RANGES.map((d) => `
+      <div class="rng" data-key="${d.key}">
+        <div class="rng-top"><span class="rng-lbl">${esc(d.label)}</span><span class="rng-val"></span></div>
+        <div class="rng-track"><div class="rng-fill"></div>
+          <input type="range" class="lo" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.min}" aria-label="${esc(d.label)} minimum"/>
+          <input type="range" class="hi" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.max}" aria-label="${esc(d.label)} maximum"/>
+        </div>
+      </div>`).join("");
+    for (const d of RANGES) {
+      const el = host.querySelector(`.rng[data-key="${d.key}"]`);
+      const lo = el.querySelector(".lo"), hi = el.querySelector(".hi");
+      const val = el.querySelector(".rng-val"), fill = el.querySelector(".rng-fill");
+      const paint = () => {
+        let a = +lo.value, b = +hi.value;
+        if (a > b) { if (document.activeElement === lo) { lo.value = b; a = b; } else { hi.value = a; b = a; } }
+        const pa = ((a - d.min) / (d.max - d.min)) * 100, pb = ((b - d.min) / (d.max - d.min)) * 100;
+        fill.style.left = pa + "%"; fill.style.width = (pb - pa) + "%";
+        const act = a > d.min + 1e-9 || b < d.max - 1e-9;
+        el.classList.toggle("on", act);
+        val.textContent = act ? `${d.fmt(a, false)} – ${d.fmt(b, true)}` : "any";
+      };
+      lo.addEventListener("input", () => { paint(); onChange(); });
+      hi.addEventListener("input", () => { paint(); onChange(); });
+      ctl[d.key] = {
+        def: d,
+        get lo() { return +lo.value; },
+        get hi() { return +hi.value; },
+        active() { return +lo.value > d.min + 1e-9 || +hi.value < d.max - 1e-9; },
+        set(a, b) { lo.value = a == null ? d.min : a; hi.value = b == null ? d.max : b; paint(); },
+        reset() { this.set(d.min, d.max); }
+      };
+      paint();
+    }
+    return {
+      ctl,
+      count: () => Object.values(ctl).filter((c) => c.active()).length,
+      reset: () => Object.values(ctl).forEach((c) => c.reset()),
+      // An active slider excludes routes without that value (as in the old filters).
+      pass: (r) => {
+        for (const c of Object.values(ctl)) {
+          if (!c.active()) continue;
+          const v = c.def.get(r);
+          if (!isFinite(v)) return false;
+          if (v < c.lo - 1e-9) return false;
+          if (!(c.def.key === "ice" && c.hi >= c.def.max) && v > c.hi + 1e-9) return false;
+        }
+        return true;
+      }
+    };
+  }
+
+  window.IP = { rangeFilters, RANGES, CLASSES, COLORS, cls, cmHtml, esc, norm, num, load, lastUpdate, metaLine, sunHtml, haversineKm, GRADES, ELEV, lastPhoto };
 })();

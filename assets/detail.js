@@ -1,0 +1,294 @@
+/* Detail page of one icefall. Data: window.ICEFALL, window.SUN_SERIES (written by 02_build_list_page.R) */
+(function () {
+  const D = window.ICEFALL || {};
+  const SUN = Array.isArray(window.SUN_SERIES) ? window.SUN_SERIES : [];
+  const API_BASE = "https://icefalls-api.carlos-wydra.workers.dev";
+  const { esc, cls, COLORS } = window.IP;
+  const num = (v) => (v === null || v === undefined || v === "" ? NaN : Number(v));
+  const has = (v) => v !== null && v !== undefined && String(v).trim() !== "" && String(v) !== "NA";
+  const $ = (id) => document.getElementById(id);
+
+  const t = num(D.thickness_m), c = cls(t), modeled = c !== "none";
+  const elev = num(D.elev_m), sunH = num(D.sun_hours_today), lat = num(D.lat), lon = num(D.lon);
+  const name = D.name || `UID ${D.uid}`;
+  const plot = `../${D.plot}`;
+
+  // ---------- small SVG helpers ----------
+  function compass(deg) {
+    if (!isFinite(deg)) return "";
+    return `<svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="#f2f6fa" stroke="#c8d3de"/>
+      <text x="20" y="9" font-size="7" text-anchor="middle" fill="#6b7a90" font-weight="700">N</text>
+      <g transform="rotate(${deg} 20 20)"><path d="M20 6 L25 22 L20 19 L15 22 Z" fill="#0a6aa6"/></g>
+      <circle cx="20" cy="20" r="2.2" fill="#0d1b2a"/></svg>`;
+  }
+  function timeToH(s) { const m = /(\d{1,2}):(\d{2})/.exec(s || ""); return m ? +m[1] + +m[2] / 60 : NaN; }
+
+  // ---------- page ----------
+  const tagList = [
+    has(D.difficulty) ? `<span class="tag">🧗 <b>${esc(D.difficulty)}</b></span>` : "",
+    isFinite(elev) ? `<span class="tag">⛰️ <b>${Math.round(elev)} m</b></span>` : "",
+    has(D.aspect) ? `<span class="tag">🧭 ${esc(D.aspect)}</span>` : ""
+  ].join("");
+
+  const pos = modeled ? Math.max(0, Math.min(100, t * 100)) : 0;
+  const iceCard = modeled
+    ? `<div class="icecard${c === "thin" || c === "mid" ? " light" : ""}" style="--c:${COLORS[c]}">
+        <div><div class="lab">Estimated ice today</div>
+          <div class="val">${Math.round(t * 100)}<small>cm</small></div></div>
+        <div><div class="scale"><i style="left:${pos}%"></i></div>
+          <div class="scale-l"><span style="left:0">0</span><span style="left:10%">10</span><span style="left:30%">30</span><span style="left:50%">50</span><span style="left:100%">100 cm</span></div></div>
+        <div class="sm">${has(D.thickness_time) ? "Model run " + esc(D.thickness_time) : "Daily model run"}</div>
+      </div>`
+    : `<div class="icecard none"><div class="lab">Estimated ice today</div>
+        <div style="font-size:20px;font-weight:800">Not modeled</div>
+        <div class="sm">This route lies outside the model area, so there is no ice estimate.</div></div>`;
+
+  const st = has(D.station_id)
+    ? `<div class="tile"><div class="k">Weather station</div><div class="v">${esc(D.station_id)}${has(D.source) ? ` <span class="s">(${esc(D.source)})</span>` : ""}</div>
+        <div class="s">${isFinite(num(D.dist_km)) ? num(D.dist_km).toFixed(1) + " km away" : ""}${isFinite(num(D.elev_diff_m)) ? ` · route ${Math.abs(Math.round(num(D.elev_diff_m)))} m ${num(D.elev_diff_m) >= 0 ? "higher" : "lower"}` : ""}</div></div>`
+    : "";
+
+  const sunTile = `<div class="tile"><div class="k">Sun today</div>
+      <div class="v">${isFinite(sunH) ? (sunH > 0.01 ? "☀️ " + sunH.toFixed(1) + " h" : "🌑 none") : "–"}</div>
+      <div class="s">${has(D.sun_range) && sunH > 0.01 ? esc(D.sun_range) : "no direct sun on the ice"}</div></div>`;
+
+  const routeRows = [
+    ["First ascent", D.first_ascent], ["Length", D.height], ["Approach", D.approach], ["Descent", D.descent], ["Description", D.description]
+  ].filter((x) => has(x[1]));
+
+  $("app").innerHTML = `
+    <nav class="crumbs"><a href="../index.html">Home</a>›<a href="../list.html">All icefalls</a>›<a href="../map.html?uid=${D.uid}">Map</a>›<span>UID ${esc(D.uid_pad)}</span></nav>
+    <div class="dp-head">
+      <div class="dp-title">
+        <h1>${esc(name)}</h1>
+        <div class="tags">${tagList}</div>
+        <div class="dp-actions">
+          <a class="btn solid" href="../map.html?uid=${D.uid}">🗺️ Show on map</a>
+          ${has(D.topo_url) ? `<a class="btn" href="${esc(D.topo_url)}" target="_blank" rel="noopener">Topo ↗</a>` : ""}
+          <a class="btn" href="#photos">📷 Photos &amp; upload</a>
+        </div>
+        <div class="note"><span>⚠️</span><span>Potential ice, calculated from weather data – assumes a spring or stream feeds the icefall all winter. Not a safety rating. <a href="../index.html#limits">Limits of the model</a></span></div>
+      </div>
+      ${iceCard}
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><div class="k">Elevation</div><div class="v">${isFinite(elev) ? Math.round(elev) + " m" : "–"}</div><div class="s">above sea level</div></div>
+      <div class="tile"><div class="k">Aspect</div><div class="row">${compass(num(D.aspect_deg))}<div class="v">${has(D.aspect_cardinal) ? esc(D.aspect_cardinal) : "–"}</div></div></div>
+      ${sunTile}
+      <div class="tile"><div class="k">Grade</div><div class="v">${has(D.difficulty) ? esc(D.difficulty) : "–"}</div></div>
+      ${st || `<div class="tile"><div class="k">Weather station</div><div class="v">–</div></div>`}
+    </div>
+
+    ${modeled ? `<section class="card sec">
+      <h2>Ice thickness this season</h2>
+      <p class="sub">Modeled every 10 minutes since 1 October. Rising = growing, falling = melting, right end = today.</p>
+      <a class="chartimg" href="${esc(plot)}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(plot)}" alt="Modeled ice thickness of ${esc(name)}"/></a>
+    </section>` : ""}
+
+    <div class="two">
+      <section class="card">
+        <h2>Sun on the ice</h2>
+        <p class="sub">Direct sun after the shading by the surrounding terrain.</p>
+        <div id="daybar"></div>
+        <div class="sunchart" id="sunchart"></div>
+        <div class="hint" id="sunhint">Move over the chart to see a date.</div>
+      </section>
+      <section class="card">
+        <h2>Location</h2>
+        <p class="sub">${isFinite(lat) ? `${lat.toFixed(5)}, ${lon.toFixed(5)}` : "No coordinates available."}</p>
+        <div id="dmap"></div>
+        <div class="coords">
+          <span>${isFinite(elev) ? Math.round(elev) + " m" : ""}</span>
+          <span class="btns">
+            ${isFinite(lat) ? `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}" target="_blank" rel="noopener">Google Maps ↗</a>
+            <button class="btn" id="copyc" type="button">Copy coordinates</button>` : ""}
+          </span>
+        </div>
+      </section>
+    </div>
+
+    ${routeRows.length ? `<section class="card sec"><h2>Route</h2><div class="kv" style="margin-top:10px">
+      ${routeRows.map(([k, v]) => `<div class="k">${esc(k)}</div><div>${esc(v)}</div>`).join("")}</div></section>` : ""}
+
+    <section class="card sec" id="photos">
+      <h2>Photos this season</h2>
+      <p class="sub" id="imgStatus">Loading …</p>
+      <div class="gallery" id="gallery"></div>
+      <div class="upl">
+        <h2 style="font-size:16px">Share the current conditions</h2>
+        <div class="rowf">
+          <span class="small">Ice condition</span>
+          <span class="seg" id="ratingSeg">
+            <button type="button" data-v="3" class="on">good</button><button type="button" data-v="2">marginal</button><button type="button" data-v="1">poor</button>
+          </span>
+          <span class="small">Date</span>
+          <input class="field" id="shotDate" type="date"/>
+        </div>
+        <textarea id="comment" rows="2" placeholder="Comment (optional): ice state, conditions, hazards …"></textarea>
+        <label class="drop" id="drop" for="file">📷 <b>Choose photos</b> or drop them here<br/><span class="small" id="fileStatus">No files selected</span></label>
+        <input id="file" type="file" accept="image/*" multiple hidden/>
+        <div class="rowf"><button class="btn solid" id="btnUpload" type="button">Upload</button><span class="small" id="upStatus"></span></div>
+        <div class="small">Uploads are public. By uploading you confirm that you own the rights to the image. Please do not include personal data. Photos may be used to improve the model.</div>
+      </div>
+    </section>`;
+
+  document.title = `${name} – IcePulse`;
+
+  // ---------- sun: today bar + season chart ----------
+  (function sun() {
+    const a = timeToH((D.sun_range || "").split("-")[0]), b = timeToH((D.sun_range || "").split("-")[1]);
+    const H0 = 6, H1 = 18, X = (h) => ((Math.max(H0, Math.min(H1, h)) - H0) / (H1 - H0)) * 100;
+    let bar = `<div class="daybar">`;
+    if (isFinite(a) && isFinite(b) && sunH > 0.01) bar += `<div class="win" style="left:${X(a)}%;width:${X(b) - X(a)}%"></div><span class="lbl" style="left:calc(${X(a)}% + 6px)">${esc(D.sun_range)}</span>`;
+    bar += `</div><div class="dayticks"><span>6:00</span><span>9:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>`;
+    $("daybar").innerHTML = `<div class="suntxt">Today: ${isFinite(sunH) ? (sunH > 0.01 ? `<b>${sunH.toFixed(1)} h</b> of direct sun` : "<b>no direct sun</b> on the ice") : "no sun data"}</div>` + bar;
+
+    const data = SUN.filter((d) => d && d.date && isFinite(num(d.sun_hours)));
+    if (!data.length) { $("sunchart").innerHTML = ""; $("sunhint").textContent = "No seasonal sun data available."; return; }
+    const W = 600, Hh = 220, m = { l: 34, r: 10, t: 14, b: 26 };
+    const maxV = Math.max(1, Math.ceil(Math.max(...data.map((d) => num(d.sun_hours)))));
+    const x = (i) => m.l + (i / Math.max(1, data.length - 1)) * (W - m.l - m.r);
+    const y = (v) => Hh - m.b - (v / maxV) * (Hh - m.t - m.b);
+    const line = data.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(num(d.sun_hours)).toFixed(1)}`).join("");
+    const area = `${line}L${x(data.length - 1)},${y(0)}L${x(0)},${y(0)}Z`;
+    let g = "";
+    for (let v = 0; v <= maxV; v += maxV > 6 ? 2 : 1) {
+      g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#eef2f6"/><text x="${m.l - 6}" y="${y(v) + 4}" font-size="11" fill="#6b7a90" text-anchor="end">${v} h</text>`;
+    }
+    let lastM = -1;
+    data.forEach((d, i) => {
+      const mo = new Date(d.date + "T12:00:00").getMonth();
+      if (mo !== lastM) { lastM = mo; g += `<text x="${x(i) + 2}" y="${Hh - 8}" font-size="11.5" fill="#44546a" font-weight="600">${new Date(d.date + "T12:00:00").toLocaleDateString("en-GB", { month: "short" })}</text><line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${Hh - m.b}" stroke="#f1f4f7"/>`; }
+    });
+    const today = new Date().toISOString().slice(0, 10);
+    const ti = data.findIndex((d) => d.date === today);
+    if (ti >= 0) g += `<line x1="${x(ti)}" x2="${x(ti)}" y1="${m.t}" y2="${Hh - m.b}" stroke="#0a6aa6" stroke-dasharray="3 3"/><text x="${x(ti)}" y="${m.t + 2}" font-size="11" font-weight="700" fill="#0a6aa6" text-anchor="middle">today</text>`;
+    g += `<path d="${area}" fill="rgba(246,185,59,.22)"/><path d="${line}" fill="none" stroke="#f1a400" stroke-width="2.2"/>`;
+    g += `<line id="hl" x1="0" x2="0" y1="${m.t}" y2="${Hh - m.b}" stroke="#44546a" opacity="0"/><circle id="hc" r="4.5" fill="#f1a400" stroke="#fff" stroke-width="2" opacity="0"/>`;
+    $("sunchart").innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Hours of direct sun per day over the season">${g}</svg>`;
+    const svg = $("sunchart").querySelector("svg"), hl = svg.querySelector("#hl"), hc = svg.querySelector("#hc");
+    svg.addEventListener("mousemove", (e) => {
+      const r = svg.getBoundingClientRect();
+      const px = ((e.clientX - r.left) / r.width) * W;
+      const i = Math.max(0, Math.min(data.length - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (data.length - 1))));
+      const d = data[i];
+      hl.setAttribute("x1", x(i)); hl.setAttribute("x2", x(i)); hl.setAttribute("opacity", ".5");
+      hc.setAttribute("cx", x(i)); hc.setAttribute("cy", y(num(d.sun_hours))); hc.setAttribute("opacity", "1");
+      $("sunhint").textContent = `${new Date(d.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" })}: ${num(d.sun_hours).toFixed(1)} h of direct sun`;
+    });
+    svg.addEventListener("mouseleave", () => { hl.setAttribute("opacity", "0"); hc.setAttribute("opacity", "0"); $("sunhint").textContent = "Move over the chart to see a date."; });
+  })();
+
+  // ---------- map ----------
+  (function map() {
+    if (!isFinite(lat) || !isFinite(lon) || !window.L) { $("dmap").style.display = "none"; return; }
+    const m = L.map("dmap", { scrollWheelZoom: false }).setView([lat, lon], 14);
+    const topo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", { maxZoom: 17, subdomains: "abc",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a>' });
+    const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
+    const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Tiles &copy; Esri" });
+    topo.addTo(m);
+    L.control.layers({ Terrain: topo, Map: osm, Satellite: sat }, null, { collapsed: true }).addTo(m);
+    const s = modeled ? 34 : 18;
+    L.marker([lat, lon], { icon: L.divIcon({ className: "", iconSize: [s, s],
+      html: `<div style="width:100%;height:100%;border-radius:99px;background:${COLORS[c]};border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:grid;place-items:center;color:${c === "thin" || c === "mid" ? "#0b4d78" : "#fff"};font-weight:800;font-size:12px;font-family:system-ui">${modeled ? Math.round(t * 100) : ""}</div>` }) })
+      .addTo(m).bindTooltip(esc(name));
+    const cp = $("copyc");
+    if (cp) cp.addEventListener("click", () => {
+      const txt = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { cp.textContent = "Copied ✓"; }).catch(() => { cp.textContent = txt; });
+    });
+  })();
+
+  // ---------- photos ----------
+  const ratingTxt = (v) => ({ 3: "good", 2: "marginal", 1: "poor" }[Number(v)] || String(v || ""));
+  function fmtDate(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+    return m ? `${m[3]}.${m[2]}.${m[1]}` : String(s || "");
+  }
+  async function loadImages() {
+    const st = $("imgStatus"), gal = $("gallery");
+    st.textContent = "Loading …"; gal.innerHTML = "";
+    try {
+      const res = await fetch(`${API_BASE}/api/images?uid=${D.uid}`);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const all = await res.json();
+      const now = new Date();
+      const start = `${now.getMonth() >= 9 ? now.getFullYear() : now.getFullYear() - 1}-10-01`;
+      const arr = Array.isArray(all) ? all.filter((x) => !x.shot_date || x.shot_date >= start) : [];
+      if (!arr.length) { st.textContent = "No photos this season yet – be the first to share the conditions."; return; }
+      st.textContent = `${arr.length} photo${arr.length > 1 ? "s" : ""} this season`;
+      const groups = {};
+      arr.forEach((x) => { const k = [x.shot_date || "", x.rating || "", x.comment || ""].join("||"); (groups[k] = groups[k] || []).push(x); });
+      gal.innerHTML = Object.values(groups)
+        .sort((a, b) => String(b[0].shot_date || "").localeCompare(String(a[0].shot_date || "")))
+        .map((g) => {
+          const f = g[0] || {};
+          const imgs = g.filter((x) => x.public_url).map((x) => `<a href="${esc(x.public_url)}" target="_blank" rel="noopener"><img src="${esc(x.public_url)}" alt="Photo" loading="lazy"/></a>`).join("");
+          return `<div class="ph"><div class="imgs">${imgs}</div><div class="cap"><b>${esc(fmtDate(f.shot_date))}</b><span class="rate r${Number(f.rating) || 0}">${esc(ratingTxt(f.rating))}</span>${f.comment ? `<div style="margin-top:6px">${esc(f.comment)}</div>` : ""}</div></div>`;
+        }).join("");
+    } catch (e) {
+      st.textContent = "Photos could not be loaded (" + (e && e.message ? e.message : e) + ").";
+    }
+  }
+
+  let rating = 3;
+  document.querySelectorAll("#ratingSeg button").forEach((b) => b.addEventListener("click", () => {
+    rating = +b.dataset.v;
+    document.querySelectorAll("#ratingSeg button").forEach((o) => o.classList.toggle("on", o === b));
+  }));
+  const elFile = $("file"), drop = $("drop");
+  let picked = [];
+  function setFiles(list) {
+    picked = Array.from(list || []).filter((f) => f.type && f.type.startsWith("image/"));
+    $("fileStatus").textContent = !picked.length ? "No files selected" : picked.length === 1 ? picked[0].name : `${picked.length} files selected`;
+  }
+  elFile.addEventListener("change", () => setFiles(elFile.files));
+  ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", (e) => setFiles(e.dataTransfer && e.dataTransfer.files));
+  const d0 = new Date();
+  $("shotDate").value = `${d0.getFullYear()}-${String(d0.getMonth() + 1).padStart(2, "0")}-${String(d0.getDate()).padStart(2, "0")}`;
+
+  async function compress(file) {
+    if (!file || !file.type || !file.type.startsWith("image/")) return file;
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+    const sc = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(img.width * sc)); cv.height = Math.max(1, Math.round(img.height * sc));
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(img.src);
+    const blob = await new Promise((res) => cv.toBlob(res, "image/jpeg", 0.75));
+    if (!blob) return file;
+    return new File([blob], (file.name ? file.name.replace(/\.[^.]+$/, "") : "upload") + ".jpg", { type: "image/jpeg" });
+  }
+  $("btnUpload").addEventListener("click", async () => {
+    const up = $("upStatus");
+    if (!picked.length) { up.textContent = "Please choose a photo."; return; }
+    const shot = $("shotDate").value;
+    if (!shot) { up.textContent = "Please set a date."; return; }
+    const comment = $("comment").value.trim();
+    let ok = 0;
+    for (let i = 0; i < picked.length; i++) {
+      let f = picked[i];
+      try { up.textContent = `Photo ${i + 1}/${picked.length}: compressing …`; f = await compress(f); } catch (_) { f = picked[i]; }
+      up.textContent = `Photo ${i + 1}/${picked.length}: uploading …`;
+      const form = new FormData();
+      form.append("file", f); form.append("uid", String(D.uid)); form.append("ice_name", D.name || "");
+      form.append("rating", String(rating)); form.append("shot_date", shot);
+      if (comment) form.append("comment", comment);
+      try {
+        const res = await fetch(`${API_BASE}/api/upload`, { method: "POST", body: form });
+        const txt = await res.text();
+        if (!res.ok) throw new Error(txt || "HTTP " + res.status);
+        ok++;
+      } catch (e) { up.textContent = "Upload failed: " + (e && e.message ? e.message : e); return; }
+    }
+    up.textContent = `Thank you! ${ok} photo${ok > 1 ? "s" : ""} uploaded.`;
+    elFile.value = ""; setFiles([]); $("comment").value = "";
+    loadImages();
+  });
+  loadImages();
+})();
