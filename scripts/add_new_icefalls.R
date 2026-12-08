@@ -575,6 +575,27 @@ compute_station_assignments <- function(meta, affected_uids) {
     dem_topo <- if (fact > 1) terra::aggregate(dem, fact = fact, fun = mean, na.rm = TRUE) else dem
   }
 
+  # Outside Tirol: 5-m DGM of Austria (EPSG:31287). Topo position and barrier
+  # use a 25-m version, built once and cached in data/DEM (outside the thesis
+  # folder). Routes inside the Tirol DGM keep using it, as before.
+  dem_at <- NULL
+  dem_at_topo <- NULL
+  path_at <- file.path(Sys.getenv("ICEFALL_DEM_DIR", "data/DEM"), "DGM_AT_5m_epsg31287.tif")
+  path_at_25 <- "data/DEM/DGM_AT_25m_epsg31287.tif"
+  if (file.exists(path_at)) {
+    dem_at <- terra::rast(path_at)
+    if (!file.exists(path_at_25)) {
+      msg("Build 25-m DGM Austria (once): ", path_at_25)
+      dir.create(dirname(path_at_25), recursive = TRUE, showWarnings = FALSE)
+      terra::aggregate(dem_at, fact = 5, fun = mean, na.rm = TRUE,
+                       filename = path_at_25, overwrite = TRUE,
+                       wopt = list(gdal = c("COMPRESS=DEFLATE", "TILED=YES")))
+    }
+    dem_at_topo <- terra::rast(path_at_25)
+  }
+  dem_tirol <- dem
+  dem_tirol_topo <- dem_topo
+
   out_rows <- vector("list", nrow(ice))
   for (i in seq_len(nrow(ice))) {
     cand_idx <- order(D[i, ])[seq_len(min(12L, nrow(stations)))]
@@ -591,6 +612,20 @@ compute_station_assignments <- function(meta, affected_uids) {
     barrier <- rep(NA_real_, length(cand_idx))
 
     pt_ice_topo <- NULL
+    # Pick the DGM that covers this icefall: Tirol 5 m first, else Austria.
+    dem <- NULL
+    dem_topo <- NULL
+    if (!is.null(dem_tirol)) {
+      pt_t <- tryCatch(terra::project(point_ll(ice$ice_lon[i], ice$ice_lat[i]), terra::crs(dem_tirol)), error = function(e) NULL)
+      if (!is.null(pt_t) && is.finite(extract_point(dem_tirol, pt_t))) {
+        dem <- dem_tirol
+        dem_topo <- dem_tirol_topo
+      }
+    }
+    if (is.null(dem) && !is.null(dem_at)) {
+      dem <- dem_at
+      dem_topo <- dem_at_topo
+    }
     if (!is.null(dem) && !is.null(dem_topo)) {
       pt_ice <- tryCatch(terra::project(point_ll(ice$ice_lon[i], ice$ice_lat[i]), terra::crs(dem)), error = function(e) NULL)
       pt_ice_topo <- tryCatch(terra::project(point_ll(ice$ice_lon[i], ice$ice_lat[i]), terra::crs(dem_topo)), error = function(e) NULL)
