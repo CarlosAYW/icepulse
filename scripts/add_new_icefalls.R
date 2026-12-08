@@ -494,6 +494,22 @@ ELEV_TOL_M <- suppressWarnings(as.numeric(arg_value("--elev-tol-m=", "Inf")))
 ELEV_PEN_PER_100M <- suppressWarnings(as.numeric(arg_value("--elev-pen-per-100m=", "1")))
 if (!is.finite(ELEV_PEN_PER_100M)) ELEV_PEN_PER_100M <- 1
 if (is.na(ELEV_TOL_M)) ELEV_TOL_M <- Inf
+# Relief-dependent tolerance: tol = ELEV_TOL_REL * local relief (max - min
+# of the DEM within RELIEF_RADIUS_M), limited to ELEV_TOL_MIN_M..ELEV_TOL_MAX_M.
+# Low mountains need less vertical station coverage than 3000-m terrain.
+# Without DEM coverage the fixed --elev-tol-m (or ELEV_TOL_MAX_M) applies.
+ELEV_TOL_REL <- suppressWarnings(as.numeric(arg_value("--elev-tol-rel=", "NA")))
+ELEV_TOL_MIN_M <- suppressWarnings(as.numeric(arg_value("--elev-tol-min-m=", "300")))
+ELEV_TOL_MAX_M <- suppressWarnings(as.numeric(arg_value("--elev-tol-max-m=", "800")))
+RELIEF_RADIUS_M <- suppressWarnings(as.numeric(arg_value("--relief-radius-m=", "10000")))
+
+local_relief_m <- function(dem, pt, radius_m = RELIEF_RADIUS_M) {
+  buf <- terra::buffer(pt, width = radius_m)
+  vals <- tryCatch(terra::values(terra::mask(terra::crop(dem, buf), buf), mat = FALSE, na.rm = TRUE), error = function(e) numeric(0))
+  vals <- vals[is.finite(vals) & vals > 0]
+  if (length(vals) < 100) return(NA_real_)
+  as.numeric(diff(stats::quantile(vals, c(0.02, 0.98))))
+}
 
 compute_station_assignments <- function(meta, affected_uids) {
   if (!file.exists(PATH_STATIONS)) {
@@ -574,6 +590,7 @@ compute_station_assignments <- function(meta, affected_uids) {
     station_topo <- rep(NA_real_, length(cand_idx))
     barrier <- rep(NA_real_, length(cand_idx))
 
+    pt_ice_topo <- NULL
     if (!is.null(dem) && !is.null(dem_topo)) {
       pt_ice <- tryCatch(terra::project(point_ll(ice$ice_lon[i], ice$ice_lat[i]), terra::crs(dem)), error = function(e) NULL)
       pt_ice_topo <- tryCatch(terra::project(point_ll(ice$ice_lon[i], ice$ice_lat[i]), terra::crs(dem_topo)), error = function(e) NULL)
@@ -596,8 +613,16 @@ compute_station_assignments <- function(meta, affected_uids) {
     elev_diff <- ice_elev - cand$station_altitude_m
     topo_diff <- abs(station_topo - ice_topo)
     param_penalty <- ifelse(cand$has_temp, 0, 100) + ifelse(cand$has_rh_or_td, 0, 50)
-    elev_penalty <- if (is.finite(ELEV_TOL_M)) {
-      ELEV_PEN_PER_100M * pmax(0, abs(elev_diff) - ELEV_TOL_M) / 100
+    relief <- NA_real_
+    tol_i <- ELEV_TOL_M
+    if (is.finite(ELEV_TOL_REL)) {
+      if (!is.null(dem_topo) && !is.null(pt_ice_topo)) relief <- local_relief_m(dem_topo, pt_ice_topo)
+      tol_i <- if (is.finite(relief)) {
+        min(ELEV_TOL_MAX_M, max(ELEV_TOL_MIN_M, ELEV_TOL_REL * relief))
+      } else if (is.finite(ELEV_TOL_M)) ELEV_TOL_M else ELEV_TOL_MAX_M
+    }
+    elev_penalty <- if (is.finite(tol_i)) {
+      ELEV_PEN_PER_100M * pmax(0, abs(elev_diff) - tol_i) / 100
     } else {
       0
     }
@@ -632,7 +657,9 @@ compute_station_assignments <- function(meta, affected_uids) {
       topo_pos_diff = topo_diff[best],
       path_barrier_m = barrier[best],
       same_valley_dem = same_valley_dem_flag(topo_diff[best], barrier[best]),
-      thermal_score = thermal_score[best]
+      thermal_score = thermal_score[best],
+      relief_m = relief,
+      elev_tol_m = tol_i
     )
   }
 
@@ -1020,7 +1047,8 @@ if (has_arg("--reassign-stations")) {
                                new_station_name = station_name, new_source = source,
                                new_station_lat = station_lat, new_station_lon = station_lon,
                                new_dist_km = dist_km, new_elev_diff_m = elev_diff_m,
-                               new_path_barrier_m = path_barrier_m),
+                               new_path_barrier_m = path_barrier_m,
+                               relief_m, elev_tol_m),
       by = "uid"
     ) %>%
     mutate(changed = old_station_id != new_station_id) %>%
@@ -1035,7 +1063,7 @@ if (has_arg("--reassign-stations")) {
     msg("Dry run or nothing changed; assignment table left as is.")
     quit(status = 0)
   }
-  upsert_csv_by_uid(PATH_ASSIGN, new_assign %>% filter(uid %in% changed_uids), arrange_cols = "uid")
+  upsert_csv_by_uid(PATH_ASSIGN, new_assign %>% filter(uid %in% changed_uids) %>% select(-any_of(c("relief_m", "elev_tol_m"))), arrange_cols = "uid")
   msg("Wrote assignment rows: ", PATH_ASSIGN)
   if (!SKIP_CAP) {
     msg("Update cold-air-pooling pairs for changed routes...")
@@ -1157,7 +1185,7 @@ if (!SKIP_STATION) {
   msg("Update station assignment...")
   assignment_rows <- compute_station_assignments(meta, affected_uids)
   if (nrow(assignment_rows) > 0) {
-    upsert_csv_by_uid(PATH_ASSIGN, assignment_rows, arrange_cols = "uid")
+    upsert_csv_by_uid(PATH_ASSIGN, assignment_rows %>% select(-any_of(c("relief_m", "elev_tol_m"))), arrange_cols = "uid")
     msg("Wrote assignment rows: ", PATH_ASSIGN)
   }
 }
