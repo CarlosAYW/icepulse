@@ -723,7 +723,9 @@ inv_cols_empty <- function(df) df %>% mutate(
   grad01_K_per_m = NA_real_,
   grad12_K_per_m = NA_real_,
   grad02_K_per_m = NA_real_,
-  inv_z1_m = NA_real_
+  inv_z0_m = NA_real_,
+  inv_z1_m = NA_real_,
+  inv_ztop_m = NA_real_
 )
 inv_all <- if (file.exists(PATH_INV_RDS)) tryCatch(readRDS(PATH_INV_RDS), error = function(e) NULL) else NULL
 inv_key <- if (is.list(inv_all) && !is.null(inv_all$map)) {
@@ -736,12 +738,15 @@ if (!is.na(inv_key) && !is.null(inv_all$data[[inv_key]])) {
     left_join(inv %>% select(time, inv_active, inv_score_C, inv_class,
                              inv_grad_max_C_per_100m,
                              grad01_K_per_m, grad12_K_per_m, grad02_K_per_m,
-                             inv_z1_m = z1_m, inv_z2_m = z2_m),
+                             inv_z0_m = z0_m, inv_z1_m = z1_m, inv_z2_m = z2_m),
               by = "time") %>%
     mutate(
       inv_active = ifelse(is.na(inv_active), FALSE, inv_active),
       inv_score_C  = ifelse(is.na(inv_score_C),  0,     inv_score_C),
       inv_class  = ifelse(is.na(inv_class),  "none", inv_class),
+      # top of the measured profile (ridge level, or the upper level of a
+      # two-level profile); above it the inversion gradient is not known
+      inv_ztop_m = ifelse(is.na(inv_z2_m), inv_z1_m, inv_z2_m),
       # two-level profile: one gradient for the whole column
       inv_z1_m = ifelse(is.na(inv_z2_m), Inf, inv_z1_m)
     ) %>%
@@ -947,11 +952,24 @@ wx <- wx %>%
         lo <- pmin(z_aws, z_target_m)
         hi <- pmax(z_aws, z_target_m)
         
-        len_low  <- pmax(0, pmin(hi, z1_m) - lo)
-        len_high <- pmax(0, hi - pmax(lo, z1_m))
+        # The measured gradients only hold between the lowest and the highest
+        # station of the profile. Outside that range the normal lapse rate is
+        # used; extrapolating a gradient measured over 100-200 m up to an
+        # icefall several hundred metres above the ridge station gave several
+        # degrees of spurious warming (e.g. icefalls near 3000 m above the
+        # Tuxerjoch stations melting during inversions).
+        z_bot <- ifelse(is.finite(inv_z0_m), inv_z0_m, -Inf)
+        z_top <- ifelse(is.finite(inv_ztop_m), inv_ztop_m, Inf)
+        lo_p <- pmax(lo, z_bot)
+        hi_p <- pmin(hi, z_top)
+        in_p <- hi_p > lo_p
+        
+        len_low  <- if_else(in_p, pmax(0, pmin(hi_p, z1_m) - lo_p), 0)
+        len_high <- if_else(in_p, pmax(0, hi_p - pmax(lo_p, z1_m)), 0)
+        len_out  <- pmax(0, (hi - lo) - len_low - len_high)
         
         sgn <- if_else(z_target_m >= z_aws, 1, -1)
-        sgn * (grad01_K_per_m * len_low + g_hi * len_high)
+        sgn * (grad01_K_per_m * len_low + g_hi * len_high - coef$lapse_K_per_m * len_out)
       },
       NA_real_
     ),
