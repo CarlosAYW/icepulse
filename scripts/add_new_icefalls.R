@@ -486,6 +486,8 @@ same_valley_dem_flag <- function(topo_pos_diff, barrier_m) {
 # Stations whose table flag says "tl" but that deliver no air temperature
 # (GeoSphere 184 Pitztaler Gletscher: empty TL series in klima-v2-10min).
 STATIONS_WITHOUT_TL <- c("184")
+MAX_STATION_DIST_KM <- suppressWarnings(as.numeric(arg_value("--max-station-dist-km=", "50")))
+if (!is.finite(MAX_STATION_DIST_KM)) MAX_STATION_DIST_KM <- 50
 
 # Extra score for a large height gap between icefall and station. Within
 # ELEV_TOL_M the normal height term (1/400 per m) applies; beyond it every
@@ -602,6 +604,12 @@ compute_station_assignments <- function(meta, affected_uids) {
     dist_km <- as.numeric(D[i, cand_idx]) / 1000
     keep <- dist_km <= 20
     if (!any(keep) && length(keep) > 0) keep[1] <- TRUE
+    # No station at all within MAX_STATION_DIST_KM (e.g. Western Alps,
+    # Scotland): leave the route without a station instead of a far one.
+    if (length(dist_km) == 0 || min(dist_km) > MAX_STATION_DIST_KM) {
+      msg("UID ", ice$uid[i], ": no station with air temperature within ", MAX_STATION_DIST_KM, " km; skipped.")
+      next
+    }
     cand_idx <- cand_idx[keep]
     dist_km <- dist_km[keep]
     cand <- stations[cand_idx, ] %>% mutate(dist_km = dist_km)
