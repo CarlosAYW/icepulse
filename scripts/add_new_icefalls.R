@@ -493,14 +493,14 @@ if (!is.finite(MAX_STATION_DIST_KM)) MAX_STATION_DIST_KM <- 50
 # ELEV_TOL_M the normal height term (1/400 per m) applies; beyond it every
 # further 100 m costs ELEV_PEN_PER_100M score points (1 point = 1 km).
 ELEV_TOL_M <- suppressWarnings(as.numeric(arg_value("--elev-tol-m=", "Inf")))
-ELEV_PEN_PER_100M <- suppressWarnings(as.numeric(arg_value("--elev-pen-per-100m=", "1")))
-if (!is.finite(ELEV_PEN_PER_100M)) ELEV_PEN_PER_100M <- 1
+ELEV_PEN_PER_100M <- suppressWarnings(as.numeric(arg_value("--elev-pen-per-100m=", "3")))
+if (!is.finite(ELEV_PEN_PER_100M)) ELEV_PEN_PER_100M <- 3
 if (is.na(ELEV_TOL_M)) ELEV_TOL_M <- Inf
 # Relief-dependent tolerance: tol = ELEV_TOL_REL * local relief (max - min
 # of the DEM within RELIEF_RADIUS_M), limited to ELEV_TOL_MIN_M..ELEV_TOL_MAX_M.
 # Low mountains need less vertical station coverage than 3000-m terrain.
 # Without DEM coverage the fixed --elev-tol-m (or ELEV_TOL_MAX_M) applies.
-ELEV_TOL_REL <- suppressWarnings(as.numeric(arg_value("--elev-tol-rel=", "NA")))
+ELEV_TOL_REL <- suppressWarnings(as.numeric(arg_value("--elev-tol-rel=", "0.25")))
 ELEV_TOL_MIN_M <- suppressWarnings(as.numeric(arg_value("--elev-tol-min-m=", "300")))
 ELEV_TOL_MAX_M <- suppressWarnings(as.numeric(arg_value("--elev-tol-max-m=", "800")))
 RELIEF_RADIUS_M <- suppressWarnings(as.numeric(arg_value("--relief-radius-m=", "10000")))
