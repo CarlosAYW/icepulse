@@ -70,6 +70,25 @@
       .more .rngs { grid-template-columns: 1fr; }
       .row2 .lbl { display: none; }
     }
+    /* Phones: the sticky toolbar would cover a third of the screen, so it scrolls away;
+       the "Filters" button at the bottom brings it back. */
+    .tofilters { display: none; }
+    @media (max-width: 640px) {
+      .head { padding-top: 20px; }
+      .toolbar { position: static; margin: 12px -18px 0; padding: 10px 18px 12px; }
+      .row1 { grid-template-columns: minmax(0, 1fr) auto; }
+      .row2 .chip { flex: 1 1 0; justify-content: center; }
+      .card .body { padding: 12px 12px 11px; }
+      .acts .btn { flex: 1 1 auto; min-height: 40px; }
+      .tofilters {
+        position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 60;
+        display: inline-flex; box-shadow: 0 6px 20px rgba(13,27,42,.25); border-radius: 99px; padding: 8px 16px;
+        opacity: 0; pointer-events: none; transition: opacity .2s;
+      }
+      .tofilters.show { opacity: 1; pointer-events: auto; }
+    }
+    .chartsw { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; cursor: pointer; padding: 8px 0; }
+    .chartsw input { width: 18px; height: 18px; margin: 0; accent-color: var(--ice); }
   </style>
 </head>
 <body>
@@ -83,7 +102,7 @@
         <a class="keep" href="map.html">Map</a>
         <a class="keep active" href="list.html">List</a>
         <a href="index.html#season">This winter</a>
-        <a class="cta" href="add_icefall.html">+ Add icefall</a>
+        <a class="cta" href="add_icefall.html" aria-label="Add an icefall">+ Add<span class="long"> icefall</span></a>
       </nav>
     </div>
   </header>
@@ -139,13 +158,15 @@
     <div class="summary">
       <span id="summary">Loading …</span>
       <span>
-        <label style="font-size:13.5px;cursor:pointer"><input type="checkbox" id="charts" checked/> show charts</label>
+        <label class="chartsw"><input type="checkbox" id="charts" checked/> show charts</label>
         &nbsp; <button class="linkbtn" id="reset" hidden>Reset filters</button>
       </span>
     </div>
     <div class="cards" id="cards"></div>
     <div class="showmore"><button class="btn" id="showMore" hidden>Show more</button></div>
   </main>
+
+  <button class="btn solid tofilters" id="toFilters" type="button">🔍 Search &amp; filters</button>
 
   <footer class="legal-foot"><a href="imprint.html">Imprint</a> · <a href="privacy.html">Privacy</a></footer>
   <script src="assets/explore.js"></script>
@@ -253,6 +274,15 @@
     }, { passive: true });
     $("showMore").addEventListener("click", () => { shown += PAGE; render(); });
     $("charts").addEventListener("change", () => document.body.classList.toggle("nocharts", !$("charts").checked));
+
+    // Phones: floating button back to search and filters once the toolbar has scrolled away
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => $("toFilters").classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0))
+        .observe(document.querySelector(".toolbar"));
+    }
+    $("toFilters").addEventListener("click", () => {
+      document.querySelector(".toolbar").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     function setCenter(lat, lon, label) {
       state.center = [lat, lon]; state.centerLabel = label;

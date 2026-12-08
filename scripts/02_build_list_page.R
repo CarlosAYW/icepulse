@@ -887,7 +887,7 @@ for (i in seq_len(nrow(out))) {
     "<body>",
     "  <header class='nav'><div class='wrap'>",
     "    <a class='brand' href='../index.html' aria-label='IcePulse home'><svg viewBox='0 0 32 32' aria-hidden='true'><path d='M4 22 L10 22 L13 12 L17 27 L20 17 L22 22 L28 22' fill='none' stroke='#8fd3f5' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>IcePulse</a>",
-    "    <nav class='nav-links'><a class='keep' href='../map.html'>Map</a><a class='keep' href='../list.html'>List</a><a href='../index.html#season'>This winter</a><a class='cta' href='../add_icefall.html'>+ Add icefall</a></nav>",
+    "    <nav class='nav-links'><a class='keep' href='../map.html'>Map</a><a class='keep' href='../list.html'>List</a><a href='../index.html#season'>This winter</a><a class='cta' href='../add_icefall.html' aria-label='Add an icefall'>+ Add<span class='long'> icefall</span></a></nav>",
     "  </div></header>",
     paste0("  <main class='dp' id='app'><h1>", nm, "</h1><noscript>This page needs JavaScript. <a href='../list.html'>All icefalls</a></noscript></main>"),
     paste0("  <script>window.ICEFALL = ", safe_js(page_json), ";\n  window.SUN_SERIES = ", safe_js(sun_series_json), ";</script>"),

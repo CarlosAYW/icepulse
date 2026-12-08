@@ -27,7 +27,7 @@
   background: linear-gradient(90deg, #bfe3f7 0%, #bfe3f7 10%, #6cc0ec 10%, #6cc0ec 30%, #1f86c9 30%, #1f86c9 50%, #0b4d78 50%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
 .scale i { position: absolute; top: -5px; width: 4px; height: 20px; margin-left: -2px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 2px rgba(7,24,42,.7); }
 .scale-l { position: relative; height: 15px; font-size: 11.5px; opacity: .8; margin-top: 3px; }
-.scale-l span { position: absolute; transform: translateX(-50%); }
+.scale-l span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .scale-l span:first-child { transform: none; }
 .scale-l span:last-child { transform: translateX(-100%); }
 .icecard.none { background: #e9eef3; color: var(--ink-2); }
@@ -110,6 +110,42 @@
   .icecard .val { font-size: 46px; }
 }
 
+/* Phones */
+@media (max-width: 640px) {
+  .dp { padding: 10px 14px 50px; }
+  .crumbs { gap: 0 2px; margin-left: -6px; align-items: center; }
+  .crumbs a, .crumbs span { padding: 8px 6px; }
+  /* the ice estimate comes right after the name, before buttons and notes */
+  .dp-head { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+  .dp-title { display: contents; }
+  .dp-title h1 { margin: 0; order: 1; }
+  .dp-title .tags { order: 2; }
+  .icecard { order: 3; padding: 14px 16px; gap: 8px; }
+  .dp-actions { order: 4; margin-top: 0; }
+  .dp-title .note { order: 5; margin-top: 0; }
+  .dp-actions .btn { flex: 1 1 auto; }
+  .dp-actions .btn.solid { flex-basis: 100%; }
+  .tiles { gap: 10px; margin-top: 14px; }
+  .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .card { padding: 16px 14px; }
+  .icechart { padding: 4px 0 0; }
+  #dmap { height: 260px; }
+  .coords .btns { width: 100%; }
+  .coords .btn { flex: 1 1 0; min-height: 40px; }
+  .upl .rowf { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .upl .seg { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .upl .seg button { padding: 11px 6px; }
+  .upl .field { width: 100%; }
+  .upl #btnUpload { width: 100%; }
+  .upl textarea { font-size: 16px; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ph img { height: 130px; }
+  .routes li { padding: 3px 0; }
+}
+.sunchart svg { touch-action: pan-y; }
+.upl input[type=checkbox] { width: 20px; height: 20px; flex: 0 0 auto; accent-color: var(--ice); }
+.maphint { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+
 /* Ice thickness chart (interactive, data from plots/uid_XXX.json) */
 .ice-range { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 8px; }
 .ice-range .btn { padding: 5px 11px; font-size: 13.5px; }
@@ -135,3 +171,8 @@
 /* Routes of merged entries */
 .routes{margin:10px 0 0;padding-left:20px;line-height:1.7}
 .routes .rdiff{color:#6b7c88;font-size:.92em;margin-left:4px}
+
+@media (max-width: 640px) {
+  .ice-range { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ice-range .btn { padding: 6px 4px; font-size: 13px; }
+}
