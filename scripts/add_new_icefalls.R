@@ -483,6 +483,36 @@ same_valley_dem_flag <- function(topo_pos_diff, barrier_m) {
   is.finite(topo_pos_diff) & is.finite(barrier_m) & topo_pos_diff <= 0.30 & barrier_m <= 120
 }
 
+# Stations whose table flag says "tl" but that deliver no air temperature
+# (GeoSphere 184 Pitztaler Gletscher: empty TL series in klima-v2-10min).
+STATIONS_WITHOUT_TL <- c("184")
+MAX_STATION_DIST_KM <- suppressWarnings(as.numeric(arg_value("--max-station-dist-km=", "50")))
+if (!is.finite(MAX_STATION_DIST_KM)) MAX_STATION_DIST_KM <- 50
+
+# Extra score for a large height gap between icefall and station. Within
+# ELEV_TOL_M the normal height term (1/400 per m) applies; beyond it every
+# further 100 m costs ELEV_PEN_PER_100M score points (1 point = 1 km).
+ELEV_TOL_M <- suppressWarnings(as.numeric(arg_value("--elev-tol-m=", "Inf")))
+ELEV_PEN_PER_100M <- suppressWarnings(as.numeric(arg_value("--elev-pen-per-100m=", "3")))
+if (!is.finite(ELEV_PEN_PER_100M)) ELEV_PEN_PER_100M <- 3
+if (is.na(ELEV_TOL_M)) ELEV_TOL_M <- Inf
+# Relief-dependent tolerance: tol = ELEV_TOL_REL * local relief (max - min
+# of the DEM within RELIEF_RADIUS_M), limited to ELEV_TOL_MIN_M..ELEV_TOL_MAX_M.
+# Low mountains need less vertical station coverage than 3000-m terrain.
+# Without DEM coverage the fixed --elev-tol-m (or ELEV_TOL_MAX_M) applies.
+ELEV_TOL_REL <- suppressWarnings(as.numeric(arg_value("--elev-tol-rel=", "0.25")))
+ELEV_TOL_MIN_M <- suppressWarnings(as.numeric(arg_value("--elev-tol-min-m=", "300")))
+ELEV_TOL_MAX_M <- suppressWarnings(as.numeric(arg_value("--elev-tol-max-m=", "800")))
+RELIEF_RADIUS_M <- suppressWarnings(as.numeric(arg_value("--relief-radius-m=", "10000")))
+
+local_relief_m <- function(dem, pt, radius_m = RELIEF_RADIUS_M) {
+  buf <- terra::buffer(pt, width = radius_m)
+  vals <- tryCatch(terra::values(terra::mask(terra::crop(dem, buf), buf), mat = FALSE, na.rm = TRUE), error = function(e) numeric(0))
+  vals <- vals[is.finite(vals) & vals > 0]
+  if (length(vals) < 100) return(NA_real_)
+  as.numeric(diff(stats::quantile(vals, c(0.02, 0.98))))
+}
+
 compute_station_assignments <- function(meta, affected_uids) {
   if (!file.exists(PATH_STATIONS)) {
     msg("Station table missing; skip station assignment: ", PATH_STATIONS)
@@ -517,6 +547,13 @@ compute_station_assignments <- function(meta, affected_uids) {
     ) %>%
     left_join(station_params, by = "station_id")
 
+  # Only stations with a real air-temperature series are candidates; the
+  # model needs TL, and INCA is no substitute.
+  n_all <- nrow(stations)
+  stations <- stations %>%
+    filter(has_temp %in% TRUE, !station_id %in% STATIONS_WITHOUT_TL)
+  msg("Station candidates with air temperature: ", nrow(stations), " of ", n_all)
+
   if (nrow(stations) == 0) stop("No stations with valid coordinates found.", call. = FALSE)
 
   ice <- meta %>%
@@ -540,12 +577,39 @@ compute_station_assignments <- function(meta, affected_uids) {
     dem_topo <- if (fact > 1) terra::aggregate(dem, fact = fact, fun = mean, na.rm = TRUE) else dem
   }
 
+  # Outside Tirol: 5-m DGM of Austria (EPSG:31287). Topo position and barrier
+  # use a 25-m version, built once and cached in data/DEM (outside the thesis
+  # folder). Routes inside the Tirol DGM keep using it, as before.
+  dem_at <- NULL
+  dem_at_topo <- NULL
+  path_at <- file.path(Sys.getenv("ICEFALL_DEM_DIR", "data/DEM"), "DGM_AT_5m_epsg31287.tif")
+  path_at_25 <- "data/DEM/DGM_AT_25m_epsg31287.tif"
+  if (file.exists(path_at)) {
+    dem_at <- terra::rast(path_at)
+    if (!file.exists(path_at_25)) {
+      msg("Build 25-m DGM Austria (once): ", path_at_25)
+      dir.create(dirname(path_at_25), recursive = TRUE, showWarnings = FALSE)
+      terra::aggregate(dem_at, fact = 5, fun = mean, na.rm = TRUE,
+                       filename = path_at_25, overwrite = TRUE,
+                       wopt = list(gdal = c("COMPRESS=DEFLATE", "TILED=YES")))
+    }
+    dem_at_topo <- terra::rast(path_at_25)
+  }
+  dem_tirol <- dem
+  dem_tirol_topo <- dem_topo
+
   out_rows <- vector("list", nrow(ice))
   for (i in seq_len(nrow(ice))) {
     cand_idx <- order(D[i, ])[seq_len(min(12L, nrow(stations)))]
     dist_km <- as.numeric(D[i, cand_idx]) / 1000
     keep <- dist_km <= 20
     if (!any(keep) && length(keep) > 0) keep[1] <- TRUE
+    # No station at all within MAX_STATION_DIST_KM (e.g. Western Alps,
+    # Scotland): leave the route without a station instead of a far one.
+    if (length(dist_km) == 0 || min(dist_km) > MAX_STATION_DIST_KM) {
+      msg("UID ", ice$uid[i], ": no station with air temperature within ", MAX_STATION_DIST_KM, " km; skipped.")
+      next
+    }
     cand_idx <- cand_idx[keep]
     dist_km <- dist_km[keep]
     cand <- stations[cand_idx, ] %>% mutate(dist_km = dist_km)
@@ -555,6 +619,21 @@ compute_station_assignments <- function(meta, affected_uids) {
     station_topo <- rep(NA_real_, length(cand_idx))
     barrier <- rep(NA_real_, length(cand_idx))
 
+    pt_ice_topo <- NULL
+    # Pick the DGM that covers this icefall: Tirol 5 m first, else Austria.
+    dem <- NULL
+    dem_topo <- NULL
+    if (!is.null(dem_tirol)) {
+      pt_t <- tryCatch(terra::project(point_ll(ice$ice_lon[i], ice$ice_lat[i]), terra::crs(dem_tirol)), error = function(e) NULL)
+      if (!is.null(pt_t) && is.finite(extract_point(dem_tirol, pt_t))) {
+        dem <- dem_tirol
+        dem_topo <- dem_tirol_topo
+      }
+    }
+    if (is.null(dem) && !is.null(dem_at)) {
+      dem <- dem_at
+      dem_topo <- dem_at_topo
+    }
     if (!is.null(dem) && !is.null(dem_topo)) {
       pt_ice <- tryCatch(terra::project(point_ll(ice$ice_lon[i], ice$ice_lat[i]), terra::crs(dem)), error = function(e) NULL)
       pt_ice_topo <- tryCatch(terra::project(point_ll(ice$ice_lon[i], ice$ice_lat[i]), terra::crs(dem_topo)), error = function(e) NULL)
@@ -577,8 +656,23 @@ compute_station_assignments <- function(meta, affected_uids) {
     elev_diff <- ice_elev - cand$station_altitude_m
     topo_diff <- abs(station_topo - ice_topo)
     param_penalty <- ifelse(cand$has_temp, 0, 100) + ifelse(cand$has_rh_or_td, 0, 50)
+    relief <- NA_real_
+    tol_i <- ELEV_TOL_M
+    if (is.finite(ELEV_TOL_REL)) {
+      if (!is.null(dem_topo) && !is.null(pt_ice_topo)) relief <- local_relief_m(dem_topo, pt_ice_topo)
+      tol_i <- if (is.finite(relief)) {
+        min(ELEV_TOL_MAX_M, max(ELEV_TOL_MIN_M, ELEV_TOL_REL * relief))
+      } else if (is.finite(ELEV_TOL_M)) ELEV_TOL_M else ELEV_TOL_MAX_M
+    }
+    elev_penalty <- if (is.finite(tol_i)) {
+      ELEV_PEN_PER_100M * pmax(0, abs(elev_diff) - tol_i) / 100
+    } else {
+      0
+    }
+    elev_penalty[!is.finite(elev_penalty)] <- 0
     thermal_score <- 1.0 * cand$dist_km +
       (1 / 400) * abs(elev_diff) +
+      elev_penalty +
       3.0 * ifelse(is.finite(topo_diff), topo_diff, 0.5) +
       (1 / 250) * pmax(0, ifelse(is.finite(barrier), barrier, 150) - 80) +
       param_penalty
@@ -606,7 +700,9 @@ compute_station_assignments <- function(meta, affected_uids) {
       topo_pos_diff = topo_diff[best],
       path_barrier_m = barrier[best],
       same_valley_dem = same_valley_dem_flag(topo_diff[best], barrier[best]),
-      thermal_score = thermal_score[best]
+      thermal_score = thermal_score[best],
+      relief_m = relief,
+      elev_tol_m = tol_i
     )
   }
 
@@ -975,6 +1071,55 @@ stop_if_missing(PATH_META, "main icefall table")
 
 meta <- read_meta(PATH_META)
 
+# Recompute only the weather-station assignment for existing routes
+# (all routes, or those given with --uids=). Writes a comparison table to
+# data/AWS/station_reassign_check.csv; with --dry-run nothing else changes.
+#   Rscript scripts/add_new_icefalls.R --reassign-stations --dry-run
+#   Rscript scripts/add_new_icefalls.R --reassign-stations --elev-tol-m=500
+if (has_arg("--reassign-stations")) {
+  old_assign <- readr::read_csv(PATH_ASSIGN, show_col_types = FALSE, progress = FALSE)
+  # All routes of the main table (also those that never had a station row).
+  target_uids <- if (length(uid_filter) > 0) uid_filter else sort(unique(parse_uid(meta$uid)))
+  target_uids <- target_uids[is.finite(target_uids)]
+  new_assign <- compute_station_assignments(meta, target_uids)
+  cmp <- old_assign %>%
+    transmute(uid = parse_uid(uid), old_station_id = as.character(station_id),
+              old_station_name = station_name, old_dist_km = dist_km,
+              old_elev_diff_m = elev_diff_m) %>%
+    right_join(
+      new_assign %>% transmute(uid, icefall_name, ice_lat, ice_lon, icefall_elev_m,
+                               new_station_id = as.character(station_id),
+                               new_station_name = station_name, new_source = source,
+                               new_station_lat = station_lat, new_station_lon = station_lon,
+                               new_dist_km = dist_km, new_elev_diff_m = elev_diff_m,
+                               new_path_barrier_m = path_barrier_m,
+                               relief_m, elev_tol_m),
+      by = "uid"
+    ) %>%
+    mutate(changed = is.na(old_station_id) | old_station_id != new_station_id) %>%
+    arrange(desc(changed), uid)
+  readr::write_csv(cmp, "data/AWS/station_reassign_check.csv", na = "")
+  changed_uids <- cmp$uid[cmp$changed]
+  msg("Routes with a new station: ", length(changed_uids), " of ", nrow(cmp))
+  print(cmp %>% filter(changed) %>%
+          select(uid, icefall_name, old_station_name, new_station_name, old_elev_diff_m, new_elev_diff_m, new_dist_km),
+        n = Inf, width = Inf)
+  # All recomputed rows are written, so flags like has_temp stay current
+  # even where the station itself did not change.
+  if (DRY_RUN) {
+    msg("Dry run; assignment table left as is.")
+    quit(status = 0)
+  }
+  upsert_csv_by_uid(PATH_ASSIGN, new_assign %>% select(-any_of(c("relief_m", "elev_tol_m"))), arrange_cols = "uid")
+  msg("Wrote assignment rows: ", PATH_ASSIGN)
+  if (!SKIP_CAP && length(changed_uids) > 0) {
+    msg("Update cold-air-pooling pairs for changed routes...")
+    run_cap_update(changed_uids)
+  }
+  msg("Done. Changed UIDs: ", paste(changed_uids, collapse = ", "))
+  quit(status = 0)
+}
+
 if (RERUN_OETZTAL) {
   input <- meta %>%
     mutate(.is_oetztal = grepl("oetztalclimbing", tolower(paste(topo_url, url)))) %>%
@@ -1087,7 +1232,7 @@ if (!SKIP_STATION) {
   msg("Update station assignment...")
   assignment_rows <- compute_station_assignments(meta, affected_uids)
   if (nrow(assignment_rows) > 0) {
-    upsert_csv_by_uid(PATH_ASSIGN, assignment_rows, arrange_cols = "uid")
+    upsert_csv_by_uid(PATH_ASSIGN, assignment_rows %>% select(-any_of(c("relief_m", "elev_tol_m"))), arrange_cols = "uid")
     msg("Wrote assignment rows: ", PATH_ASSIGN)
   }
 }

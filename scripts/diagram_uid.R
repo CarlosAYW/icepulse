@@ -496,6 +496,12 @@ fallback_station_assignment <- function(uid) {
     ) %>%
     filter(source %in% c("GeoSphere", "LWD", "LWD_AT"), is.finite(station_lat), is.finite(station_lon))
 
+  # Only stations with real air temperature (184 has the flag but no TL data).
+  if ("tl" %in% names(stations)) {
+    stations <- stations %>% filter(toupper(as.character(tl)) %in% c("TRUE", "T", "1"))
+  }
+  stations <- stations %>% filter(station_id != "184")
+
   if (nrow(stations) == 0) return(tibble())
 
   stations <- stations %>%
