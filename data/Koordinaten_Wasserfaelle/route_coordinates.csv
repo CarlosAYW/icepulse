@@ -1,0 +1,763 @@
+uid;name;latitude;longitude;elevation_dgm5m;aspect_deg;aspect_cardinal;difficulty;topo_url;source;merged_into
+1;Mannerschnitte;47.18785309;10.91448647;967.0927;272;W;WI5-/M4;https://ice.oetztalclimbing.com/topo/detail/mannerschnitte.html;ice.oetztalclimbing.com;
+2;Baselayer;47.18157945;10.92174323;1357.105;228;SW;WI4/M5;https://ice.oetztalclimbing.com/topo/detail/baselayer.html;ice.oetztalclimbing.com;
+3;Zapfenstreich;47.1814644;10.90196581;982.8725;303;NW;M9;https://ice.oetztalclimbing.com/topo/detail/zapfenstreich.html;ice.oetztalclimbing.com;
+4;Zwei Welten;47.1814644;10.90196581;982.8725;303;NW;WI4/M8;https://ice.oetztalclimbing.com/topo/detail/zwei-welten.html;ice.oetztalclimbing.com;3
+6;Kalte Dusche;47.17457496;10.91958106;1205.655;331;NW;WI5;https://ice.oetztalclimbing.com/topo/detail/kalte-dusche.html;ice.oetztalclimbing.com;
+7;Sibirien;47.17457496;10.91958106;1205.655;331;NW;WI6/M6;https://ice.oetztalclimbing.com/topo/detail/sibirien.html;ice.oetztalclimbing.com;6
+8;Vorsaison;47.17457496;10.91958106;1205.655;331;NW;WI5+/M6-;https://ice.oetztalclimbing.com/topo/detail/vorsaison.html;ice.oetztalclimbing.com;6
+9;Golden Shower;47.15611614;10.9050394;1106.608;91;E;WI6;https://ice.oetztalclimbing.com/topo/detail/golden-shower.html;ice.oetztalclimbing.com;
+10;Reichalm Fall;47.16324699;10.94194281;1613.538;190;S;WI5;https://ice.oetztalclimbing.com/topo/detail/reichalm-fall.html;ice.oetztalclimbing.com;
+11;Dripping Elegance;47.12597744;10.90943499;1772.868;26;NE;WI5+/M10;https://ice.oetztalclimbing.com/topo/detail/dripping-elegance.html;ice.oetztalclimbing.com;
+12;Nachtfalter;47.10893708;10.95374477;1254.52;129;SE;WI5-/M4;https://ice.oetztalclimbing.com/topo/detail/nachtfalter.html;ice.oetztalclimbing.com;
+13;Spongebob;47.10119125;10.96701683;1745.907;266;W;WI7-;https://ice.oetztalclimbing.com/topo/detail/spongebob.html;ice.oetztalclimbing.com;
+15;Triple Direkt;47.0869413;10.94041113;1280.075;101;E;WI6/M4;https://ice.oetztalclimbing.com/topo/detail/triple-direkt.html;ice.oetztalclimbing.com;
+16;Guillotine;47.08371193;10.944314;1196.228;76;E;WI6+/M7+;https://ice.oetztalclimbing.com/topo/detail/guillotine.html;ice.oetztalclimbing.com;
+17;Mixed Klettergarten Liftspur;47.08286448;10.96371174;1193.345;222;SW;;https://ice.oetztalclimbing.com/topo/detail/mixed-klettergarten-liftspur.html;ice.oetztalclimbing.com;
+18;Esso Mixed;47.07002952;10.97153602;1204.551;221;SW;M6-M7;https://ice.oetztalclimbing.com/topo/detail/esso-mixed.html;ice.oetztalclimbing.com;
+19;Badle;47.07002952;10.97153602;1204.551;221;SW;WI5+;https://ice.oetztalclimbing.com/topo/detail/badle.html;ice.oetztalclimbing.com;18
+20;Burgsteiner Mixed;47.06117835;10.96930442;1340.15;217;SW;M5-M8+;https://ice.oetztalclimbing.com/topo/detail/burgsteiner-mixed.html;ice.oetztalclimbing.com;
+21;Mixed Klettergebiet;47.05883952;10.96612868;1280.137;249;W;;https://ice.oetztalclimbing.com/topo/detail/mixed-klettergebiet.html;ice.oetztalclimbing.com;
+22;Nordstau;47.05883952;10.96612868;1280.137;249;W;WI5-/M5;https://ice.oetztalclimbing.com/topo/detail/nordstau.html;ice.oetztalclimbing.com;21
+23;Pokerface;47.05883952;10.96612868;1280.137;249;W;WI6/M4;https://ice.oetztalclimbing.com/topo/detail/pokerface.html;ice.oetztalclimbing.com;21
+24;New Life;47.05883952;10.96612868;1280.137;249;W;WI7-;https://ice.oetztalclimbing.com/topo/detail/new-life.html;ice.oetztalclimbing.com;21
+25;Via Ali;47.06047859;10.94324338;2008.971;162;S;WI5-;https://ice.oetztalclimbing.com/topo/detail/via-ali.html;ice.oetztalclimbing.com;
+26;Lucky Strike;47.01162268;10.96634326;1773.447;320;NW;WI6;https://ice.oetztalclimbing.com/topo/detail/lucky-strike.html;ice.oetztalclimbing.com;
+27;Fritz Phantom;47.00661867;10.9737247;2487.273;47;NE;WI5;https://ice.oetztalclimbing.com/topo/detail/fritz-phantom.html;ice.oetztalclimbing.com;
+28;Waldesruh Ralley - Bichlfall;47.02797391;10.99501338;1284.886;9;N;WI6-;https://ice.oetztalclimbing.com/topo/detail/waldesruh-ralley-bichlfall.html;ice.oetztalclimbing.com;
+29;Taufenbachfall (ohne Vorhang);47.02183284;10.99564764;1239.992;152;SE;WI6+;https://ice.oetztalclimbing.com/topo/detail/taufenbachfall-ohne-vorhang.html;ice.oetztalclimbing.com;
+30;Mühlgartenfall / Betonwerksäule;47.02183284;10.99564764;1239.992;152;SE;WI6-;https://ice.oetztalclimbing.com/topo/detail/muehlgartenfall-betonwerks-ule.html;ice.oetztalclimbing.com;29
+31;Elfenbein;47.02183284;10.99564764;1239.992;152;SE;WI7-/M6;https://ice.oetztalclimbing.com/topo/detail/elfenbein.html;ice.oetztalclimbing.com;29
+32;Rätselburg;47.0081575;10.99938127;1502.404;295;NW;WI7-;https://ice.oetztalclimbing.com/topo/detail/r-tselburg.html;ice.oetztalclimbing.com;
+33;Freizeitstress;47.0081575;10.99938127;1502.404;295;NW;WI6/M5;https://ice.oetztalclimbing.com/topo/detail/freizeitstress.html;ice.oetztalclimbing.com;32
+34;Namenlos;46.97334271;11.01845886;1697.832;305;NW;WI5/M5-;https://ice.oetztalclimbing.com/topo/detail/namenlos.html;ice.oetztalclimbing.com;
+35;Hohe Brücke;46.90466547;10.96714096;1697.688;41;NE;WI3 – M6;https://ice.oetztalclimbing.com/topo/detail/hohe-bruecke.html;ice.oetztalclimbing.com;
+36;Testgolla;47.09844413;10.95780488;1204.952;155;SE;M8;https://ice.oetztalclimbing.com/topo/detail/testgolla.html;ice.oetztalclimbing.com;
+37;Klettergarten Oberried - Eispark;47.07646018;10.94993127;1173.043;26;NE;;https://ice.oetztalclimbing.com/topo/detail/klettergarten-oberried-eispark.html;ice.oetztalclimbing.com;
+38;Zwieselsteinfälle;46.94276424;11.0333006;1712.602;256;W;WI3 - WI6;https://ice.oetztalclimbing.com/topo/detail/zwieselsteinf-lle.html;ice.oetztalclimbing.com;
+39;Kühlenkar Wasserfall;47.05703252;11.05611148;2129.752;249;W;WI4;https://ice.oetztalclimbing.com/topo/detail/kuehlenkar-wasserfall.html;ice.oetztalclimbing.com;
+40;Bachfalle;47.08530919;11.05938377;2322.769287109375;298;NW;WI3;https://www.bergsteigen.com/touren/eisklettern/sturpenrinnenfall/;bergsteigen.com;
+41;Wütenbach/Kaisers;46.98954212;11.0200582;1506.11;334;NW;WI4-WI5;https://ice.oetztalclimbing.com/topo/detail/wuetenbach-kaisers.html;ice.oetztalclimbing.com;
+42;Sevlstauda;47.10893708;10.95374477;1254.52;129;SE;WI5+/M4/A1;https://ice.oetztalclimbing.com/topo/detail/sevlstauda.html;ice.oetztalclimbing.com;12
+43;Mammut Lex;47.02183284;10.99564764;1239.992;152;SE;WI5+/M6;https://ice.oetztalclimbing.com/topo/detail/mammut-lex.html;ice.oetztalclimbing.com;29
+44;Gegenwind;47.0081575;10.99938127;1502.404;295;NW;WI5+/M8;https://ice.oetztalclimbing.com/topo/detail/gegenwind.html;ice.oetztalclimbing.com;32
+45;Herbstgold;46.9564;10.96579;2235.101;285;W;WI5-/M4;https://ice.oetztalclimbing.com/topo/detail/herbstgold.html;ice.oetztalclimbing.com;
+46;Forsttechnik;47.01761;10.99537;1285.953;22;N;WI 4+;https://ice.oetztalclimbing.com/topo/detail/forsttechnik.html;ice.oetztalclimbing.com;
+47;Milchschnitte;47.18785309;10.91448647;967.0927;272;W;WI6+;https://ice.oetztalclimbing.com/topo/detail/milchschnitte.html;ice.oetztalclimbing.com;1
+48;Venter Eisfall;46.8562;10.912953;1926.223;241;SW;WI 4+;https://ice.oetztalclimbing.com/topo/detail/venter-eisfall.html;ice.oetztalclimbing.com;
+49;24 hours of freedom - Sagwand;47.028754;11.628868;2450.4384765625;4;N;M6 / WI4;https://www.bergsteigen.com/touren/eisklettern/24-hours-of-freedom-sagwand/;bergsteigen.com;
+50;3. Zwerg;47.01676544;11.1960125;1484.822509765625;308;NW;WI5;https://www.bergsteigen.com/touren/eisklettern/3-zwerg/;bergsteigen.com;
+51;7. Zwerg - Grawa Eisgarten;47.0154;11.1927;1499.0770263671875;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/7-zwerg-grawa-eisgarten/;bergsteigen.com;50
+52;Adieu Konni - Geierkopf-Nordwand;47.522008;10.8802915;1628.8004150390625;15;N;M8 / WI4;https://www.bergsteigen.com/touren/eisklettern/adieu-konni-geierkopf-nordwand/;bergsteigen.com;
+53;Amore Fragile;46.9288;10.495;1187.1566162109375;15;N;WI7-;https://www.bergsteigen.com/touren/eisklettern/amore-fragile/;bergsteigen.com;
+54;Amphitrite;47.014;11.5028;1434.968994140625;15;N;WI6;https://www.bergsteigen.com/touren/eisklettern/amphitrite/;bergsteigen.com;
+55;Aria 51 - Laserz Nordwand;46.776166;12.81022;1883.644775390625;15;N;M7- / WI4;https://www.bergsteigen.com/touren/eisklettern/aria-51-laserz-nordwand/;bergsteigen.com;
+56;Art of Freedom - Serles;47.1305388;11.3843588;1918.4193115234375;25;NE;M6+;https://www.bergsteigen.com/touren/eisklettern/art-of-freedom-serles/;bergsteigen.com;
+57;Asylzapfen in St. Gertraudi;47.4039;11.8442;697.3577880859375;28;NE;WI4+;https://www.bergsteigen.com/touren/eisklettern/asylzapfen-in-st-gertraudi/;bergsteigen.com;
+58;Auf alten Spuren;47.0794;11.6799;2445.396240234375;15;N;M7+ / WI4;https://www.bergsteigen.com/touren/eisklettern/auf-alten-spuren/;bergsteigen.com;
+59;Aufnahmeprüfung - Tauerntal;47.083;12.5253;1397.98046875;15;N;M9 / WI5+;https://www.bergsteigen.com/touren/eisklettern/aufnahmepruefung-tauerntal/;bergsteigen.com;
+61;Badlands - Sagwandspitze;47.03044;11.61888;2512.7724609375;15;N;A1 / M5 / WI4 / 4+;https://www.bergsteigen.com/touren/eisklettern/badlands-sagwandspitze/;bergsteigen.com;
+63;Bananenecke - Großglockner;47.070089;12.69519;3219.220947265625;225;SW;M5 / WI4;https://www.bergsteigen.com/touren/eisklettern/bananenecke-grossglockner/;bergsteigen.com;
+64;Bayerisch Schottische Wintergames - Westlicher Geierkopf;47.518127;10.863208;1769.2783203125;36;NE;55° / M5+ / WI3-;https://www.bergsteigen.com/touren/eisklettern/bayerisch-schottische-wintergames-westlicher-geierkopf/;bergsteigen.com;
+65;Beilfall Beilfälle - Fernautal;47.0015136;11.1491723;2110.7392578125;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/beilfall-beilfaelle-fernautal/;bergsteigen.com;
+66;Berufsschule - Treffauer;47.55863386;12.28288876;1796.207275390625;274;W;M7;https://www.bergsteigen.com/touren/eisklettern/berufsschule/;bergsteigen.com;
+67;Bese Hexe - Grawa Eisgarten;47.016;11.1937;1484.3887939453125;15;N;WI7- / M9+;https://www.bergsteigen.com/touren/eisklettern/bese-hexe-grawa-eisgarten/;bergsteigen.com;50
+68;Besinnungsweg;47.0718;11.3267;1586.33447265625;315;NW;M8 / WI6;https://www.bergsteigen.com/touren/eisklettern/besinnungsweg/;bergsteigen.com;
+69;Bichelerstal Eisfall;47.078;11.2775;1341.0274658203125;15;N;WI3;https://www.bergsteigen.com/touren/eisklettern/bichelerstal-eisfall/;bergsteigen.com;
+70;Bierfahrerbeifahrer - Kuhkopf;47.4413578;11.4543422;1312.94384765625;15;N;75° / M6 / 4+;https://www.bergsteigen.com/touren/eisklettern/bierfahrerbeifahrer/;bergsteigen.com;
+71;Big Brother is watching you - Freiwandspitze;47.037022;12.686294;2274.56298828125;15;N;50° / WI5- / M4;https://www.bergsteigen.com/touren/eisklettern/big-brother-is-watching-you-freiwandspitze/;bergsteigen.com;
+72;Black Denim - Ochsengarten;47.22065;10.89899;1277.7183837890625;351;N;M5 / WI5;https://www.bergsteigen.com/touren/eisklettern/black-denim-ochsengarten/;bergsteigen.com;
+73;Boandlkramer;47.364;12.2751;1712.6077880859375;15;N;M8 / WI6;https://www.bergsteigen.com/touren/eisklettern/boandlkramer/;bergsteigen.com;
+74;Bruad Henn;47.47237279;12.07189322;762.3936767578125;28;NE;WI5+;https://www.bergsteigen.com/touren/eisklettern/bruad-henn/;bergsteigen.com;
+75;CapiTalismuskritik - Burgschrofen Kraspestal;47.191304;11.064919;1999.491455078125;350;N;M5+;https://www.bergsteigen.com/touren/eisklettern/capitalismuskritik-burgschrofen-kraspestal/;bergsteigen.com;
+76;Catwalk - Hohe Warte;47.035614;11.612;2083.88232421875;2;N;85° / M5 / WI4+;https://www.bergsteigen.com/touren/eisklettern/catwalk-hohe-warte/;bergsteigen.com;
+77;Clean isch tot;47.5182;10.6226;2052.579833984375;15;N;WI4 / M3;https://www.bergsteigen.com/touren/eisklettern/clean-isch-tot/;bergsteigen.com;
+78;Daily Dose of Luck - Pinnistal;47.07649;11.347103;2156.5419921875;15;N;WI5 / M4;https://www.bergsteigen.com/touren/eisklettern/daily-dose-of-luck-pinnistal/;bergsteigen.com;
+79;Das 3. Leben - Großglockner;47.0717;12.6921;3338.139892578125;159;S;M8;https://www.bergsteigen.com/touren/eisklettern/das-3-leben/;bergsteigen.com;
+80;Das fünfte Element;47.3727;11.3587;1198.8739013671875;323;NW;WI6-;https://www.bergsteigen.com/touren/eisklettern/das-fuenfte-element/;bergsteigen.com;
+81;Das letzte Einhorn;47.09244868;10.81863642;1582.7879638671875;43;NE;WI7- / M7;https://www.bergsteigen.com/touren/eisklettern/das-letzte-einhorn/;bergsteigen.com;
+82;Der Grawa-Gully (Botanikerkamin);47.0158;11.1943;1494.0543212890625;15;N;M5+ / WI4;https://www.bergsteigen.com/touren/eisklettern/der-grawa-gully-botanikerkamin/;bergsteigen.com;50
+84;Der weiße Hai - Innergschlöß;47.1276686;12.4607334;1759.0517578125;172;S;M8 / WI6-;https://www.bergsteigen.com/touren/eisklettern/der-weisse-hai-innergschloess/;bergsteigen.com;
+85;Die Kohlebagger von Lützerath - Maningkogel;47.19245827;10.96333822;2571.395263671875;15;N;50° / M8;https://www.bergsteigen.com/touren/eisklettern/die-kohlebagger-von-luetzerath/;bergsteigen.com;
+86;Die Linken Zwerge;47.0163;11.199;1582.6104736328125;320;NW;WI5;https://www.bergsteigen.com/touren/eisklettern/die-linken-zwerge/;bergsteigen.com;
+87;Die Uralte;47.45578459;11.98940992;575.7071533203125;141;SE;WI5-;https://www.bergsteigen.com/touren/eisklettern/die-uralte/;bergsteigen.com;
+88;Dörnröschen - Kraspestal;47.191333;11.066194;2013.784423828125;350;N;M6+;https://www.bergsteigen.com/touren/eisklettern/doernroeschen-kraspestal/;bergsteigen.com;75
+89;Domenicus;47.1147;11.1405;1864.6529541015625;15;N;M8 / WI4+;https://www.bergsteigen.com/touren/eisklettern/domenicus/;bergsteigen.com;
+90;Dopey - Grawa Eisgarten;47.0158;11.1931;1484.942138671875;360;N;WI7- / M6;https://www.bergsteigen.com/touren/eisklettern/dopey-grawa-eisgarten/;bergsteigen.com;50
+92;Drecksau - Defreggental;46.9177334;12.4287316;1319.1656494140625;359;N;M6 / WI5;https://www.bergsteigen.com/touren/eisklettern/drecksau-defreggental/;bergsteigen.com;
+93;Easy Afternoon - Lüsens;47.1152757;11.1409144;1876.276123046875;264;W;WI4;https://www.bergsteigen.com/touren/eisklettern/easy-afternoon-luesens/;bergsteigen.com;89
+94;Easy Day;47.1149;11.1405;1852.6484375;296;NW;M8 / WI5-;https://www.bergsteigen.com/touren/eisklettern/easy-day/;bergsteigen.com;89
+95;Eibergfall;47.54338492;12.18181293;742.0184326171875;303;NW;WI3+ / WI5-;https://www.bergsteigen.com/touren/eisklettern/eibergfall/;bergsteigen.com;
+96;Eintagsfliege;47.10936;10.80075;1379.3665771484375;5;N;M7 / WI5;https://www.bergsteigen.com/touren/eisklettern/eintagsfliege/;bergsteigen.com;
+97;Eisarena Brunnalm;46.885;12.3509;2042.144287109375;18;N;WI4;https://www.bergsteigen.com/touren/eisklettern/eisarena-brunnalm/;bergsteigen.com;
+98;Eisarena Umbaltal - Sektor Flying Dutchman;47.011;12.2867;1739.729736328125;131;SE;WI4+ / M9;https://www.bergsteigen.com/touren/eisklettern/eisarena-umbaltal-sektor-flying-dutchman/;bergsteigen.com;
+99;Eisarena Umbaltal - Sektor Rockmaster;47.011;12.2867;1739.729736328125;131;SE;WI6- / M8+;https://www.bergsteigen.com/touren/eisklettern/eisarena-umbaltal-sektor-rockmaster/;bergsteigen.com;98
+100;Eisarena Umbaltal - Sektor Umbaltaler;47.011;12.2867;1739.729736328125;15;N;WI4 / WI7;https://www.bergsteigen.com/touren/eisklettern/eisarena-umbaltal-sektor-umbaltaler/;bergsteigen.com;98
+102;Eiswelt Taschachschlucht Pitztal;46.9576729;10.869486;1712.40283203125;15;N;WI4 / M5;https://www.bergsteigen.com/touren/eisklettern/eiswelt-taschachschlucht-pitztal/;bergsteigen.com;
+103;Eremit - Amphitheater Pinnisalm;47.070523;11.327456;1710.40966796875;297;NW;M9- / WI7-;https://www.bergsteigen.com/touren/eisklettern/eremit-amphitheater-pinnisalm/;bergsteigen.com;
+104;Ethik-Gärtner - Lüsens;47.1139;11.1407;1971.5274658203125;288;W;M8 / WI6;https://www.bergsteigen.com/touren/eisklettern/ethik-gaertner-luesens/;bergsteigen.com;89
+105;Fear Control - Schwarze Wand;46.9966175;11.3679942;1920.78173828125;15;N;M8 / WI6;https://www.bergsteigen.com/touren/eisklettern/fear-control/;bergsteigen.com;
+106;Fear of the dark - Zwölferkogel Nordwand;47.192544;11.002741;2357.157470703125;28;NE;60° / M6+;https://www.bergsteigen.com/touren/eisklettern/fear-of-the-dark-zwoelferkogel-nordwand/;bergsteigen.com;
+109;First Base;47.1253;12.0079;1354.4703369140625;294;NW;WI6-;https://www.bergsteigen.com/touren/eisklettern/first-base/;bergsteigen.com;
+111;Friends of moss - Zwölferkogel Nordwand;47.192898;11.009772;2614.4580078125;15;N;60° / M5+;https://www.bergsteigen.com/touren/eisklettern/friends-of-moss-zwoelferkogel-nordwand/;bergsteigen.com;
+112;Frosnitzfall;47.04673;12.49409;1361.0638427734375;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/frosnitzfall/;bergsteigen.com;
+113;Frostkönig - Kraspestal Burgschrofen;47.1912727;11.0653567;2015.8546142578125;354;N;M5+;https://www.bergsteigen.com/touren/eisklettern/frostkoenig-kraspestal-burgschrofen/;bergsteigen.com;75
+114;Gaia - Seebenwände;47.3745;10.9419;1443.10302734375;357;N;M12 / WI6+;https://www.bergsteigen.com/touren/eisklettern/gaia-seebenwaende/;bergsteigen.com;
+115;Gaisalmfall - Achensee;47.4779;11.7008;974.8896484375;134;SE;WI4+;https://www.bergsteigen.com/touren/eisklettern/gaisalmfall-achensee/;bergsteigen.com;
+116;Gamsleichfall;47.2226;10.9883;1863.6619873046875;15;N;WI5- / M3+;https://www.bergsteigen.com/touren/eisklettern/gamsleichfall/;bergsteigen.com;
+117;Ganot Nordwandrinne;46.962523;12.707483;2503.982177734375;15;N;M4 / WI4;https://www.bergsteigen.com/touren/eisklettern/ganot-nordwandrinne/;bergsteigen.com;
+118;Gelber Fluss - Kaunertal;46.9684276;10.7435852;1694.2205810546875;264;W;WI5;https://www.bergsteigen.com/touren/eisklettern/gelber-fluss-kaunertal/;bergsteigen.com;
+119;Gernkopf Eisfälle;47.59382102;12.47591972;684.3060302734375;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/gernkopf-eisfaelle/;bergsteigen.com;
+120;Gorillas im Nebel - Patsch Süd;46.9235225;12.2490558;1959.0556640625;15;N;M7 / WI5;https://www.bergsteigen.com/touren/eisklettern/gorillas-im-nebel-patsch-sued/;bergsteigen.com;
+121;Grawa Eisfall Stubaital;47.013238;11.189137;1514.82177734375;15;N;WI3;https://www.bergsteigen.com/touren/eisklettern/grawa-eisfall-stubaital/;bergsteigen.com;
+126;Grünkar Eisfall;47.1045;11.9963;1572.2916259765625;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/gruenkar-eisfall/;bergsteigen.com;
+127;Gruß in den Himmel - Schwarze Wand Nordostwand;47.104918;12.372436;3213.459716796875;43;NE;85° / M4 / WI3;https://www.bergsteigen.com/touren/eisklettern/gruss-in-den-himmel-schwarze-wand-nordostwand/;bergsteigen.com;
+128;Gully - Lüsens;47.1149029;11.1408768;1881.883544921875;295;NW;WI4;https://www.bergsteigen.com/touren/eisklettern/gully-luesens/;bergsteigen.com;89
+129;Gully;47.0719;11.3267;1581.392822265625;320;NW;WI5;https://www.bergsteigen.com/touren/eisklettern/gully/;bergsteigen.com;68
+131;Hängende Gärten - Lüsens;47.1139;11.1407;1971.5274658203125;288;W;WI6;https://www.bergsteigen.com/touren/eisklettern/haengende-gaerten/;bergsteigen.com;89
+132;Hallensteinfall;47.0527;11.4858;1142.6298828125;15;N;WI5-;https://www.bergsteigen.com/touren/eisklettern/hallensteinfall/;bergsteigen.com;
+133;Harvest & Phreak;47.1125211;10.80486059;1215.3729248046875;195;S;M7+ / M8-;https://www.bergsteigen.com/touren/eisklettern/harvest-phreak/;bergsteigen.com;
+141;Hohe Kirche Nordverschneidung;47.034775;11.609877;2206.287353515625;24;NE;M6 / 6+/7-;https://www.bergsteigen.com/touren/eisklettern/hohe-kirche-nordverschneidung/;bergsteigen.com;
+143;Homozack;47.083;12.5253;1397.98046875;81;E;M8 / WI5;https://www.bergsteigen.com/touren/eisklettern/homozack/;bergsteigen.com;
+144;Hookuspokus - Kraspestal;47.191333;11.066194;2013.784423828125;350;N;M7-;https://www.bergsteigen.com/touren/eisklettern/hookuspokus-kraspestal/;bergsteigen.com;75
+145;Ice patrol - Stinkerfälle;47.451874;10.899612;1329.463134765625;15;N;M8;https://www.bergsteigen.com/touren/eisklettern/ice-patrol-stinkerfaelle/;bergsteigen.com;
+146;Iceman - Pinnistal;47.07;11.3266;1671.2239990234375;295;NW;M8 / WI5;https://www.bergsteigen.com/touren/eisklettern/iceman-pinnistal/;bergsteigen.com;103
+147;Innenbanane - Großglockner;47.070089;12.69519;3219.220947265625;225;SW;M5 / WI4;https://www.bergsteigen.com/touren/eisklettern/innenbanane-grossglockner/;bergsteigen.com;63
+148;Institutionalized 2023 - Axamer Lizum;47.1824321;11.2931482;1961.6343994140625;347;N;M8- / 6-;https://www.bergsteigen.com/touren/eisklettern/institutionalized-2023-axamer-lizum/;bergsteigen.com;
+150;King Kong;47.1189;10.4713;1146.672119140625;26;NE;M7 / WI6;https://www.bergsteigen.com/touren/eisklettern/king-kong/;bergsteigen.com;
+151;Kitzmörderfall;47.09875929;10.8103323;1569.43505859375;53;NE;WI5;https://www.bergsteigen.com/touren/eisklettern/kitzmoerderfall/;bergsteigen.com;
+152;Klettergarten Gully - Oberried;47.07652;10.94865;1207.607666015625;15;N;WI3;https://www.bergsteigen.com/touren/eisklettern/klettergarten-gully-oberried/;bergsteigen.com;37
+153;Salto Kamin- Laserz Nordwand;46.776166;12.81022;1883.644775390625;15;N;M6+ / WI5+;https://www.bergsteigen.com/touren/eisklettern/kopie-tabernakel-laserz-nordwand/;bergsteigen.com;55
+154;Kraftwerksfall;47.10711385;11.13799095;1956.93994140625;274;W;WI3;https://www.bergsteigen.com/touren/eisklettern/kraftwerksfall/;bergsteigen.com;
+155;Kronleuchter;47.1189;10.4713;1146.672119140625;15;N;WI6+ / M5+;https://www.bergsteigen.com/touren/eisklettern/kronleuchter/;bergsteigen.com;150
+156;Kühtaibacherl - Eisfall;47.2213;10.9276;1524.2620849609375;15;N;WI3;https://www.bergsteigen.com/touren/eisklettern/kuehtaibacherl-eisfall/;bergsteigen.com;
+157;LämperJack - Laserz Nordwand Lämperschoß;46.776166;12.81022;1883.644775390625;359;N;WI4 / M4;https://www.bergsteigen.com/touren/eisklettern/laemperjack-laserz-nordwand-laemperschoss/;bergsteigen.com;55
+158;Last Exit 4146 - Muttenkopf;47.01886327;11.36547232;2237.259521484375;15;N;50° / M7 / WI4;https://www.bergsteigen.com/touren/eisklettern/last-exit-4146-muttenkopf/;bergsteigen.com;
+159;Lasur d`amour - Pinnistal;47.0705;11.3271;1681.100341796875;15;N;M6+ / WI5;https://www.bergsteigen.com/touren/eisklettern/lasur-damour-pinnistal/;bergsteigen.com;
+160;Lavantner Kolmfall;46.778059;12.847744;1521.7384033203125;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/lavantner-kolmfall/;bergsteigen.com;
+161;Lawinenexpress - Pitztal;47.023063;10.861877;1590.2076416015625;43;NE;M7-;https://www.bergsteigen.com/touren/eisklettern/lawinenexpress-pitztal/;bergsteigen.com;
+162;Limited in Freedom - Sagwand;47.029066;11.627809;2450.248779296875;15;N;WI6 / M6;https://www.bergsteigen.com/touren/eisklettern/limited-in-freedom-sagwand/;bergsteigen.com;49
+163;Linker Köpflalmfall;47.1368;11.9943;1192.305908203125;268;W;WI4-;https://www.bergsteigen.com/touren/eisklettern/linker-koepflalmfall/;bergsteigen.com;
+164;Linker Kraftwerksfall;47.1078733;11.13876343;2031.9359130859375;219;SW;WI5+;https://www.bergsteigen.com/touren/eisklettern/linker-kraftwerksfall-1/;bergsteigen.com;
+165;Linker Westwandfall - Kleiner Magner;47.11124;12.03935;1801.0860595703125;26;NE;WI5;https://www.bergsteigen.com/touren/eisklettern/linker-westwandfall-kleiner-magner/;bergsteigen.com;
+166;Linker Zwingenfall;47.1045;11.1364;2053.0478515625;301;NW;WI5;https://www.bergsteigen.com/touren/eisklettern/linker-zwingenfall/;bergsteigen.com;
+167;Little Joys For Bigger Happiness;47.04916;11.65013;3047.123779296875;322;NW;WI3 / M5;https://www.bergsteigen.com/touren/eisklettern/little-joys-for-bigger-happiness/;bergsteigen.com;
+168;Lost in Pollywood - Ralfkopf;46.961264;12.711184;2513.5419921875;357;N;M5+ / WI4;https://www.bergsteigen.com/touren/eisklettern/lost-in-pollywood-ralfkopf/;bergsteigen.com;
+169;Lüsener Fernerkogel Nordwand;47.1002;11.1135;2845.937744140625;339;N;WI4+ / M6;https://www.bergsteigen.com/touren/eisklettern/luesener-fernerkogel-nordwand/;bergsteigen.com;
+170;Luibisbodenfall - Eisprinzessinen Pitztal;47.048409;10.864032;1437.6319580078125;247;SW;WI4+;https://www.bergsteigen.com/touren/eisklettern/luibisbodenfall-eisprinzessinen-pitztal/;bergsteigen.com;
+171;Mac Mapi - Krinnenspitze;47.47563613;10.58586359;1807.6474609375;359;N;55° / 5;https://www.bergsteigen.com/touren/eisklettern/mac-mapi-krinnenspitze/;bergsteigen.com;
+172;Männer im Rücken;47.0718;11.3267;1586.33447265625;315;NW;M8 / WI5;https://www.bergsteigen.com/touren/eisklettern/maenner-im-ruecken/;bergsteigen.com;68
+173;Männer mit Moral - Pinnisalm;47.07412;11.33196;1662.950439453125;15;N;M8 / WI6;https://www.bergsteigen.com/touren/eisklettern/maenner-mit-moral/;bergsteigen.com;
+174;Marchlehnfall;46.97691444;10.87543488;1851.0616455078125;232;SW;WI5-;https://www.bergsteigen.com/touren/eisklettern/marchlehnfall/;bergsteigen.com;
+175;Mariafall - Achensee;47.4558;11.698;1066.5980224609375;15;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/mariafall-achensee/;bergsteigen.com;
+176;Mc Drive Eisfall;47.3781;11.8305;727.20135498046875;15;N;WI4-;https://www.bergsteigen.com/touren/eisklettern/mc-drive-eisfall/;bergsteigen.com;
+177;Mitterndorfer Eisfall Kufstein;47.5765;12.1801;605.83050537109375;15;N;WI2;https://www.bergsteigen.com/touren/eisklettern/mitterndorfer-eisfall-kufstein/;bergsteigen.com;
+178;Moonwalk - Hohe Warte;47.0362;11.616;1969.522216796875;351;N;WI6 / M7;https://www.bergsteigen.com/touren/eisklettern/moonwalk-hohe-warte/;bergsteigen.com;
+179;Multiple joys;47.09244868;10.81863642;1582.7879638671875;15;N;M7 / WI6+;https://www.bergsteigen.com/touren/eisklettern/multiple-joys/;bergsteigen.com;81
+181;Nameless - Neurur;47.0260029;10.8609432;1636.9427490234375;108;E;WI5+ / WI5+;https://www.bergsteigen.com/touren/eisklettern/nameless-neurur/;bergsteigen.com;
+182;Irzweg - Irzwände;47.2322424;11.0146259;2530.014892578125;15;N;M3+ / WI4;https://www.bergsteigen.com/touren/eisklettern/nix-dabei/;bergsteigen.com;
+183;Notwegfall;46.93893885;10.8984375;2159.705810546875;289;W;WI4;https://www.bergsteigen.com/touren/eisklettern/notwegfall/;bergsteigen.com;
+184;Oberer Grawa Eisfall Stubaital;47.010992;11.186804;1620.667236328125;15;N;WI3 / WI6;https://www.bergsteigen.com/touren/eisklettern/oberer-grawa-eisfall-stubaital/;bergsteigen.com;
+185;Obstanser Wasserfall - Obstanser Eisfall;46.6981105;12.4920904;1610.6572265625;43;NE;WI4- / WI4+;https://www.bergsteigen.com/touren/eisklettern/obstanser-wasserfall-obstanser-eisfall/;bergsteigen.com;
+186;Eispark Osttirol;47.1262;12.4787;1540.252685546875;15;N;WI5 / WI3+;https://www.bergsteigen.com/touren/eisklettern/osttiroler-eiskletterpark/;bergsteigen.com;
+188;Paracelsus;47.1149;11.1405;1852.6484375;296;NW;WI5+ / M6;https://www.bergsteigen.com/touren/eisklettern/paracelsus/;bergsteigen.com;89
+189;Pechtl Arena & Zapfen;47.61082877;12.46471882;683.917724609375;50;NE;WI3+ / WI5+;https://www.bergsteigen.com/touren/eisklettern/pechtl-arena-zapfen/;bergsteigen.com;
+190;Pechtl Gully - Erpfendorf;47.61173312;12.46364594;668.806884765625;28;NE;WI3- / M3;https://www.bergsteigen.com/touren/eisklettern/pechtl-gully-erpfendorf/;bergsteigen.com;
+191;Pendling Eisfall;47.5695;12.1116;1292.354248046875;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/pendling-eisfall/;bergsteigen.com;
+193;Pick`n Weed - Maningkogl Nordwand;47.1929;10.9606;2580.4794921875;41;NE;M5- / M5+;https://www.bergsteigen.com/touren/eisklettern/pickn-weed-maningkogl-nordwand/;bergsteigen.com;
+194;Pinzgeralm Eisfall;47.6431;12.4469;640.94329833984375;25;NE;WI5-;https://www.bergsteigen.com/touren/eisklettern/pinzgeralm-eisfall/;bergsteigen.com;
+196;Gallyer - Pitztaler Eisrinne;46.98364866;10.8772587;1929.157958984375;265;W;WI4;https://www.bergsteigen.com/touren/eisklettern/pitztaler-eisrinne/;bergsteigen.com;
+197;Plan B, Zwölferkogel Nordwand;47.1925;11.008;2571.390625;331;NW;M5- / WI4;https://www.bergsteigen.com/touren/eisklettern/plan-b-zwoelferkogel-nordwand/;bergsteigen.com;
+198;Plattkogel Eisfall;47.17873858;10.99179983;2348.48876953125;324;NW;WI3;https://www.bergsteigen.com/touren/eisklettern/plattkogel-eisfall/;bergsteigen.com;
+199;Point 2598 Diagonale;47.186796;11.034211;2388.608642578125;15;N;M4;https://www.bergsteigen.com/touren/eisklettern/point-2598-diagonale/;bergsteigen.com;
+200;Rabenwand Eisfall;47.0555;11.7575;1535.39306640625;15;N;WI5-;https://www.bergsteigen.com/touren/eisklettern/rabenwand-eisfall/;bergsteigen.com;
+202;Rechte Nordwestwand - Schrammacher;47.04014;11.57676;1343.20458984375;15;N;80° / M6;https://www.bergsteigen.com/touren/eisklettern/rechte-nordwestwand-schrammacher/;bergsteigen.com;
+203;Rechter Flittneralm Eisfall;47.0456;11.5917;1485.80615234375;209;SW;WI3+;https://www.bergsteigen.com/touren/eisklettern/rechter-flittneralm-eisfall/;bergsteigen.com;
+204;Rechter und linker Rauchenbichlfall;47.10936;10.80075;1379.3665771484375;15;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/rechter-und-linker-rauchenbichlfall/;bergsteigen.com;96
+205;Rechter Westwandfall - Kleiner Magner;47.1102;12.03933;1851.844482421875;89;E;WI4+ / M4;https://www.bergsteigen.com/touren/eisklettern/rechter-westwandfall-kleiner-magner/;bergsteigen.com;
+206;Reislehn Eisfall;46.98357591;10.87882519;2045.642333984375;221;SW;WI4+;https://www.bergsteigen.com/touren/eisklettern/reislehn-eisfall/;bergsteigen.com;
+207;Rocket Rustical - Teischnitztal;47.055932;12.6796681;2795.064208984375;15;N;WI5+ / M4;https://www.bergsteigen.com/touren/eisklettern/rocket-rustical-teischnitztal/;bergsteigen.com;
+209;Rofelewand Nordwand - Nordwandballett;47.034852;10.823735;2835.1337890625;15;N;55° / M5 / 3;https://www.bergsteigen.com/touren/eisklettern/rofelewand-nordwand-nordwandballett/;bergsteigen.com;
+210;Rolle Eisfall - Zillertal;47.1118;11.8057;990.3883056640625;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/rolle-eisfall-zillertal/;bergsteigen.com;
+212;Rumpelstilzchen - Burgschrofen Kraspestal;47.19127272;11.06475592;2004.795166015625;350;N;M6;https://www.bergsteigen.com/touren/eisklettern/rumpelstilzchen/;bergsteigen.com;
+213;Russisches Roulette - Kristallwand Nordostwand;47.09641;12.3989;2781.373779296875;15;N;45° / WI5 / M6;https://www.bergsteigen.com/touren/eisklettern/russisches-roulette-kristallwand-nordostwand/;bergsteigen.com;
+214;Sägebach Eisfälle;46.72005884;12.42527125;1676.052490234375;15;N;WI4- / WI5+;https://www.bergsteigen.com/touren/eisklettern/saegebach-eisfaelle/;bergsteigen.com;
+215;Sagfälle;47.2537;11.6168;1057.217041015625;256;W;WI5-;https://www.bergsteigen.com/touren/eisklettern/sagfaelle/;bergsteigen.com;
+216;Sagwandspitze - Mittelpfeiler-Couloir;47.0309208;11.6265771;2336.423095703125;10;N;85° / M6;https://www.bergsteigen.com/touren/eisklettern/sagwand-nordwand-mittelpfeiler-couloir/;bergsteigen.com;
+217;Sagzahnverschneidung - Sagwand;47.027997;11.631448;2552.388671875;351;N;M6 / WI4;https://www.bergsteigen.com/touren/eisklettern/sagzahnverschneidung-sagwand/;bergsteigen.com;
+218;Schall und Rauch - Kraspestal;47.19127272;11.06475592;2004.795166015625;350;N;M5+;https://www.bergsteigen.com/touren/eisklettern/schall-und-rauch-1/;bergsteigen.com;212
+219;Schattseitfall;47.1246;11.9991;1445.6812744140625;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/schattseitfall/;bergsteigen.com;
+220;Scheisskluppenfall;47.1976;11.1273;1601.60791015625;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/scheisskluppenfall/;bergsteigen.com;
+221;Schildalm Eisfall;47.10192186;12.50621796;1505.6591796875;78;E;WI2-;https://www.bergsteigen.com/touren/eisklettern/schildalm-eisfall/;bergsteigen.com;
+222;Schitter Eisfall - Neustift Stubaital;47.10213389;11.30815029;1186.8162841796875;322;NW;WI3+;https://www.bergsteigen.com/touren/eisklettern/schitter-eisfall-neustift-stubaital/;bergsteigen.com;
+223;Schleicherlaufen;47.11507;11.14059;1844.84619140625;15;N;WI5+ / M6;https://www.bergsteigen.com/touren/eisklettern/schleicherlaufen/;bergsteigen.com;89
+224;Schneelehnfall;46.95400485;10.88491917;1888.4805908203125;208;SW;WI4+;https://www.bergsteigen.com/touren/eisklettern/schneelehnfall/;bergsteigen.com;
+225;Schneewittchen;47.0162756;11.19532585;1492.47265625;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/schneewittchen/;bergsteigen.com;50
+227;Schrammacher Diagonale;47.02895;11.63195;2478.891845703125;15;N;M5-;https://www.bergsteigen.com/touren/eisklettern/schrammacher-diagonale/;bergsteigen.com;
+228;Schrammacher Nordwand Direttissima;47.03742457;11.64965208;2963.851318359375;189;S;WI6 / M7;https://www.bergsteigen.com/touren/eisklettern/schrammacher-nordwand-direttissima/;bergsteigen.com;
+231;Schwarze Witwe;47.04742;11.61647;2023.1395263671875;15;N;WI6 / M5;https://www.bergsteigen.com/touren/eisklettern/schwarze-witwe/;bergsteigen.com;
+232;Schwerer als ein lockerer Arch - Beilfall Großen Trögler;47.0006227;11.1519643;2210.085205078125;15;N;M9-;https://www.bergsteigen.com/touren/eisklettern/schwerer-als-ein-lockerer-arch/;bergsteigen.com;
+233;Seebenseefall;47.3747;10.9414;1394.6375732421875;15;N;WI6;https://www.bergsteigen.com/touren/eisklettern/seebenseefall/;bergsteigen.com;114
+234;Seirlöcherkogel Eisfall - Pitztal;47.0319389;10.8629323;1490.861328125;356;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/seirloecherkogel-eisfall-pitztal/;bergsteigen.com;
+235;Seirlöcherkogelfall;47.03880402;10.85972786;1617.8612060546875;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/seirloecherkogelfall/;bergsteigen.com;
+236;Serfauserfeld Eisfall;47.047;10.6316;1093.38232421875;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/serfauserfeld-eisfall/;bergsteigen.com;
+237;Shameless - Neurur;47.0260029;10.8609432;1636.9427490234375;15;N;M7- / WI5+;https://www.bergsteigen.com/touren/eisklettern/shameless-neurur/;bergsteigen.com;181
+239;Sintflut - Niederer Prijakt Nordwand;46.91594;12.70626;2571.99462890625;343;N;M6 / WI5;https://www.bergsteigen.com/touren/eisklettern/sintflut-niederer-prijakt-nordwand/;bergsteigen.com;
+240;Sonnenkönig - Patsch Süd;46.92355;12.250045;2018.385009765625;313;NW;WI6;https://www.bergsteigen.com/touren/eisklettern/sonnenkoenig-patsch-sued/;bergsteigen.com;
+241;Spannagel Gully;47.07597;11.6631759;2613.302490234375;15;N;WI4-;https://www.bergsteigen.com/touren/eisklettern/spannagel-gully/;bergsteigen.com;
+242;Spinnenbein;47.010683;10.69719672;2141.367919921875;15;N;WI6-;https://www.bergsteigen.com/touren/eisklettern/spinnenbein/;bergsteigen.com;
+243;Stalingrad - Grubenkarspitze;47.382133;11.529989;1656.555908203125;15;N;M8 / WI7;https://www.bergsteigen.com/touren/eisklettern/stalingrad-grubenkarspitze/;bergsteigen.com;
+244;Stalingrad - Haidachstellwand NO-Wand;47.44474248;11.78511143;1823.73876953125;15;N;WI5-;https://www.bergsteigen.com/touren/eisklettern/stalingrad-haidachstellwand-no-wand/;bergsteigen.com;
+245;Steinwandfall;47.08329;12.52526;1396.1031494140625;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/steinwandfall/;bergsteigen.com;59
+246;Stirb langsam - Seebenwände;47.3745;10.9419;1443.10302734375;15;N;M11+ / WI6+;https://www.bergsteigen.com/touren/eisklettern/stirb-langsam-seebenwaende/;bergsteigen.com;114
+247;Strublbäda - Kraspestal;47.191333;11.066194;2013.784423828125;350;N;M5+;https://www.bergsteigen.com/touren/eisklettern/strublbaeda-kraspestal/;bergsteigen.com;75
+248;Bachfalle;47.0236;10.8712;1635.618408203125;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/sturpenrinnenfall/;bergsteigen.com;
+250;Sulzenauer Eisfall;46.99876105;11.18416786;1905.8331298828125;15;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/sulzenauer-eisfall/;bergsteigen.com;
+251;Sunblocker 2;47.0453;11.5904;1474.2659912109375;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/sunblocker-2/;bergsteigen.com;
+252;Sunblocker;47.0453;11.5895;1472.3892822265625;172;S;WI6- / M4;https://www.bergsteigen.com/touren/eisklettern/sunblocker/;bergsteigen.com;
+253;Sunday Explorer;46.957971;10.882287;1992.55224609375;274;W;WI2;https://www.bergsteigen.com/touren/eisklettern/sunday-explorer/;bergsteigen.com;
+254;Sundays for future - Glödis;46.962661;12.723854;2897.19140625;15;N;M4+;https://www.bergsteigen.com/touren/eisklettern/sundays-for-future-gloedis/;bergsteigen.com;
+255;Tabernakel - Laserz Nordwand;46.776166;12.81022;1883.644775390625;15;N;M5+ / WI5+;https://www.bergsteigen.com/touren/eisklettern/tabernakel-laserz-nordwand/;bergsteigen.com;55
+257;Terra Promessa - Laserz Nordwand;46.776166;12.81022;1883.644775390625;15;N;M5+ / WI6;https://www.bergsteigen.com/touren/eisklettern/terra-promessa-laserz-nordwand/;bergsteigen.com;55
+258;Teufelskralle;47.009;10.6956;2152.17822265625;15;N;M7+ / WI6+;https://www.bergsteigen.com/touren/eisklettern/teufelskralle/;bergsteigen.com;
+259;The Big Corner - Sulzkogel Westschulter;47.182479;11.00152;2562.183837890625;324;NW;M6;https://www.bergsteigen.com/touren/eisklettern/the-big-corner-sulzkogel-westschulter/;bergsteigen.com;
+260;The Great Roof;47.11233503;10.8053112;1211.503662109375;215;SW;M9;https://www.bergsteigen.com/touren/eisklettern/the-great-roof/;bergsteigen.com;133
+261;The Icefactor - Westlicher Geierkopf Nordwand;47.5189;10.8657;1722.5841064453125;9;N;M7 / WI5;https://www.bergsteigen.com/touren/eisklettern/the-icefactor-westlicher-geierkopf-nordwand/;bergsteigen.com;
+262;The Wind Corner;47.00838964;10.69394588;2158.1484375;351;N;WI6;https://www.bergsteigen.com/touren/eisklettern/the-wind-corner/;bergsteigen.com;
+263;Thriller - Hohe Warte;47.033896;11.617838;2174.12353515625;350;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/thriller-hohe-warte/;bergsteigen.com;
+264;Tränen der Sehnsucht;46.983;10.8795;2068.12255859375;343;N;WI6 / M6;https://www.bergsteigen.com/touren/eisklettern/traenen-der-sehnsucht/;bergsteigen.com;
+265;Tristenkopf - Nordrinne;47.3306701;11.9578378;2177.902587890625;15;N;M2+ / 60° / 2+/3-;https://www.bergsteigen.com/touren/eisklettern/tristenkopf-nordrinne/;bergsteigen.com;
+266;"Urfall direct ""Eierpecker""";47.0049;11.2253;1813.2435302734375;53;NE;M8 / WI5-;https://www.bergsteigen.com/touren/eisklettern/urfall-direct-eierpecker/;bergsteigen.com;
+267;Urfall;47.005;11.2257;1736.8583984375;30;NE;WI5+;https://www.bergsteigen.com/touren/eisklettern/urfall/;bergsteigen.com;266
+268;Via Margit;47.12452739;11.99958086;1452.040283203125;12;N;M8+ / WI6-;https://www.bergsteigen.com/touren/eisklettern/via-margit/;bergsteigen.com;219
+269;Victimes des étique(ttes) - Lüsens;47.1139;11.1407;1971.5274658203125;288;W;M10 / WI3;https://www.bergsteigen.com/touren/eisklettern/victimes-des-etiquettes/;bergsteigen.com;89
+270;Vordere Reiselehn Eisfall;46.98398579;10.87792397;1991.3533935546875;249;W;WI5+;https://www.bergsteigen.com/touren/eisklettern/vordere-reiselehn-eisfall/;bergsteigen.com;
+271;Vorderer Brunnenkogel Nordwand;47.08481647;11.0951272;2539.345458984375;15;N;M4+;https://www.bergsteigen.com/touren/eisklettern/vorderer-brunnenkogel-nordwand/;bergsteigen.com;
+272;Vorderer Brunnenkogel Nordwestpfeiler;47.0843;11.1024;2863.08837890625;15;N;M4;https://www.bergsteigen.com/touren/eisklettern/vorderer-brunnenkogel-nordwestpfeiler/;bergsteigen.com;
+273;Vorhang Pinnistal;47.0717;11.3288;1720.4049072265625;309;NW;WI5-;https://www.bergsteigen.com/touren/eisklettern/vorhang-pinnistal/;bergsteigen.com;
+274;Walk the Line - Zwölferkogel Nordwestwand;47.19017909;11.00117683;2497.137939453125;266;W;55° / 5/5+;https://www.bergsteigen.com/touren/eisklettern/walk-the-line-zwoelferkogel-nordwestwand/;bergsteigen.com;
+275;Warnschuss;47.45677142;10.51410913;1476.0106201171875;280;W;M5;https://www.bergsteigen.com/touren/eisklettern/warnschuss/;bergsteigen.com;
+276;Wasserfall - Nasse Wand;47.454348;11.987379;575.497314453125;15;N;WI4-;https://www.bergsteigen.com/touren/eisklettern/wasserfall-nasse-wand/;bergsteigen.com;
+277;Wechnerwand Nordwand - Plan W;47.1874;10.97087;2476.221435546875;15;N;M5+;https://www.bergsteigen.com/touren/eisklettern/wechnerwand-nordwand-plan-w/;bergsteigen.com;
+278;Weißbachgraben Eisfälle;47.57720654;12.62947083;822.98419189453125;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/weissbachgraben-eisfaelle/;bergsteigen.com;
+284;White gold - Glödis;46.962661;12.723854;2897.19140625;15;N;M5+;https://www.bergsteigen.com/touren/eisklettern/white-gold-gloedis/;bergsteigen.com;254
+289;Wind of Change - Zwölferkogel Nordwand;47.1925;11.008;2571.390625;331;NW;M5;https://www.bergsteigen.com/touren/eisklettern/wind-of-change-zwoelferkogel-nordwand/;bergsteigen.com;197
+290;Winter-Variante am Fußstein;47.0472224;11.6421466;2726.32666015625;15;N;M6+;https://www.bergsteigen.com/touren/eisklettern/winter-variante-am-fussstein/;bergsteigen.com;
+291;Wüde Henn;47.47192315;12.06401825;847.60821533203125;15;N;WI7-;https://www.bergsteigen.com/touren/eisklettern/wuede-henn/;bergsteigen.com;
+292;Wunschkonzert - Rosshag Eisfall;47.0841;11.7645;1186.4222412109375;15;N;WI6-;https://www.bergsteigen.com/touren/eisklettern/wunschkonzert-rosshag-eisfall/;bergsteigen.com;
+293;Xice - Niederer Prijakt Westwand;46.91358;12.70585;2728.54833984375;298;NW;M6 / WI5;https://www.bergsteigen.com/touren/eisklettern/xice-niederer-prijakt-westwand/;bergsteigen.com;
+294;Zedlacher Eisfall - Tauerntal;47.02621;12.51287;1348.9278564453125;96;E;WI4+ / M4;https://www.bergsteigen.com/touren/eisklettern/zedlacher-eisfall-tauerntal/;bergsteigen.com;
+295;Zemmschlucht Eisfall;47.1405;11.8232;801.40863037109375;343;N;WI3-;https://www.bergsteigen.com/touren/eisklettern/zemmschlucht-eisfall/;bergsteigen.com;
+296;Zemmschlucht Eisschild;47.1429;11.8299;765.6168212890625;15;N;WI4-;https://www.bergsteigen.com/touren/eisklettern/zemmschlucht-eisschild/;bergsteigen.com;
+298;Zwingenfall;47.10414171;11.13586664;2032.79931640625;306;NW;WI4-;https://www.bergsteigen.com/touren/eisklettern/zwingenfall/;bergsteigen.com;166
+299;Nordwandprinzessin - Zwölferkogel Nordwand;47.19047073;11.00349426;2644.860107421875;294;NW;M5+ / WI4;https://www.bergsteigen.com/touren/eisklettern/zwoelferkogel-nordwand-nordwandprinzessin/;bergsteigen.com;
+300;30 Jahre Frieden - Kessel Eisarena;47.73240000;13.69600000;809.4066162109375;43;NE;WI5;https://www.bergsteigen.com/touren/eisklettern/30-jahre-frieden-kessel-eisarena/;bergsteigen.com;
+301;50m Zapfen;47.77311196;13.19682777;700.7706298828125;4;N;WI6-;https://www.bergsteigen.com/touren/eisklettern/50m-zapfen/;bergsteigen.com;
+302;747 Variante - Jumbo Jet - Langental;46.57109000;11.81658000;;15;N;M7 / WI5+;https://www.bergsteigen.com/touren/eisklettern/747-variante-jumbo-jet/;bergsteigen.com;
+303;A-Vitamin - Altenberg;47.70300000;15.66490000;1355.4427490234375;325;NW;WI5+ / M5;https://www.bergsteigen.com/touren/eisklettern/a-vitamin/;bergsteigen.com;
+304;Ad Astra - Mittagsspitze;47.30815500;10.18974200;1486.735;40;NE;M6;https://www.bergsteigen.com/touren/eisklettern/ad-astra-mittagsspitze/;bergsteigen.com;
+305;Adrenalin;47.08380000;13.09170000;1356.3934326171875;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/adrenalin/;bergsteigen.com;
+306;Affogato - Reintal;46.91222300;11.99005400;;15;N;WI7 / M6;https://www.bergsteigen.com/touren/eisklettern/affogato-reintal/;bergsteigen.com;
+307;Airbus - Langental;46.57109000;11.81658000;;15;N;M8 / WI5+;https://www.bergsteigen.com/touren/eisklettern/airbus-val-lietres/;bergsteigen.com;302
+308;Airport - Langental;46.57109000;11.81658000;;15;N;WI5+ / M4;https://www.bergsteigen.com/touren/eisklettern/airport-langental/;bergsteigen.com;302
+309;Akarfall;47.10260000;13.21140000;1323.8770751953125;76;E;WI5-;https://www.bergsteigen.com/touren/eisklettern/akarfall/;bergsteigen.com;
+310;Al Dente - Rosengarten;46.44569200;11.61579000;;15;N;WI4 / WI5;https://www.bergsteigen.com/touren/eisklettern/al-dente-rosengarten/;bergsteigen.com;
+311;Aldischlauch;47.65720000;13.03680000;;15;N;WI2+;https://www.bergsteigen.com/touren/eisklettern/aldischlauch/;bergsteigen.com;
+312;Alice im Wunderland;47.36710000;15.46220000;898.0531005859375;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/alice-im-wunderland/;bergsteigen.com;
+314;Alles in Buddha - Hinteres Seebachtal;47.01617000;13.25555000;1498.0579833984375;312;NW;WI5;https://www.bergsteigen.com/touren/eisklettern/alles-in-buddha-hinteres-seebachtal/;bergsteigen.com;
+315;Altenberg Nr. 6;47.69640000;15.66990000;1284.6651611328125;226;SW;WI5+;https://www.bergsteigen.com/touren/eisklettern/altenberg-nr-6/;bergsteigen.com;
+316;Aluhol - Maltatal;47.01040000;13.43170000;958.09014892578125;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/aluhol-maltatal/;bergsteigen.com;
+317;Amersee Eisfall;47.14460000;12.54390000;2034.263;2;N;WI4-;https://www.bergsteigen.com/touren/eisklettern/amersee-eisfall/;bergsteigen.com;
+318;Amertaler Eisfall - Felbertauern;47.15485660;12.53565710;1836.429;63;NE;WI4+;https://www.bergsteigen.com/touren/eisklettern/amertaler-eisfall-felbertauern/;bergsteigen.com;
+319;Anderl-Lindner-Gedenkweg - Aggenstein Ostgipfel Nordwand;47.53732544;10.56064478;1792.2208251953125;15;N;50° / M7+ / WI6;https://www.bergsteigen.com/touren/eisklettern/anderl-lindner-gedenkweg-aggenstein-ostgipfel-nordwand/;bergsteigen.com;
+320;Angerer Eisklettergarten - Reintal / Taufers;46.94400000;12.08182000;;15;N;WI2 / M7;https://www.bergsteigen.com/touren/eisklettern/angerer-eisklettergarten-reintal-taufers/;bergsteigen.com;
+321;Antrisch und Urig - Reintal / Taufers;46.93278160;12.12027900;2277.007;294;NW;WI4+ / M4;https://www.bergsteigen.com/touren/eisklettern/antrisch-und-urig-reintal-taufers/;bergsteigen.com;
+322;Aquädukt - Wasserkopf Nordwand;46.89623500;12.05023500;;15;N;M5 / 4;https://www.bergsteigen.com/touren/eisklettern/aquaedukt-wasserkopf-nordwand/;bergsteigen.com;
+323;Aramis Eisfall;47.64430000;13.11820000;565.169189453125;77;E;WI5;https://www.bergsteigen.com/touren/eisklettern/aramis-eisfall/;bergsteigen.com;
+324;Argos - Reintal;46.92139600;12.01637200;;15;N;M9 / WI6+;https://www.bergsteigen.com/touren/eisklettern/argos-reintal/;bergsteigen.com;
+325;Astner - Troi - Monte Cristallo Nordwand;46.57581490;12.20480310;;15;N;55° / WI5 / M6;https://www.bergsteigen.com/touren/eisklettern/astner-troi-monte-cristallo-nordwand/;bergsteigen.com;
+326;Ataraxia - Altenberg;47.70300000;15.66490000;1355.4427490234375;325;NW;M8+ / WI6;https://www.bergsteigen.com/touren/eisklettern/ataraxia-altenberg/;bergsteigen.com;303
+327;Aug um Aug - Maltatal;46.99323600;13.45003200;1081.9815673828125;20;N;WI4+ / M4;https://www.bergsteigen.com/touren/eisklettern/aug-um-aug-maltatal/;bergsteigen.com;
+328;Aug um Aug - Grünseefälle;47.15721400;12.61668200;1864.056;24;NE;WI5+ / M6+;https://www.bergsteigen.com/touren/eisklettern/aug-um-aug/;bergsteigen.com;
+329;Aurona - Zehner;46.62279400;11.95940800;;15;N;M9- / WI6;https://www.bergsteigen.com/touren/eisklettern/aurona-zehner/;bergsteigen.com;
+330;Außerstein Eisfall;46.97050000;11.33120000;1469.105;195;S;WI3;https://www.bergsteigen.com/touren/eisklettern/ausserstein-eisfall/;bergsteigen.com;
+331;AV - Eisschlauch;47.72900000;15.75550000;1069.0042724609375;15;N;WI5 / M5;https://www.bergsteigen.com/touren/eisklettern/av-eisschlauch/;bergsteigen.com;
+332;Avatar- Pordoi Nordwestwand;46.50514100;11.80543200;;15;N;M6 / WI5+;https://www.bergsteigen.com/touren/eisklettern/avatar-pordoi-nordwestwand/;bergsteigen.com;
+333;B-Vitamin - Altenberg;47.70300000;15.66490000;1355.4427490234375;15;N;M6+ / WI3+;https://www.bergsteigen.com/touren/eisklettern/b-vitamin-altenberg/;bergsteigen.com;
+334;Back to the roots;47.20390000;12.24690000;1290.899;84;E;WI6;https://www.bergsteigen.com/touren/eisklettern/back-to-the-roots/;bergsteigen.com;
+335;Backline - Hochgall Nordwand;46.91770100;12.14770100;2993.730712890625;15;N;50° / M5 / 4;https://www.bergsteigen.com/touren/eisklettern/backline-hochgall-nordwand/;bergsteigen.com;
+336;Bärenköpfe Ostrinne;47.14480000;12.52550000;2608.36279296875;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/baerenkoepfe-ostrinne/;bergsteigen.com;
+338;Barba Bianca - Val Travenanzes;46.57838400;12.06699700;;15;N;M7+ / WI5;https://www.bergsteigen.com/touren/eisklettern/barba-bianca-val-travenanzes/;bergsteigen.com;
+339;Bauarbeiterdekolleté - Koflachgraben;46.66518600;13.62050800;821.82086181640625;15;N;WI4-;https://www.bergsteigen.com/touren/eisklettern/bauarbeiterdekollete-koflachgraben/;bergsteigen.com;
+340;Baubau - Traunik;46.45102100;13.64847900;;15;N;WI6+;https://www.bergsteigen.com/touren/eisklettern/baubau-traunik/;bergsteigen.com;
+341;Beauty of Aurina - Rauchkofel Nordwand Rücken;46.96423500;11.99254600;;15;N;M4;https://www.bergsteigen.com/touren/eisklettern/beauty-of-aurina-rauchkofel-nordwand/;bergsteigen.com;
+342;Belvedere - Val Travenanzes;46.57766400;12.06656100;;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/belvedere-val-travenanzes/;bergsteigen.com;338
+344;Berserker;46.88200000;9.58214000;;15;N;WI7;https://www.bergsteigen.com/touren/eisklettern/berserker/;bergsteigen.com;
+346;Black Pearl - Anlauftal;47.06566780;13.13588140;1690.9522705078125;9;N;M9 / WI7-;https://www.bergsteigen.com/touren/eisklettern/black-pearl-anlauftal/;bergsteigen.com;
+347;Blue Steel;47.86580000;15.26550000;653.47430419921875;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/blue-steel/;bergsteigen.com;
+348;Bonanza - Thiersee;47.58459500;12.12155310;637.9263916015625;15;N;M6+;https://www.bergsteigen.com/touren/eisklettern/bonanza/;bergsteigen.com;
+349;Bow man - Glemmtal;47.36111000;12.76655000;1161.214;344;N;WI6 / M6;https://www.bergsteigen.com/touren/eisklettern/bow-man-glemmtal/;bergsteigen.com;
+350;Braune Spur;47.16380000;12.62220000;1658.006;305;NW;WI4;https://www.bergsteigen.com/touren/eisklettern/braune-spur/;bergsteigen.com;
+351;Brause;47.54950000;13.61550000;671.88531494140625;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/brause/;bergsteigen.com;
+354;Buchwald Eisfall;46.46852300;11.21324000;;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/buchwald-eisfall/;bergsteigen.com;
+355;Buddhabrot - Hinteres Seebachtal;47.01617000;13.25555000;1498.0579833984375;312;NW;WI5;https://www.bergsteigen.com/touren/eisklettern/buddhabrot-hinteres-seebachtal/;bergsteigen.com;314
+356;Bumiller Pfeiler;46.38560000;9.95499000;;15;N;55° / 5+;https://www.bergsteigen.com/touren/eisklettern/bumiller-pfeiler/;bergsteigen.com;
+357;Bussardwaldfall - Mallnitzer Tauerntal;46.99525900;13.12486200;1480.822509765625;22;N;WI3;https://www.bergsteigen.com/touren/eisklettern/bussardwaldfall-mallnitzer-tauerntal/;bergsteigen.com;
+358;Carpe Diem - Cima Canale;;;;;;WI3+;https://www.bergsteigen.com/touren/eisklettern/carpe-diem-cima-canale/;bergsteigen.com;
+359;Cascata della Madonnina;46.18300000;10.47520000;;15;N;WI6;https://www.bergsteigen.com/touren/eisklettern/cascata-della-madonnina/;bergsteigen.com;
+360;Cascata di Irene - Val Travenanzes;46.57766400;12.06656100;;15;N;WI5 / WI5;https://www.bergsteigen.com/touren/eisklettern/cascata-di-irene-val-travenanzes/;bergsteigen.com;338
+361;Cassiopeo - Val Lasties;46.51566000;11.80817000;;15;N;WI5 / 90°;https://www.bergsteigen.com/touren/eisklettern/cassiopeo-val-lasties/;bergsteigen.com;
+362;Chepre - Göll Ostwand;;;;;;90° / WI5 / 5;https://www.bergsteigen.com/touren/eisklettern/chepre-goell-ostwand/;bergsteigen.com;
+363;Chimichanga;47.70030000;12.79780000;708.3154;65;NE;M8;https://www.bergsteigen.com/touren/eisklettern/chimichanga/;bergsteigen.com;
+364;Chohiba;47.08680000;13.10060000;1257.1849365234375;15;N;WI6+;https://www.bergsteigen.com/touren/eisklettern/chohiba/;bergsteigen.com;
+365;Christ - Baum Rauristal - Kolm Saigurn;47.06650000;12.98270000;1709.69189453125;15;N;WI6;https://www.bergsteigen.com/touren/eisklettern/christ-baum-rauristal-kolm-saigurn/;bergsteigen.com;
+366;Christmas Present;47.20640000;12.73100000;1444.007;359;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/christmas-present/;bergsteigen.com;
+370;Cold Heart - Val Lasties;46.51566000;11.80817000;;15;N;M6+;https://www.bergsteigen.com/touren/eisklettern/cold-heart-val-lasties/;bergsteigen.com;361
+371;Columbus - Maltatal;47.01490000;13.42510000;1026.4884033203125;16;N;WI5;https://www.bergsteigen.com/touren/eisklettern/columbus-maltatal/;bergsteigen.com;
+372;Comelle - Val di Gares;46.30674900;11.88266200;;15;N;WI5 / M5;https://www.bergsteigen.com/touren/eisklettern/comelle-val-di-gares/;bergsteigen.com;
+373;Comme des Garçons - Grünseefälle;47.15720000;12.61620000;1882.839;37;NE;WI6 / M5;https://www.bergsteigen.com/touren/eisklettern/comme-des-garcons-gruenseefaelle/;bergsteigen.com;328
+374;Couloir Holzknecht - Langkofel;46.51788000;11.73699000;;15;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/couloir-holzknecht-langkofel/;bergsteigen.com;
+375;Couloir Mistica - Innerkoflerturm;46.51100000;11.72710000;;15;N;WI4+ / M4;https://www.bergsteigen.com/touren/eisklettern/couloir-mistica-innerkoflerturm/;bergsteigen.com;
+376;Countless hours - Hintersee;47.19139400;12.47135200;1315.551;63;NE;M7 / WI6;https://www.bergsteigen.com/touren/eisklettern/countless-hours-hintersee/;bergsteigen.com;
+377;Crazy Diamond - Reintal;46.93540000;12.05120000;;15;N;M8+ / WI5+;https://www.bergsteigen.com/touren/eisklettern/crazy-diamond-reintal/;bergsteigen.com;
+378;Creag Dhubh na Caillich Dry Tooling Crag;56.842331;-5.026777;;;;M4 / M8;https://www.bergsteigen.com/touren/eisklettern/creag-dhubh-na-caillich-dry-tooling-crag/;bergsteigen.com;
+379;Culo sporgente - Kolfuschg;46.53852500;11.83008700;;15;N;WI5+ / M7;https://www.bergsteigen.com/touren/eisklettern/culo-sporgente/;bergsteigen.com;
+380;Damokles - Mölltal Kaltenbrunnerwald;46.88159300;12.89121400;1114.671;283;W;M7;https://www.bergsteigen.com/touren/eisklettern/damokles-moelltal-kaltenbrunnerwald/;bergsteigen.com;
+381;Damokles sei Taschenfeitl - Mölltal Kaltenbrunnerwald;46.88159300;12.89121400;1114.671;283;W;WI6+ / M8;https://www.bergsteigen.com/touren/eisklettern/damokles-sei-taschenfeitl-moelltal-kaltenbrunnerwald/;bergsteigen.com;380
+382;Das Schweigen der Lämmer - Hintersee;47.19139400;12.47135200;1315.551;63;NE;M7+ / WI6+;https://www.bergsteigen.com/touren/eisklettern/das-schweigen-der-laemmer-hintersee/;bergsteigen.com;376
+383;Das Schwert des Damokles - Colfuschg;46.54301000;11.85402000;;15;N;85° / WI4+;https://www.bergsteigen.com/touren/eisklettern/das-schwert-des-damokles-sella/;bergsteigen.com;
+384;Deep Blue;47.86530000;15.26710000;636.1854248046875;335;NW;WI5;https://www.bergsteigen.com/touren/eisklettern/deep-blue/;bergsteigen.com;
+385;Defensive Zone - Vorderes Seebachtal;47.01611600;13.20207700;1500.8660888671875;15;N;WI5+ / M4;https://www.bergsteigen.com/touren/eisklettern/defensive-zone-vorderes-seebachtal/;bergsteigen.com;
+386;Der blaue Engel - Tourmäuer;47.86540000;15.26600000;644.6314697265625;37;NE;WI6-;https://www.bergsteigen.com/touren/eisklettern/der-blaue-engel-tourmaeuer/;bergsteigen.com;
+387;Der gespaltene König - Pflerscher Tribulaun Südwand;46.98350595;11.33628379;2641.81201171875;15;N;WI4 / M4;https://www.bergsteigen.com/touren/eisklettern/der-gespaltene-koenig-pflerscher-tribulaun-suedwand-1/;bergsteigen.com;
+388;Der gespaltene König - Pflerscher Tribulaun Südwand;46.98360000;11.33610000;2648.201171875;15;N;85°;https://www.bergsteigen.com/touren/eisklettern/der-gespaltene-koenig-pflerscher-tribulaun-suedwand/;bergsteigen.com;387
+389;Der Pilz - Zillergrund;;;;;;WI6;https://www.bergsteigen.com/touren/eisklettern/der-pilz-zillergrund/;bergsteigen.com;
+390;Der seltene Heinrich - Wildgall Nordostwand;46.903364;12.138297;2854;;;M5;https://www.bergsteigen.com/touren/eisklettern/der-seltene-heinrich-wildgall-nordostwand/;bergsteigen.com;
+391;Der weiße Pinguin - Außergschlöß;47.12525260;12.46096210;1685.143798828125;355;N;WI5 / M4;https://www.bergsteigen.com/touren/eisklettern/der-weisse-pinguin-aussergschloess/;bergsteigen.com;
+392;Desni Slap - Prisank;46.43206600;13.76164600;;15;N;WI5-;https://www.bergsteigen.com/touren/eisklettern/desni-slap-prisnak/;bergsteigen.com;
+393;Devils Dance - Grünseefälle;47.15740000;12.61600000;1884.055;68;E;WI4;https://www.bergsteigen.com/touren/eisklettern/devils-dance-gruenseefaelle/;bergsteigen.com;328
+394;Diamante - Val Travenanzes;46.57766400;12.06656100;;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/diamante-val-travenanzes/;bergsteigen.com;338
+395;Die 3 Musketiere - Maltal;46.98833700;13.37350500;1326.3482666015625;15;N;WI5+ / WI6-;https://www.bergsteigen.com/touren/eisklettern/die-3-musketiere-maltal/;bergsteigen.com;
+396;Die Abenteuer des Augie March;47.10426000;12.64810000;2703.03076171875;15;N;M7 / WI6-;https://www.bergsteigen.com/touren/eisklettern/die-abenteuer-des-augie-march/;bergsteigen.com;
+397;Die Brücke von Khazad -Dûm;47.60320000;15.11380000;1716.635498046875;77;E;M8+ / WI6-;https://www.bergsteigen.com/touren/eisklettern/die-bruecke-von-khazad-dum/;bergsteigen.com;
+398;Die linke Hand des Teufels - Pirschschneid;47.55104000;11.47320000;956.5025;342;N;WI5;https://www.bergsteigen.com/touren/eisklettern/die-linke-hand-des-teufels-pirschschneid/;bergsteigen.com;
+399;Diesbachfall;47.49870000;12.80410000;715.2604;241;SW;WI3+;https://www.bergsteigen.com/touren/eisklettern/diesbachfall/;bergsteigen.com;
+400;Direkt Nord - Mittlerer Maurerkeeskopf;47.07629000;12.26722000;3292.167236328125;15;N;M5;https://www.bergsteigen.com/touren/eisklettern/direkt-nord-mittlerer-maurerkeeskopf/;bergsteigen.com;
+401;Direkte Nordwand - Zugspitze;47.45604500;10.99428200;1010.7634887695313;15;N;A3 / M6 / 5+;https://www.bergsteigen.com/touren/eisklettern/direkte-nordwand-zugspitze/;bergsteigen.com;
+402;Dogma - Reintal;46.92529820;12.01477260;;15;N;M8 / WI6;https://www.bergsteigen.com/touren/eisklettern/dogma-reintal/;bergsteigen.com;
+403;Doubleshot - Rauchkofel Westgipfel Nordwand;46.96066430;11.99390120;;15;N;M5;https://www.bergsteigen.com/touren/eisklettern/doubleshot-rauchkofel-westgipfel-nordwand/;bergsteigen.com;
+404;Dreikönigsfall;47.07890000;13.13820000;1260.9183349609375;195;S;WI4+;https://www.bergsteigen.com/touren/eisklettern/dreikoenigsfall/;bergsteigen.com;
+407;Du Trottel - Spragna/Saisera;46.43133000;13.47351000;;15;N;WI6-;https://www.bergsteigen.com/touren/eisklettern/du-trottel-spragnasaisera/;bergsteigen.com;
+408;Dünner Schauder - Kolfuschg;46.54339000;11.85239000;;15;N;90° / WI5+ / M4;https://www.bergsteigen.com/touren/eisklettern/duenner-schauder-sella/;bergsteigen.com;
+409;Ein Bolt kommt selten allein - Burgschrofen Kraspestal;47.19127272;11.06475592;2004.795166015625;15;N;M7;https://www.bergsteigen.com/touren/eisklettern/ein-bolt-kommt-selten-allein/;bergsteigen.com;212
+410;Ein Tag zum Träumen - Langental;46.58304400;11.82222600;;15;N;WI6 / M7;https://www.bergsteigen.com/touren/eisklettern/ein-tag-zum-traeumen-langental/;bergsteigen.com;
+411;Eisausflug;47.20630000;12.73140000;1455.614;27;NE;WI4;https://www.bergsteigen.com/touren/eisklettern/eisausflug/;bergsteigen.com;366
+412;Eiserne Jungfrau;46.67040000;12.15020000;;15;N;M8+ / WI6;https://www.bergsteigen.com/touren/eisklettern/eiserne-jungfrau/;bergsteigen.com;
+413;Eisfall Mur de Pisciadù;46.542387;11.823542;;;;WI6 / M6;https://www.bergsteigen.com/touren/eisklettern/eisfall-mur-de-pisciadu/;bergsteigen.com;
+414;Eisfall - Passo del Tonale;46.24456000;10.56873000;;15;N;WI3;https://www.bergsteigen.com/touren/eisklettern/eisfall-passo-del-tonale/;bergsteigen.com;
+415;Eisfreundschaft - Grünseefälle;47.15710000;12.61570000;1926.254;72;E;WI4+;https://www.bergsteigen.com/touren/eisklettern/eisfreundschaft-gruenseefaelle/;bergsteigen.com;
+416;Eisiger Eder - Untersberg;47.71193000;13.00224000;1514.6092529296875;15;N;WI6- / M3;https://www.bergsteigen.com/touren/eisklettern/eisiger-eder-untersberg/;bergsteigen.com;
+417;Eisiges Klassenzimmer - Felbertauern;47.23690087;12.48925567;1006.587;85;E;WI4;https://www.bergsteigen.com/touren/eisklettern/eisiges-klassenzimmer-felbertauern/;bergsteigen.com;
+418;Eiskanal - Grünseefälle;47.15720000;12.61650000;1874.127;16;N;WI3;https://www.bergsteigen.com/touren/eisklettern/eiskanal-gruenseefaelle/;bergsteigen.com;
+419;Eiskletterarena Walchsee;;;;;;WI3;https://www.bergsteigen.com/touren/eisklettern/eiskletterarena-walchsee/;bergsteigen.com;
+420;Eisklettergarten Villacher Alpen Arena;46.60240000;13.81120000;590.48028564453125;22;N;WI5 / M5+;https://www.bergsteigen.com/touren/eisklettern/eisklettergarten-villacher-alpen-arena/;bergsteigen.com;
+421;Eisklettern Rauris - Eisarena Kolm-Saigurn;47.06700000;12.98240000;1642.4993896484375;15;N;WI4+ / M5;https://www.bergsteigen.com/touren/eisklettern/eisklettern-rauris-eisarena-kolm-saigurn/;bergsteigen.com;365
+422;Eiskletterturm Gaal;;;;;;WI4;https://www.bergsteigen.com/touren/eisklettern/eiskletterturm-gaal/;bergsteigen.com;
+425;Eiskrampus;47.20300000;12.71490000;1758.203;78;E;WI4-;https://www.bergsteigen.com/touren/eisklettern/eiskrampus/;bergsteigen.com;
+426;Eissalon;;;;;;WI4-;https://www.bergsteigen.com/touren/eisklettern/eissalon/;bergsteigen.com;
+427;Eistänzer - Bletterbachschlucht Gorz;46.35750000;11.43620000;;15;N;WI6+ / M6;https://www.bergsteigen.com/touren/eisklettern/eistaenzer-bletterbachschlucht/;bergsteigen.com;
+428;Eisträumer;47.13130000;12.62900000;2231.645;78;E;WI4;https://www.bergsteigen.com/touren/eisklettern/eistraeumer/;bergsteigen.com;
+429;Eiswalzer - Grünseefälle;47.15510000;12.61820000;1951.09;68;E;WI5+;https://www.bergsteigen.com/touren/eisklettern/eiswalzer-gruenseefaelle/;bergsteigen.com;
+430;Eiswelt Murau;47.11044363;14.16330814;801.238525390625;80;E;WI5-;https://www.bergsteigen.com/touren/eisklettern/eiswelt-murau/;bergsteigen.com;
+431;El Aspirante - Felbertauern Nord;47.16410000;12.53390000;1671.814;35;NE;M6+;https://www.bergsteigen.com/touren/eisklettern/el-aspirante-felbertauern-nord/;bergsteigen.com;
+432;El Nino - Felbertauern Nord;47.16410000;12.53390000;1671.814;35;NE;M7;https://www.bergsteigen.com/touren/eisklettern/el-nino-felbertauern-nord/;bergsteigen.com;431
+433;Erlkönig;47.22660000;12.58580000;1027.095;35;NE;WI5-;https://www.bergsteigen.com/touren/eisklettern/erlkoenig/;bergsteigen.com;
+434;Evolution - Langental;46.57032000;11.80343000;;15;N;M9+ / WI5+;https://www.bergsteigen.com/touren/eisklettern/evolution-langental/;bergsteigen.com;
+435;Exit;46.67030000;12.15030000;;15;N;M8-;https://www.bergsteigen.com/touren/eisklettern/exit/;bergsteigen.com;412
+436;Eywa - Pordoi Westwand;46.50404500;11.80174400;;15;N;WI6 / M6 / 5;https://www.bergsteigen.com/touren/eisklettern/eywa-pordoi-westwand/;bergsteigen.com;
+437;Facilides Direkt - Großglockner;47.07550000;12.75140000;2369.66015625;107;E;75°;https://www.bergsteigen.com/touren/eisklettern/facilides-direkt/;bergsteigen.com;
+438;Fahrenheit - Grünseefälle;47.15484600;12.61861400;1911.844;24;NE;M8 / WI6-;https://www.bergsteigen.com/touren/eisklettern/fahrenheit-gruenseefaelle/;bergsteigen.com;429
+439;Fallbachwand;47.12570000;9.96286000;836.02032470703125;0;N;WI5- / M4;https://www.bergsteigen.com/touren/eisklettern/fallbachwand/;bergsteigen.com;
+440;Falleralmfall - Matlatal;47.00787800;13.43648000;919.64752197265625;41;NE;WI3+;https://www.bergsteigen.com/touren/eisklettern/falleralmfall-matlatal/;bergsteigen.com;
+441;Farchtenseefall;46.67919500;13.47466100;1047.9808349609375;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/farchtenseefall/;bergsteigen.com;
+442;Federweissfall - Anlauftal;47.06690000;13.12850000;1583.2801513671875;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/federweissfall/;bergsteigen.com;
+443;Felber Mixed - Felbertal;47.16390000;12.53430000;1627.867;85;E;M6+ / M8-;https://www.bergsteigen.com/touren/eisklettern/felber-mixed-felbertal/;bergsteigen.com;
+444;Feng Shui - Mölltal Kaltenbrunnerwald;46.88159300;12.89121400;1114.671;283;W;WI6+;https://www.bergsteigen.com/touren/eisklettern/feng-shui-moelltal-kaltenbrunnerwald/;bergsteigen.com;380
+445;Fenstergucker - Anlauftal;47.06660000;13.12890000;1579.17138671875;23;NE;WI5;https://www.bergsteigen.com/touren/eisklettern/fenstergucker-1/;bergsteigen.com;442
+446;Feuertaufe - Hochflachkofel Westwand;46.89778190;12.11708580;;15;N;55° / M5+ / WI3;https://www.bergsteigen.com/touren/eisklettern/feuertaufe-hochflachkofel-westwand/;bergsteigen.com;
+448;Fossil - Bletterbachschlucht Gorz;46.35836270;11.43632150;;15;N;M7+ / WI4;https://www.bergsteigen.com/touren/eisklettern/fossil-bletterbachschlucht-gorz/;bergsteigen.com;427
+449;Fragments of Light - M&N;47.01498000;13.31596000;3022.25;291;W;70° / M6 / WI4 / 5;https://www.bergsteigen.com/touren/eisklettern/fragments-of-light-mn/;bergsteigen.com;
+450;French Style - Hochstaufen;47.75696000;12.85271000;;15;N;60° / M6- / M5+;https://www.bergsteigen.com/touren/eisklettern/french-style-hochstaufen/;bergsteigen.com;
+451;Friendly Fire - Felbertauern Nord;47.15437800;12.54418900;1940.794;258;W;WI6+ / M6;https://www.bergsteigen.com/touren/eisklettern/friendly-fire-felbertauern-nord/;bergsteigen.com;
+452;Frohes Alles;47.25860000;12.73800000;805.84;349;N;M7+;https://www.bergsteigen.com/touren/eisklettern/frohes-alles/;bergsteigen.com;
+453;Fronau Eisfall;47.68030000;12.83640000;607.2026;314;NW;WI4;https://www.bergsteigen.com/touren/eisklettern/fronau-eisfall/;bergsteigen.com;
+454;Froschmaul;47.21680000;13.11630000;940.1473388671875;323;NW;WI3;https://www.bergsteigen.com/touren/eisklettern/froschmaul/;bergsteigen.com;
+455;Fuchsfarm - Napplach;46.87688900;13.28390100;671.08209228515625;15;N;WI3;https://www.bergsteigen.com/touren/eisklettern/fuchsfarm-napplach/;bergsteigen.com;
+456;Fuck the system - Felbertauern Nord;47.16680000;12.53340000;1574.598;105;E;M7+ / WI5;https://www.bergsteigen.com/touren/eisklettern/fuck-the-system-felbertauern-nord/;bergsteigen.com;
+457;Full contact - Murfreit Turm;46.53983100;11.80236500;;15;N;M9;https://www.bergsteigen.com/touren/eisklettern/full-contact-murfreit-turm/;bergsteigen.com;
+459;Futura - Sappada;;;;;;WI3+;https://www.bergsteigen.com/touren/eisklettern/futura-sappada/;bergsteigen.com;
+460;Futura West - Sappada;46.57933200;12.63915600;;15;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/futura-west-sappada/;bergsteigen.com;
+461;Futurewall - Gastein;47.07136000;13.06948000;1452.033447265625;15;N;WI6 / M9;https://www.bergsteigen.com/touren/eisklettern/futurewall-gastein/;bergsteigen.com;
+462;Gaisloch - Rax;47.72580000;15.74950000;1335.047607421875;38;NE;WI5 / M7;https://www.bergsteigen.com/touren/eisklettern/gaisloch-rax/;bergsteigen.com;
+463;Gamseckfall - Maltatal;47.01630000;13.40620000;1421.438232421875;79;E;WI4+;https://www.bergsteigen.com/touren/eisklettern/gamseckfall-maltatal/;bergsteigen.com;
+464;Gläserne Madonna - Grünseefälle;47.15720000;12.61620000;1882.839;37;NE;WI5-;https://www.bergsteigen.com/touren/eisklettern/glaeserne-madonna-gruenseefaelle/;bergsteigen.com;328
+465;Glaspalast;47.28500000;13.07740000;798.90277099609375;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/glaspalast/;bergsteigen.com;
+466;Glaucom Eisfall - Luttach;46.97429630;11.88754550;;15;N;WI4- / WI4;https://www.bergsteigen.com/touren/eisklettern/glaucom-eisfall-luttach/;bergsteigen.com;
+467;Glockner NW - Aschenbrenner;47.07760000;12.69710000;3200.230224609375;18;N;70° / 4+;https://www.bergsteigen.com/touren/eisklettern/glockner-nw-aschenbrenner/;bergsteigen.com;
+468;Gnadenlos;46.51760000;10.53090000;;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/gnadenlos/;bergsteigen.com;
+469;Godzilla - Langental;46.57960000;11.79960000;;15;N;M9+ / WI5+;https://www.bergsteigen.com/touren/eisklettern/godzilla-langental/;bergsteigen.com;
+471;Gösser Virus - Felbertauern Nord;47.16680000;12.53340000;1574.598;105;E;M7;https://www.bergsteigen.com/touren/eisklettern/goesser-virus-felbertauern-nord/;bergsteigen.com;456
+472;Grabenwaldfall - Mallnitzer Tauerntal;46.99515600;13.11524100;1646.58544921875;96;E;WI3+;https://www.bergsteigen.com/touren/eisklettern/grabenwaldfall-mallnitzer-tauerntal/;bergsteigen.com;
+473;Gran Paradiso - Nordwestwand;45.52120000;7.26441000;3649.04541015625;321;NW;55° / WI3;https://www.bergsteigen.com/touren/eisklettern/gran-paradiso-nordwestwand/;bergsteigen.com;
+474;Grandes Jorasses - direktes Leichentuch;45.87290000;6.98651000;3356.791748046875;3;N;90°;https://www.bergsteigen.com/touren/eisklettern/grandes-jorasses-direktes-leichentuch/;bergsteigen.com;
+475;Grießbachfall;47.20630000;12.73140000;1455.614;27;NE;WI5;https://www.bergsteigen.com/touren/eisklettern/griessbachfall/;bergsteigen.com;366
+477;Großer Knallstein - Urquell (N-Wand);47.32029920;13.97577210;2597.4443359375;316;NW;50° / WI4+ / WI4- / 2;https://www.bergsteigen.com/touren/eisklettern/grosser-knallstein-urquell-n-wand/;bergsteigen.com;
+478;Grosser und Kleiner Prissianer Eisfall;46.50594200;11.19084000;;15;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/grosser-und-kleiner-prissianer-eisfall/;bergsteigen.com;
+479;Großlaabfall - Mallnitzer Tauerntal;46.99440400;13.11118400;1785.7388916015625;312;NW;WI5+;https://www.bergsteigen.com/touren/eisklettern/grosslaabfall-mallnitzer-tauerntal/;bergsteigen.com;
+480;Grotte Gampenpass;46.53140000;11.13820000;;15;N;M12;https://www.bergsteigen.com/touren/eisklettern/grotte-gampenpass/;bergsteigen.com;
+481;Grundeis - Maltatal;46.99917837;13.44812393;868.755615234375;38;NE;WI6+;https://www.bergsteigen.com/touren/eisklettern/grundeis-maltatal/;bergsteigen.com;
+482;Guasborscht;46.67040000;12.15050000;;15;N;M6 / WI5;https://www.bergsteigen.com/touren/eisklettern/guasborscht/;bergsteigen.com;412
+483;Gullyvers Reisen - Val Lasties;46.51106700;11.79553700;;15;N;M6 / WI6;https://www.bergsteigen.com/touren/eisklettern/gullyvers-reisen-val-lasties/;bergsteigen.com;
+485;Gusswerkfall;47.68540000;15.16300000;747.244384765625;237;SW;WI4;https://www.bergsteigen.com/touren/eisklettern/gusswerkfall/;bergsteigen.com;
+486;Hadrian’s Wall Direct - Ben Newis;56.79883150;-5.00171680;1136.432861328125;350;N;50° / M4 / WI4;https://www.bergsteigen.com/touren/eisklettern/hadrians-wall-direct-ben-newis/;bergsteigen.com;
+487;Hakenschreck - Hörndlwand;47.70787550;12.58781080;;15;N;M5;https://www.bergsteigen.com/touren/eisklettern/hakenschreck-hoerndlwand/;bergsteigen.com;
+488;Hakuna Matata, Wasserkopf Nordwand;46.89590000;12.05440000;;15;N;M6;https://www.bergsteigen.com/touren/eisklettern/hakuna-matata-wasserkopf-nordwand/;bergsteigen.com;
+489;Happy New Year - Langental;46.57187900;11.80095200;;15;N;M6+ / M5+;https://www.bergsteigen.com/touren/eisklettern/happy-new-year-langental/;bergsteigen.com;
+490;Hausfreund - Goldeck;46.78115300;13.47809600;685.49072265625;96;E;WI3;https://www.bergsteigen.com/touren/eisklettern/hausfreund-goldeck/;bergsteigen.com;
+491;Heckmair-Route Eiger Nordwand;46.58200000;7.99445000;2294.75146484375;339;N;60° / M6 / WI5 / 5;https://www.bergsteigen.com/touren/eisklettern/heckmair-route-eiger-nordwand/;bergsteigen.com;
+492;Hello woman of my dreams + Diva's line;46.15970000;10.51080000;;15;N;M8;https://www.bergsteigen.com/touren/eisklettern/hello-woman-of-my-dreams-divas-line/;bergsteigen.com;
+493;Helmlos-Hirnlos - Koflachgraben;46.66518600;13.62050800;821.82086181640625;320;NW;WI4-;https://www.bergsteigen.com/touren/eisklettern/helmlos-hirnlos-koflachgraben/;bergsteigen.com;339
+494;Herzbeben - Rauchkofel Nordwand;46.96061300;11.99758120;;15;N;M6;https://www.bergsteigen.com/touren/eisklettern/herzbeben-rauchkofel-nordwand/;bergsteigen.com;
+495;Hexentango - Hochflachkofel Westwand;46.89632145;12.11582399;;15;N;55° / WI4+ / M4+;https://www.bergsteigen.com/touren/eisklettern/hexentango-hochflachkofel-westwand/;bergsteigen.com;
+496;Himmel und Hölle Zugspitze Nordwand;47.43400000;10.98640000;1644.71728515625;15;N;M5+;https://www.bergsteigen.com/touren/eisklettern/himmel-und-hoelle-zugspitze-nordwand/;bergsteigen.com;
+497;Himmelsleiter - Amphitheater Pinnisalm;;;;;;WI7- / 7;https://www.bergsteigen.com/touren/eisklettern/himmelsleiter-amphitheater-pinnisalm/;bergsteigen.com;
+498;Himmelsleiter - Val Travenanzes;46.57686000;12.06119000;;15;N;WI6;https://www.bergsteigen.com/touren/eisklettern/himmelsleiter-val-travenanzes/;bergsteigen.com;
+499;Hintersee Eisfall;47.19444061;12.46700406;1505.471;106;E;WI4+;https://www.bergsteigen.com/touren/eisklettern/hintersee-eisfall/;bergsteigen.com;
+500;Eisschild - Felbertal - Felbertauern Nord;47.19409700;12.46991020;1389.26;81;E;WI4+;https://www.bergsteigen.com/touren/eisklettern/hintersee-eisschild/;bergsteigen.com;
+501;Hochalmfall;47.02480000;13.40110000;1185.1580810546875;15;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/hochalmfall/;bergsteigen.com;
+506;Hochtstubofen Nordwand;47.26890000;14.11360000;2230.056640625;15;N;WI3 / M3;https://www.bergsteigen.com/touren/eisklettern/hochtstubofen-nordostwand/;bergsteigen.com;
+507;Hochzeitsmarsch - Maltatal;46.99694400;13.44638900;989.056640625;68;E;WI5;https://www.bergsteigen.com/touren/eisklettern/hochzeitsmarsch-maltatal/;bergsteigen.com;
+508;Höhkarfall - Anlauftal;47.06660000;13.13230000;1524.0611572265625;15;N;WI3;https://www.bergsteigen.com/touren/eisklettern/hoehkarfall/;bergsteigen.com;
+510;Hohe Kammer - Nordwand Couloir;47.20743000;12.70022000;2153.552001953125;3;N;60° / M5;https://www.bergsteigen.com/touren/eisklettern/hohe-kammer-nordwand-couloir/;bergsteigen.com;
+512;Holzknechtfall;47.59445073;14.19266224;892.49578857421875;15;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/holzknechtfall/;bergsteigen.com;
+513;Hot Dogs;47.28270000;13.07750000;794.20953369140625;15;N;WI6+;https://www.bergsteigen.com/touren/eisklettern/hot-dogs/;bergsteigen.com;
+514;Hruschka - Val Mesdi Colfuschg;46.53671780;11.83293900;;15;N;M4 / WI5- / 5-;https://www.bergsteigen.com/touren/eisklettern/hruschka-mur-de-pisciadu/;bergsteigen.com;
+515;Hundsschupfengraben - Seetal;47.58792040;15.29623230;908.765869140625;15;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/hundsschupfengraben-seetal/;bergsteigen.com;
+516;Hydrocephalos, Wasserkopf Nordwand;46.89620000;12.05350000;;15;N;M5;https://www.bergsteigen.com/touren/eisklettern/hydrocephalos-wasserkopf-nordwand/;bergsteigen.com;488
+517;Icebreaker - Hinteres Seebachtal;47.01617000;13.25555000;1498.0579833984375;312;NW;WI6+ / M7;https://www.bergsteigen.com/touren/eisklettern/icebreaker-hinteres-seebachtal/;bergsteigen.com;314
+518;Icelands on the Rocks (Hochalm);47.44520000;11.06180000;1694.864;74;E;M7 / M10;https://www.bergsteigen.com/touren/eisklettern/icelands-on-the-rocks-hochalm/;bergsteigen.com;
+519;Illuminati;46.57700000;11.78940000;;15;N;M11+;https://www.bergsteigen.com/touren/eisklettern/illuminati/;bergsteigen.com;
+520;In Julian Alps with Love - Cima de lis Codis;46.43133000;13.47351000;;15;N;M9- / WI5;https://www.bergsteigen.com/touren/eisklettern/in-julian-alps-with-love-cima-de-lis-codis/;bergsteigen.com;407
+521;Iron Man - Murfreit Turm;46.53983100;11.80236500;;15;N;M7+ / WI5+ / 5+;https://www.bergsteigen.com/touren/eisklettern/iron-man-murfreit-turm/;bergsteigen.com;457
+522;Jabbawocky;47.91810000;15.14500000;705.7398681640625;7;N;WI6+ / M6;https://www.bergsteigen.com/touren/eisklettern/jabbawocky/;bergsteigen.com;
+523;Jackenschreck - Hörndlwand;47.70787550;12.58781080;;15;N;M5+;https://www.bergsteigen.com/touren/eisklettern/jackenschreck-hoerndlwand/;bergsteigen.com;487
+526;Jolly Joker - Gindlhorn;47.54226500;14.05584800;993.8729248046875;294;NW;M7-;https://www.bergsteigen.com/touren/eisklettern/jolly-joker-gindlhorn/;bergsteigen.com;
+527;Jung stirbt, wen die Götter lieben - Aggenstein;47.56490000;10.57530000;840.5012;166;S;M9+;https://www.bergsteigen.com/touren/eisklettern/jung-stirbt-wen-die-goetter-lieben/;bergsteigen.com;
+528;Kaffee Coretto - Reintal;46.91271900;11.98914300;;15;N;M8+ / WI5+;https://www.bergsteigen.com/touren/eisklettern/kaffee-coretto-reintal/;bergsteigen.com;306
+529;Kaisersäule - Loser;47.67128000;13.78720000;1682.1455078125;15;N;90° / M6+;https://www.bergsteigen.com/touren/eisklettern/kaisersaeule/;bergsteigen.com;
+530;Kalipe - Peitlerkofel Nordwand;46.66199000;11.81621000;;15;N;M6;https://www.bergsteigen.com/touren/eisklettern/kalipe-peitlerkofel-nordwand/;bergsteigen.com;
+531;Kami n Kaze - Mur del Pisciadu;46.54075000;11.82065300;;15;N;M7 / WI6;https://www.bergsteigen.com/touren/eisklettern/kami-n-kaze-mur-del-pisciadu/;bergsteigen.com;
+532;Kammerlander-Beikircher, Wasserkopf Nordwand;46.89630000;12.05520000;;15;N;M5;https://www.bergsteigen.com/touren/eisklettern/kammerlander-beikircher-wasserkopf-nordwand/;bergsteigen.com;
+533;Kammerwandgrotte - Reichenau;47.71055000;15.85388000;808.69891357421875;15;N;WI3 / WI4;https://www.bergsteigen.com/touren/eisklettern/kammerwandgrotte-reichenau/;bergsteigen.com;
+534;Karwendeleisfall - Karwendelbahn Mittenwald;47.43040000;11.29510000;2207.93359375;15;N;WI5 / M5;https://www.bergsteigen.com/touren/eisklettern/karwendeleisfall-karwendelbahn-mittenwald/;bergsteigen.com;
+535;Kasmarie;47.69760000;12.79860000;622.66;59;NE;WI4+;https://www.bergsteigen.com/touren/eisklettern/kasmarie/;bergsteigen.com;
+536;Kerschhacklfall - Maltatal;47.00290100;13.44328400;903.3642578125;52;NE;WI5+;https://www.bergsteigen.com/touren/eisklettern/kerschhacklfall-maltatal/;bergsteigen.com;
+537;Kessel-Eisarena;47.73260000;13.69620000;797.271240234375;15;N;WI5+ / M7;https://www.bergsteigen.com/touren/eisklettern/kessel-eisarena/;bergsteigen.com;300
+538;Kessel über Lindenbrunner Wasserfall;47.99420000;15.60090000;603.09564208984375;15;N;WI3;https://www.bergsteigen.com/touren/eisklettern/kessel-ueber-lindenbrunner-wasserfall/;bergsteigen.com;
+539;Kesselfall;47.21872282;12.73004293;1074.884;309;NW;WI5;https://www.bergsteigen.com/touren/eisklettern/kesselfall/;bergsteigen.com;
+540;Kesselwände;46.73123600;13.01004900;681.874267578125;307;NW;WI4-;https://www.bergsteigen.com/touren/eisklettern/kesselwaende/;bergsteigen.com;
+541;Kill the Duck - Langental;46.57032000;11.80343000;;15;N;M8 / WI5;https://www.bergsteigen.com/touren/eisklettern/kill-the-duck-langental/;bergsteigen.com;434
+542;Kitzeck Eisfall;47.15247191;13.29066753;1192.4364013671875;285;W;WI4+;https://www.bergsteigen.com/touren/eisklettern/kitzeck-eisfall/;bergsteigen.com;
+543;Klagenfurter Spitze Nordwand Verschneidungsreihe;46.43990000;14.18080000;1748.302978515625;15;N;90° / 4+;https://www.bergsteigen.com/touren/eisklettern/klagenfurter-spitze-nordwand-verschneidungsreihe/;bergsteigen.com;
+545;Kloppbachfälle;50.18552726;7.47233391;213.02671813964844;237;SW;WI2;https://www.bergsteigen.com/touren/eisklettern/kloppbachfaelle/;bergsteigen.com;
+546;Knecht Ruprecht - Reintal / Taufers;46.92791500;12.04474100;;15;N;M7- / WI4+;https://www.bergsteigen.com/touren/eisklettern/knecht-ruprecht-reintal-taufers/;bergsteigen.com;
+547;Kobold - Maltatal;46.99757400;13.44577700;1005.123046875;15;N;WI5 / M3;https://www.bergsteigen.com/touren/eisklettern/kobold-maltatal/;bergsteigen.com;
+549;Höllendonner - Höllental Rax;47.72900000;15.75550000;1069.0042724609375;284;W;WI4 / M4;https://www.bergsteigen.com/touren/eisklettern/kopie-av-eisschlauch/;bergsteigen.com;331
+550;Hybrid - Mur de Pisciadù;46.54230000;11.82380000;;15;N;M8+ / WI6;https://www.bergsteigen.com/touren/eisklettern/kopie-eisfall-mur-de-pisciadu/;bergsteigen.com;413
+551;Via l cajin - Pordoi Westwand;46.50404500;11.80174400;;15;N;WI6 / 7 / 7;https://www.bergsteigen.com/touren/eisklettern/kopie-eywa-pordoi-westwand/;bergsteigen.com;436
+552;Ursprung Eisfall - Reintal / Taufers;46.93108260;12.11599740;2165.2;70;E;WI3 / WI4;https://www.bergsteigen.com/touren/eisklettern/kopie-knecht-ruprecht-reintal-taufers/;bergsteigen.com;
+553;Ursprung Couloir - Reintal / Taufers;46.92971760;12.11408340;;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/kopie-ursprung-eisfall-reintal-taufers/;bergsteigen.com;
+554;Birthday Crack - Langental;46.57786870;11.79980670;;15;N;M5+ / WI5;https://www.bergsteigen.com/touren/eisklettern/kopie-zauberfloete-und-papageno-langental/;bergsteigen.com;
+555;Krampen Eisgully;47.67140000;15.53260000;797.1531982421875;15;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/krampen-eisgully/;bergsteigen.com;
+556;Kreiselfall;47.58680000;12.98010000;;15;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/kreiselfall/;bergsteigen.com;
+557;Kreiskogel Ostwand;47.08761500;14.55571500;2102.981201171875;15;N;45° / WI3+ / 2;https://www.bergsteigen.com/touren/eisklettern/kreiskogel-ostwand/;bergsteigen.com;
+558;Kreuzbandfall - Zefretgraben;47.21558226;12.72145987;1192.609;95;E;WI7-;https://www.bergsteigen.com/touren/eisklettern/kreuzbandfall-zefretgraben/;bergsteigen.com;
+559;Kruch Zapfen;47.50190000;12.79020000;722.8979;210;SW;WI5+;https://www.bergsteigen.com/touren/eisklettern/kruch-zapfen/;bergsteigen.com;
+560;Kuckucksnest - Nesthorn Nordwestpfeiler;46.42021530;7.92083070;2921.905029296875;13;N;60° / M6;https://www.bergsteigen.com/touren/eisklettern/kuckucksnest-nesthorn-nordwestpfeiler/;bergsteigen.com;
+561;Kulmhammer Eisfälle;47.14399000;14.11588000;1085.3243408203125;15;N;WI3 / WI5;https://www.bergsteigen.com/touren/eisklettern/kulmhammer-eisfaelle/;bergsteigen.com;
+562;La Bionda - Langental;46.57032000;11.80343000;;15;N;WI6+;https://www.bergsteigen.com/touren/eisklettern/la-bionda-langental/;bergsteigen.com;434
+563;La Candela Sospesa - Val Travenanzes;46.57766400;12.06656100;;15;N;WI5+ / WI6;https://www.bergsteigen.com/touren/eisklettern/la-candela-sospesa-val-travenanzes/;bergsteigen.com;338
+564;La Piera - Langental;46.58247700;11.79631400;;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/la-piera-langental/;bergsteigen.com;
+565;La Piovra - Langental;46.57032000;11.80343000;;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/la-piovra-langental/;bergsteigen.com;434
+566;La sor blanche - Langental;46.57700000;11.78940000;;15;N;M9 / WI6- / 6+/7-;https://www.bergsteigen.com/touren/eisklettern/la-sor-blanche-langental/;bergsteigen.com;519
+567;Le Tre Grazie - Sappada;46.57545795;12.64664769;;15;N;70° / WI3;https://www.bergsteigen.com/touren/eisklettern/le-tre-grazie-sappada/;bergsteigen.com;
+568;Lee - Großer Rauchkofel;46.89568500;12.04055800;;15;N;M5;https://www.bergsteigen.com/touren/eisklettern/lee-rauchkofel/;bergsteigen.com;
+569;Left from Love - Cima de lis Codis;46.43133400;13.47351200;;15;N;M7+ / WI5+;https://www.bergsteigen.com/touren/eisklettern/left-from-love-cima-de-lis-codis/;bergsteigen.com;407
+571;Let it go - Bletterbachschlucht - Butterloch;46.36250000;11.41660000;;15;N;WI7;https://www.bergsteigen.com/touren/eisklettern/let-it-go-bletterbachschlucht-butterloch/;bergsteigen.com;
+572;Lifeline - Madrisa Nordwand;46.94750000;9.88722200;2209.021728515625;15;N;M6+ / WI5;https://www.bergsteigen.com/touren/eisklettern/lifeline-madrisa-nordwand/;bergsteigen.com;
+573;Lindenbrunner Wasserfall;47.99420000;15.60090000;603.09564208984375;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/lindenbrunner-wasserfall/;bergsteigen.com;538
+574;Linker Breiteneben Fall;47.26582742;13.20827007;932.03564453125;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/linker-breiteneben-fall/;bergsteigen.com;
+575;Linker Doppellutscher;47.07750000;13.09410000;1377.1588134765625;15;N;WI3;https://www.bergsteigen.com/touren/eisklettern/linker-doppellutscher/;bergsteigen.com;
+576;Linker Gamseckfall;47.70490000;15.66880000;1337.8853759765625;24;NE;WI5;https://www.bergsteigen.com/touren/eisklettern/linker-gamseckfall/;bergsteigen.com;
+577;Linker Kraftwerksfall;47.76181595;13.18573952;591.42901611328125;15;N;WI5-;https://www.bergsteigen.com/touren/eisklettern/linker-kraftwerksfall/;bergsteigen.com;
+578;Linker Nordportalfall;47.16420000;12.53410000;1613.13;34;NE;WI6-;https://www.bergsteigen.com/touren/eisklettern/linker-nordportalfall/;bergsteigen.com;
+579;Linker Schanigbachfall - Mallnitzer Tauerntal;46.99568800;13.10848700;1778.3780517578125;15;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/linker-schanigbachfall-mallnitzer-tauerntal/;bergsteigen.com;
+580;Linker Schergenwieser Eisfall;47.60109926;11.57641411;766.826;295;NW;WI3-;https://www.bergsteigen.com/touren/eisklettern/linker-schergenwieser-eisfall/;bergsteigen.com;
+581;Linker und Rechter Hochgolling Fall;47.27239300;13.76740600;2016.2049560546875;15;N;M6 / WI6;https://www.bergsteigen.com/touren/eisklettern/linker-und-rechter-hochgolling-fall/;bergsteigen.com;
+582;Linker und Rechter Kuanzen Tschatter Eisfall;46.47474540;10.67510540;;15;N;WI4 / WI4+;https://www.bergsteigen.com/touren/eisklettern/linker-und-rechter-kuanzen-tschatter-eisfall/;bergsteigen.com;
+583;Links Aussen;47.16390000;12.53430000;1627.867;85;E;WI5+;https://www.bergsteigen.com/touren/eisklettern/links-aussen/;bergsteigen.com;443
+584;Little Hulk;47.59507000;15.13477000;1434.7838134765625;15;N;WI6- / M5-;https://www.bergsteigen.com/touren/eisklettern/little-hulk/;bergsteigen.com;
+585;Lo Specchio di Biancaneve - Sappada;46.55292100;12.69345500;;15;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/lo-specchio-di-biancaneve-sappada/;bergsteigen.com;
+586;Löxalmfall;47.08621793;13.56418848;1199.56591796875;233;SW;WI5+;https://www.bergsteigen.com/touren/eisklettern/loexalmfall/;bergsteigen.com;
+587;L’onda di Hokusai – Hokusai’s Wave;46.48880000;11.64900000;;15;N;WI5+ / M3;https://www.bergsteigen.com/touren/eisklettern/londa-di-hokusai-hokusais-wave/;bergsteigen.com;
+588;Looking for footholds - Bletterbachschlucht - Butterloch;46.36250000;11.41660000;;15;N;WI7-;https://www.bergsteigen.com/touren/eisklettern/looking-for-footholds-bletterbachschlucht-butterloch/;bergsteigen.com;571
+589;Lord James Cook - Spragna/Saisera;46.43133000;13.47351000;;15;N;M7 / WI5;https://www.bergsteigen.com/touren/eisklettern/lord-james-cook-spragnasaisera/;bergsteigen.com;407
+590;Lost Nomic - Rauchkofel Nordwand;46.96061300;11.99758120;;15;N;M6;https://www.bergsteigen.com/touren/eisklettern/lost-nomic-rauchkofel-nordwand/;bergsteigen.com;494
+591;Lúa - Langental;46.57700000;11.78940000;;15;N;M10 / WI6+ / 6+/7-;https://www.bergsteigen.com/touren/eisklettern/lua-langental/;bergsteigen.com;519
+592;Lucky Strike - Val Travenanzes;46.57766400;12.06656100;;15;N;M8 / WI5;https://www.bergsteigen.com/touren/eisklettern/lucky-strike-val-travenanzes/;bergsteigen.com;338
+593;Lujanta - Sella;46.54546000;11.82760000;;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/lujanta-sella/;bergsteigen.com;
+594;Lumberjack;47.16490000;12.53430000;1599.145;54;NE;M7;https://www.bergsteigen.com/touren/eisklettern/lumberjack/;bergsteigen.com;578
+595;Lumina - Wildgall Nordostpfeiler;46.90450000;12.13690000;2922.561279296875;15;N;60° / M8- / A0;https://www.bergsteigen.com/touren/eisklettern/lumina-wildgall-nordostpfeiler/;bergsteigen.com;
+596;Lung Eisfall;47.20787860;12.51389980;1285.743;246;SW;WI4;https://www.bergsteigen.com/touren/eisklettern/lung-eisfall/;bergsteigen.com;
+597;Lyskamm Nordwand;45.92753300;7.83809900;3824.748291015625;27;NE;M4 / 55° / 4/4+;https://www.bergsteigen.com/touren/eisklettern/lyskamm-nordwand/;bergsteigen.com;
+598;Malaga;47.59641121;15.13817310;1479.6702880859375;340;N;WI5;https://www.bergsteigen.com/touren/eisklettern/malaga/;bergsteigen.com;
+599;Mario - Dösner Tal;46.98180400;13.22350500;1573.338623046875;15;N;WI6 / M3+;https://www.bergsteigen.com/touren/eisklettern/mario-doesner-tal/;bergsteigen.com;
+601;Matrix;47.59507000;15.13477000;1434.7838134765625;317;NW;WI6-;https://www.bergsteigen.com/touren/eisklettern/matrix/;bergsteigen.com;
+602;Matterhorn Nordwand - Schmid Route;45.98331000;7.66889400;3195.407470703125;32;NE;80° / WI4+ / M4 / 5-/5;https://www.bergsteigen.com/touren/eisklettern/matterhorn-nordwand-schmid-route/;bergsteigen.com;
+603;Mauerblümchen - Sektor Bahnwärter - Hochstegtunnel Gesäuse;47.59166700;14.69666700;588.116943359375;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/mauerbluemchen-sektor-bahnwaerter-hochstegtunnel-gesaeuse/;bergsteigen.com;
+604;Mayerlrampe - Großglockner;47.07840000;12.69270000;3248.470947265625;48;NE;70° / 3;https://www.bergsteigen.com/touren/eisklettern/mayerlrampe/;bergsteigen.com;
+605;Mein Schatz - Hinteres Seebachtal;47.01575100;13.25713100;1518.5775146484375;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/mein-schatz-hinteres-seebachtal/;bergsteigen.com;
+606;MfG Rastentalfall - Reintal;46.93540000;12.05120000;;15;N;M9 / WI6;https://www.bergsteigen.com/touren/eisklettern/mfg-rastentalfall-reintal/;bergsteigen.com;377
+607;Michltal - Geünter - Eisfall;47.03380800;12.30581800;1819.0670166015625;34;NE;WI4+;https://www.bergsteigen.com/touren/eisklettern/michltal-geuenter/;bergsteigen.com;
+608;Milchtrinker Eisfall - Reintal / Taufers;46.93627660;12.04305410;;15;N;WI4-;https://www.bergsteigen.com/touren/eisklettern/milchtrinker-eisfall-reintal-taufers/;bergsteigen.com;
+609;Mission Impossible - Langental;46.57563000;11.78717000;;15;N;90° / WI6 / WI5;https://www.bergsteigen.com/touren/eisklettern/mission-impossible-langental/;bergsteigen.com;
+610;Mittlerer Maralmfall - Maltatal;47.03156000;13.39284000;1349.804931640625;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/mittlerer-maralmfall-maltatal/;bergsteigen.com;
+611;Mittlerer Nordportalfall;47.16430000;12.53410000;1605.575;106;E;WI5;https://www.bergsteigen.com/touren/eisklettern/mittlerer-nordportalfall/;bergsteigen.com;443
+613;Monozack;47.47069000;12.84473000;743.7325;209;SW;WI5;https://www.bergsteigen.com/touren/eisklettern/monozack/;bergsteigen.com;
+616;Morbus Brexit - Aggenstein Nordostwand;47.53762000;10.55979000;1768.0960693359375;59;NE;M7 / WI4+;https://www.bergsteigen.com/touren/eisklettern/morbus-brexit-aggenstein-nordostwand/;bergsteigen.com;
+617;Mordor - Anlauftal;47.06770000;13.12590000;1823.462890625;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/mordor/;bergsteigen.com;
+618;Mürzstegerfall;47.68020000;15.48900000;787.58184814453125;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/muerzstegerfall/;bergsteigen.com;
+619;Namenlos - Bletterbachschlucht - Butterloch;46.35921300;11.43303400;;15;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/namenlos-bletterbachschlucht-butterloch/;bergsteigen.com;
+620;Nesthäkchen - Nesthorn;46.41993901;7.91962095;2963.129638671875;13;N;60° / M5+ / WI4;https://www.bergsteigen.com/touren/eisklettern/nesthaekchen-nesthorn/;bergsteigen.com;560
+621;New look new hook;46.67030000;12.15030000;;15;N;M9 / WI5+;https://www.bergsteigen.com/touren/eisklettern/new-look-new-hook/;bergsteigen.com;412
+622;No country for old men - Reintal;46.92039000;12.00341000;;15;N;M8 / WI6;https://www.bergsteigen.com/touren/eisklettern/no-country-for-old-men-reintal/;bergsteigen.com;
+625;Nordportal Gully;47.16680000;12.53340000;1574.598;105;E;WI5 / M3;https://www.bergsteigen.com/touren/eisklettern/nordportal-gully/;bergsteigen.com;456
+626;Nosferatu - Mixedvariante;46.50440000;11.19480000;;15;N;M9 / WI6+;https://www.bergsteigen.com/touren/eisklettern/nosferatu-mixedvariante/;bergsteigen.com;
+627;Now or Never - Göll Ostwand;47.59705100;13.08050000;1472.9111328125;96;E;70° / M5;https://www.bergsteigen.com/touren/eisklettern/now-or-never-goell-ostwand/;bergsteigen.com;
+628;Nur für Wenige - Sella;46.54315000;11.85376000;;15;N;80° / WI4+;https://www.bergsteigen.com/touren/eisklettern/nur-fuer-wenige-sella/;bergsteigen.com;383
+629;Nutze den Tag - Felbertauern Nord;47.15437800;12.54418900;1940.794;258;W;M5;https://www.bergsteigen.com/touren/eisklettern/nutze-den-tag-felbertauern-nord/;bergsteigen.com;451
+630;Oberer Teil / Thun-Klamm;47.25708298;12.73680210;837.3267;113;SE;WI4 / M10;https://www.bergsteigen.com/touren/eisklettern/oberer-teil-thun-klamm/;bergsteigen.com;
+631;Ötscher Nordwand Mixed;47.86540000;15.20960000;1549.298095703125;16;N;WI3 / M4;https://www.bergsteigen.com/touren/eisklettern/oetscher-nordwand-mixed/;bergsteigen.com;
+632;Omikron - Tischbühel Nordwestwand;47.23667700;13.43155900;1553.8187255859375;15;N;WI5+ / M5+;https://www.bergsteigen.com/touren/eisklettern/omikron-tischbuehel-nordwestwand/;bergsteigen.com;
+633;Once in a lifetime - Langental;46.57290000;11.81920000;;15;N;M8 / WI6+;https://www.bergsteigen.com/touren/eisklettern/once-in-a-lifetime/;bergsteigen.com;
+634;Ortler Nordostwand - Im Wandel der Zeit;46.50901000;10.55737000;;15;N;M4 / WI4 / 4+;https://www.bergsteigen.com/touren/eisklettern/ortler-nordostwand-im-wandel-der-zeit/;bergsteigen.com;
+636;Pallavicinirinne - Großglockner;47.07750000;12.69910000;3154.75439453125;357;N;55° / 3;https://www.bergsteigen.com/touren/eisklettern/pallavicinirinne/;bergsteigen.com;
+637;Pandora - Pordoi Westwand;46.50404500;11.80174400;;15;N;WI6 / M6 / 5;https://www.bergsteigen.com/touren/eisklettern/pandora-pordoi-westwand/;bergsteigen.com;436
+638;Para arriba, nach unten e bevilo - Val Mesdi;46.51953100;11.82618200;;15;N;90° / M8 / WI5;https://www.bergsteigen.com/touren/eisklettern/para-arriba-nach-unten-e-bevilo-val-mesdi/;bergsteigen.com;
+639;Phoenix - Hochbrunnerschneide Nordwand;46.63211000;12.39096000;;15;N;WI5+ / M6;https://www.bergsteigen.com/touren/eisklettern/phoenix-hochbrunnerschneide-nordwand/;bergsteigen.com;
+640;Pilone Centrale - Val Travenanzes;46.57766400;12.06656100;;15;N;WI5+ / M7;https://www.bergsteigen.com/touren/eisklettern/pilone-centrale-val-travenanzes/;bergsteigen.com;338
+641;Pisciadu Eisfall - Sella;46.54303000;11.83195000;;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/pisciadu-eisfall-sella/;bergsteigen.com;
+644;Pleishornwasserfall;46.51730000;10.52820000;;15;N;WI6 / M7+;https://www.bergsteigen.com/touren/eisklettern/pleishornwasserfall/;bergsteigen.com;
+645;Point Five Gully - Ben Newis;56.79850540;-5.00222110;1170.169677734375;350;N;50° / M4 / WI4+;https://www.bergsteigen.com/touren/eisklettern/point-five-gully-ben-newis/;bergsteigen.com;486
+646;Poolboy - Koflachgraben;46.66409500;13.61669600;855.56365966796875;15;N;WI5-;https://www.bergsteigen.com/touren/eisklettern/poolboy-koflachgraben/;bergsteigen.com;
+647;Powerplay - Vorderes Seebachtal;47.01611600;13.20207700;1500.8660888671875;347;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/powerplay-vorderes-seebachtal/;bergsteigen.com;385
+648;Präludium Göll Ostwand;47.60055000;13.06918000;1661.39599609375;15;N;85° / WI3+ / M4+;https://www.bergsteigen.com/touren/eisklettern/praeludium-goell-ostwand/;bergsteigen.com;
+649;Premio Darwin - Langental;46.57032000;11.80343000;;15;N;WI5+ / M7-;https://www.bergsteigen.com/touren/eisklettern/premio-darwin-langental/;bergsteigen.com;434
+650;Psycho Eisfall;47.64460000;13.11830000;535.05126953125;123;SE;WI7;https://www.bergsteigen.com/touren/eisklettern/psycho-eisfall/;bergsteigen.com;
+651;Pumpolaris;47.47069000;12.84473000;743.7325;209;SW;WI5;https://www.bergsteigen.com/touren/eisklettern/pumpolaris/;bergsteigen.com;613
+652;Punkheitserreger - Aggenstein;47.53794280;10.56067760;1650.48876953125;60;NE;50° / M6;https://www.bergsteigen.com/touren/eisklettern/punkheitserreger-aggenstein/;bergsteigen.com;
+653;Queen;47.16690000;12.53240000;1616.531;125;SE;M6;https://www.bergsteigen.com/touren/eisklettern/queen/;bergsteigen.com;456
+654;Räuber Hotzenplotz - Reintal;46.92055000;12.00406000;;15;N;M9 / WI5+;https://www.bergsteigen.com/touren/eisklettern/raeuber-hotzenplotz-reintal/;bergsteigen.com;622
+655;Rapunzel - Heiligkreuzkofel;46.62372500;11.94862000;;15;N;WI6+ / M8;https://www.bergsteigen.com/touren/eisklettern/rapunzel-heiligkreuzkofel/;bergsteigen.com;
+656;Rauschenburgfall;50.18390598;7.48027325;198.8945770263672;183;S;WI2;https://www.bergsteigen.com/touren/eisklettern/rauschenburgfall/;bergsteigen.com;
+659;Rechter Doppellutscher;47.07720000;13.09470000;1428.8853759765625;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/rechter-doppellutscher/;bergsteigen.com;
+660;Rechter Dreifaltigkeitsfall;47.00970000;13.43070000;1037.6697998046875;43;NE;WI3;https://www.bergsteigen.com/touren/eisklettern/rechter-dreifaltigkeitsfall/;bergsteigen.com;
+661;Rechter Gamseckfall (Nr.1);47.70430000;15.66820000;1325.711181640625;294;NW;WI3+;https://www.bergsteigen.com/touren/eisklettern/rechter-gamseckfall-nr1/;bergsteigen.com;
+662;Rechter Nordportalfall;47.16480000;12.53450000;1583.111;81;E;WI5;https://www.bergsteigen.com/touren/eisklettern/rechter-nordportalfall/;bergsteigen.com;
+663;Rechter Ödalmfall;47.15520000;12.53570000;1766.62;48;NE;WI3;https://www.bergsteigen.com/touren/eisklettern/rechter-oedalmfall/;bergsteigen.com;
+664;Rechts von Stella Cadente Sella Campolongopass;46.52862000;11.84259000;;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/rechts-von-stella-cadente-sella-campolongopass/;bergsteigen.com;
+665;Redmixed - Hörndlwand;47.70750200;12.58628500;;15;N;M7;https://www.bergsteigen.com/touren/eisklettern/redmixed-hoerndlwand/;bergsteigen.com;
+666;Reiteralm Eisfall;47.22368154;12.48559713;1054.394;75;E;WI3+;https://www.bergsteigen.com/touren/eisklettern/reiteralm-eisfall/;bergsteigen.com;
+667;Remember to R.M;47.21890000;13.11930000;931.98468017578125;15;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/remember-to-rm/;bergsteigen.com;
+669;Ringo - Val di Gares;46.30674900;11.88266200;;15;N;WI5+ / M8;https://www.bergsteigen.com/touren/eisklettern/ringo-val-di-gares/;bergsteigen.com;372
+671;Rosengartenspitze Ostwand - Dim-Ice;46.45226800;11.62396300;;15;N;50° / WI5+ / 4;https://www.bergsteigen.com/touren/eisklettern/rosengartenspitze-ostwand-dim-ice/;bergsteigen.com;
+672;Rosshag Eisfall - Zillertal;;;;;;WI4+;https://www.bergsteigen.com/touren/eisklettern/rosshag-eisfall-zillertal/;bergsteigen.com;
+673;Rotpalfen Schlucht;47.57859648;12.86545383;;15;N;45° / M6- / WI4+;https://www.bergsteigen.com/touren/eisklettern/rotpalfen-schlucht/;bergsteigen.com;
+674;Roundabout - Geierwand-Stubachtal;47.22890208;12.58059025;994.257080078125;15;N;WI6;https://www.bergsteigen.com/touren/eisklettern/roundabout-geierwand-stubachtal/;bergsteigen.com;
+675;Rubi Love - Rubihorn Nordwand;47.42770000;10.31380000;;15;N;M7;https://www.bergsteigen.com/touren/eisklettern/rubi-love-rubihorn-nordwand/;bergsteigen.com;
+677;Ruinenorgel;47.27890000;13.07190000;957.0264892578125;128;SE;WI5+;https://www.bergsteigen.com/touren/eisklettern/ruinenorgel/;bergsteigen.com;
+678;Ruppertsklamm;50.31690000;7.62703000;95.98057556152344;170;S;WI2;https://www.bergsteigen.com/touren/eisklettern/ruppertsklamm/;bergsteigen.com;
+680;Säule Karlgraben;47.57990000;15.15240000;983.99609375;242;SW;WI4;https://www.bergsteigen.com/touren/eisklettern/saeule-karlgraben/;bergsteigen.com;
+681;Sau hladno! - Cima Tosa;46.15490000;10.86504000;;15;N;M5 / WI6;https://www.bergsteigen.com/touren/eisklettern/sau-hladno-cima-tosa/;bergsteigen.com;
+682;Saukenrinne;47.49400000;12.81070000;709.57891845703125;228;SW;WI4;https://www.bergsteigen.com/touren/eisklettern/saukenrinne/;bergsteigen.com;
+683;Sausender Graben Eisfall;47.53980310;11.33780479;;15;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/sausender-graben-eisfall/;bergsteigen.com;
+684;Saxophon - Langental;46.57006900;11.80296700;;15;N;WI5 / M7;https://www.bergsteigen.com/touren/eisklettern/saxophon-langental/;bergsteigen.com;434
+685;Schach Matt - Königspitze Nordwand;46.48550000;10.57910000;;15;N;M10+ / WI5;https://www.bergsteigen.com/touren/eisklettern/schach-matt-koenigspitze-nordwand/;bergsteigen.com;
+686;Schareck - Grace Line - Rechte Eisrinne;47.04800000;13.01360000;2472.928466796875;15;N;45° / M5 / WI4+;https://www.bergsteigen.com/touren/eisklettern/schareck-grace-line-rechte-eisrinne/;bergsteigen.com;
+688;Schareck - Rechte Eisrinne;47.04800000;13.01360000;2472.928466796875;348;N;45° / WI3 / 1+;https://www.bergsteigen.com/touren/eisklettern/schareck-rechte-eisrinne/;bergsteigen.com;686
+689;Schattenspiel - Königspitze Nordostwand;46.48270000;10.58310000;;15;N;M6 / WI5;https://www.bergsteigen.com/touren/eisklettern/schattenspiel-koenigspitze-nordostwand/;bergsteigen.com;
+692;Schauu..;47.25749404;12.73719907;839.9943;277;W;WI5;https://www.bergsteigen.com/touren/eisklettern/schauu/;bergsteigen.com;
+693;Scheibenauerbrücke - Hieflau Gesäuse;47.59903900;14.72567400;516.17144775390625;108;E;WI4- / M7+;https://www.bergsteigen.com/touren/eisklettern/scheibenauerbruecke-hieflau-gesaeuse/;bergsteigen.com;
+694;Schleier Wasserfall - Hallstatt;47.55110000;13.62360000;668.17047119140625;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/schleier-wasserfall-hallstatt/;bergsteigen.com;
+695;Schleierfall;47.84220000;15.22070000;759.7977294921875;15;N;WI3;https://www.bergsteigen.com/touren/eisklettern/schleierfall/;bergsteigen.com;
+696;Schlems Doba - Madrisa Nordwand;46.94500000;9.88555000;2494.30810546875;17;N;WI5 / WI5;https://www.bergsteigen.com/touren/eisklettern/schlems-doba-madrisa-nordwand/;bergsteigen.com;
+697;Schlund Mixedbereich;47.81550000;15.50630000;893.5029296875;357;N;M8 / M9+;https://www.bergsteigen.com/touren/eisklettern/schlund-mixedbereich/;bergsteigen.com;
+698;Schnapp Dir die ....;47.25880000;12.73790000;803.1161;98;E;M8;https://www.bergsteigen.com/touren/eisklettern/schnapp-dir-die/;bergsteigen.com;
+700;Schneiderrinne Light - Großglockner;47.07730000;12.69900000;3190.33154296875;15;N;75°;https://www.bergsteigen.com/touren/eisklettern/schneiderrinne-light/;bergsteigen.com;636
+701;Schöne Aussicht;;;;;;WI4-;https://www.bergsteigen.com/touren/eisklettern/schoene-aussicht-1/;bergsteigen.com;
+702;Schöntalfall - Feistringgraben;47.56870000;15.26090000;816.85015869140625;95;E;WI3;https://www.bergsteigen.com/touren/eisklettern/schoentalfall-feistringgraben/;bergsteigen.com;
+703;Schöttlkarspitze Westwand;47.49343350;11.32748930;;15;N;M5-;https://www.bergsteigen.com/touren/eisklettern/schoettlkarspitze-westwand/;bergsteigen.com;
+704;Schoßrinn Eisfall;47.74240000;12.29780000;874.496;110;E;WI6+;https://www.bergsteigen.com/touren/eisklettern/schossrinn-eisfall/;bergsteigen.com;
+705;Schottenfeldgasse - Grünseefälle;47.15690000;12.61660000;1932.402;21;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/schottenfeldgasse-gruenseefaelle/;bergsteigen.com;
+706;Score in Unterzahl - Vorderes Seebachtal;47.01611600;13.20207700;1500.8660888671875;347;N;WI5 / M7-;https://www.bergsteigen.com/touren/eisklettern/score-in-unterzahl-vorderes-seebachtal/;bergsteigen.com;385
+707;Seebachfall - Tauerntal;47.07640500;12.52767000;1286.5517578125;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/seebachfall-tauerntal/;bergsteigen.com;
+708;Seeblick Eisfall - Sparber bei Strobl;47.70093931;13.46224308;763.47088623046875;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/seeblick-eisfall-sparber-bei-strobl/;bergsteigen.com;
+709;Seezapfen - Hintersee;47.19427469;12.46913910;1445.032;5;N;WI5;https://www.bergsteigen.com/touren/eisklettern/seezapfen-hintersee/;bergsteigen.com;
+710;Sektor Abstellgleis- Hochstegtunnel Gesäuse;47.59166700;14.69666700;588.116943359375;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/sektor-abstellgleis-hochstegtunnel-gesaeuse/;bergsteigen.com;603
+711;Seltene Erden - Wildgall Nordostwand;46.90450000;12.13690000;2922.561279296875;93;E;M5;https://www.bergsteigen.com/touren/eisklettern/seltene-erden-wildgall-nordostwand/;bergsteigen.com;595
+712;Selvaggia Sorte Variante Papert/Lindič - Cima Tosa;46.15490000;10.86504000;;15;N;M6 / WI6+;https://www.bergsteigen.com/touren/eisklettern/selvaggia-sorte-variante-papertlindic-cima-tosa/;bergsteigen.com;681
+713;Senza piombo - Langental;46.57700000;11.78940000;;15;N;M10 / WI5;https://www.bergsteigen.com/touren/eisklettern/senza-piombo-langental/;bergsteigen.com;519
+714;Silmarill;47.85980000;15.27660000;667.577392578125;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/silmarill/;bergsteigen.com;
+715;Simplbach;47.60925195;13.62804651;536.37353515625;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/simplbach/;bergsteigen.com;
+716;Singing in the Rain;47.20640000;12.73160000;1449.346;324;NW;WI7-;https://www.bergsteigen.com/touren/eisklettern/singing-in-the-rain/;bergsteigen.com;
+717;Sisi`s Alptraum - Loser;47.67136000;13.78724000;1681.0001220703125;64;NE;90° / M7 / WI6;https://www.bergsteigen.com/touren/eisklettern/sisis-alptraum-loser/;bergsteigen.com;
+718;Sloppy Nomic - Rauchkofel Nordwand;46.96061300;11.99758120;;15;N;M6;https://www.bergsteigen.com/touren/eisklettern/sloppy-nomic-rauchkofel-nordwand/;bergsteigen.com;494
+719;Sogno Canadese - Val Travenanzes;46.57766400;12.06656100;;15;N;WI5+ / WI6;https://www.bergsteigen.com/touren/eisklettern/sogno-canadese-val-travenanzes/;bergsteigen.com;338
+720;Solo für zwei;47.04471608;13.04446220;1959.138671875;85;E;WI4-;https://www.bergsteigen.com/touren/eisklettern/solo-fuer-zwei/;bergsteigen.com;
+721;solo per un altro hashtag inkl. extension - Val Lasties;46.51430400;11.80337600;;15;N;M5+ / WI6;https://www.bergsteigen.com/touren/eisklettern/solo-per-un-altro-hashtag-inkl-extension-val-lasties/;bergsteigen.com;
+722;Solospiel - Loser;47.67111110;13.78694444;1707.8447265625;15;N;90° / M7 / M6-;https://www.bergsteigen.com/touren/eisklettern/solospiel-loser/;bergsteigen.com;529
+723;Sonnentanz - Lagental;46.57697000;11.78936000;;15;N;M7+ / WI5+;https://www.bergsteigen.com/touren/eisklettern/sonnentanz-lagental/;bergsteigen.com;519
+724;Sonnentempler;47.25812026;12.73720980;828.6108;357;N;WI5-;https://www.bergsteigen.com/touren/eisklettern/sonnentempler/;bergsteigen.com;452
+725;Sorejina - Sennesspitze;46.66265800;12.01250300;;15;N;50° / WI5+ / M6;https://www.bergsteigen.com/touren/eisklettern/sorejina-sennesspitze/;bergsteigen.com;
+726;sot saslonch - Langkofel NO- Wand;46.52368800;11.74283300;;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/sot-saslonch-langkofel-no-wand/;bergsteigen.com;
+727;Space Shuttle - Kleine Rodelheilspitze;46.54237600;11.81096520;;15;N;M9- / WI5;https://www.bergsteigen.com/touren/eisklettern/space-shuttle-kleine-rodelheilspitze/;bergsteigen.com;
+728;Spaß Sport..;47.25710000;12.73700000;833.4385;281;W;WI5+;https://www.bergsteigen.com/touren/eisklettern/spass-sport/;bergsteigen.com;692
+729;Speikarena Eisfälle;47.69518400;12.91265800;1198.687;309;NW;WI3+ / WI6;https://www.bergsteigen.com/touren/eisklettern/speikarena-eisfaelle/;bergsteigen.com;
+730;Spiegel der Steinernen Jungfrau;47.55753000;14.78416000;631.65625;93;E;M9 / WI5+;https://www.bergsteigen.com/touren/eisklettern/spiegel-der-steinernen-jungfrau/;bergsteigen.com;
+731;Spiegelkabinett;47.28270000;13.07750000;794.20953369140625;271;W;WI3+;https://www.bergsteigen.com/touren/eisklettern/spiegelkabinett/;bergsteigen.com;513
+732;Spieglein an der Wand;47.05880164;13.02817583;1865.9588623046875;5;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/spieglein-an-der-wand/;bergsteigen.com;
+733;Spindrift - Murfreit Turm;46.53870900;11.80106300;;15;N;WI5 / M4 / 5;https://www.bergsteigen.com/touren/eisklettern/spindrift-murfreit-turm/;bergsteigen.com;
+734;Spitzborscht;46.67030000;12.15030000;;15;N;M8 / WI5;https://www.bergsteigen.com/touren/eisklettern/spitzborscht/;bergsteigen.com;412
+735;Spitzmauer Ostwand;47.69405200;14.06889400;1697.8050537109375;115;SE;70° / WI3 / 3/3+;https://www.bergsteigen.com/touren/eisklettern/spitzmauer-ostwand/;bergsteigen.com;
+736;Springer - Köngispitze Nordwand;46.48550000;10.57910000;;15;N;M7 / WI6+;https://www.bergsteigen.com/touren/eisklettern/springer-koengispitze-nordwand/;bergsteigen.com;685
+737;Srednji Slap - Prisank;46.43206600;13.76164600;;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/srednji-slap-prisnak/;bergsteigen.com;392
+738;Stangenwand Ostschlucht;47.60655000;15.12195100;1897.612060546875;15;N;50° / WI3 / 3+;https://www.bergsteigen.com/touren/eisklettern/stangenwand-ostschlucht/;bergsteigen.com;
+739;Stangnock Nordwand G1;46.93573200;13.77447200;1922.952880859375;15;N;50° / WI3+ / M5+;https://www.bergsteigen.com/touren/eisklettern/stangnock-nordwand-g1/;bergsteigen.com;
+740;Starkstrom - Enzingerboden;47.16637336;12.62691417;1604.303;327;NW;M8- / WI6+;https://www.bergsteigen.com/touren/eisklettern/starkstrom-enzingerboden/;bergsteigen.com;
+741;Staudentschick - Hintersee;47.19139400;12.47135200;1315.551;63;NE;M5 / WI5+;https://www.bergsteigen.com/touren/eisklettern/staudentschick-hintersee/;bergsteigen.com;376
+742;Steinerne Jungfrau;47.55300000;14.79140000;786.879150390625;15;N;M7 / WI5;https://www.bergsteigen.com/touren/eisklettern/steinerne-jungfrau/;bergsteigen.com;
+743;Steinerne Rinne - Mauthner Klamm;46.64323500;12.97296500;904.2235107421875;15;N;WI3;https://www.bergsteigen.com/touren/eisklettern/steinerne-rinne-mauthner-klamm/;bergsteigen.com;
+744;Steinkar Galerie - Felbertauern Nord;47.15030936;12.54388265;1837.931;261;W;WI5-;https://www.bergsteigen.com/touren/eisklettern/steinkar-galerie-felbertauern-nord/;bergsteigen.com;
+745;Stella Cadente - Sternschnuppe - Sella Campolongopass;46.52862000;11.84259000;;15;N;M8 / WI5;https://www.bergsteigen.com/touren/eisklettern/stella-cadente-sternschnuppe-sella-campolongopass/;bergsteigen.com;664
+746;Stierkopf - Eibergfall;47.54044500;12.17933500;573.5726318359375;15;N;M9 / M9;https://www.bergsteigen.com/touren/eisklettern/stierkopf-eiberg-fall/;bergsteigen.com;
+747;Streifschuss;46.68283500;13.62735500;787.582275390625;52;NE;WI2+;https://www.bergsteigen.com/touren/eisklettern/streifschuss/;bergsteigen.com;
+748;Südwandwächter - Großglockner;47.07460600;12.69545325;3658.52880859375;15;N;M5 / WI4+;https://www.bergsteigen.com/touren/eisklettern/suedwandwaechter-grossglockner/;bergsteigen.com;
+749;Sunblocker - Gindlhorn;47.54278700;14.05567600;958.5311279296875;223;SW;M7 / WI5-;https://www.bergsteigen.com/touren/eisklettern/sunblocker-gindlhorn/;bergsteigen.com;
+750;Superdirekte Nordwand - Zugspitze;47.43011100;10.98662800;1850.3486328125;15;N;M6 / A3 / 5+;https://www.bergsteigen.com/touren/eisklettern/superdirekte-nordwand-zugspitze/;bergsteigen.com;
+751;Superfeucht - Maltatal;47.01930000;13.40570000;1284.6834716796875;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/superfeucht-maltatal/;bergsteigen.com;
+752;Superjutta - Rauchkofel Nordwand;46.96061300;11.99758120;;15;N;M6+;https://www.bergsteigen.com/touren/eisklettern/superjutta-rauchkofel-nordwand/;bergsteigen.com;494
+753;Supermax - Maltatal;47.00290100;13.44328400;903.3642578125;15;N;WI5-;https://www.bergsteigen.com/touren/eisklettern/supermax-maltatal/;bergsteigen.com;536
+754;Symphony - Langental;46.57032000;11.80343000;;15;N;M7 / WI5+;https://www.bergsteigen.com/touren/eisklettern/symphony-langental/;bergsteigen.com;434
+755;Tee mit Rum - Schriesheim;49.46892744;8.67829613;364.58270263671875;250;W;WI4;https://www.bergsteigen.com/touren/eisklettern/tee-mit-rum-schriesheim/;bergsteigen.com;
+756;Teufelsgeige - Langental;46.57032000;11.80343000;;15;N;WI5+ / M6;https://www.bergsteigen.com/touren/eisklettern/teufelsgeige-langental/;bergsteigen.com;434
+758;The End - Val di Gares;46.30674900;11.88266200;;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/the-end-val-di-gares/;bergsteigen.com;372
+759;The Nameless Route - Rubihorn Nordwand;47.42770000;10.31380000;;15;N;M6+;https://www.bergsteigen.com/touren/eisklettern/the-nameless-route-rubihorn-nordwand/;bergsteigen.com;675
+760;The sweet taste oft he unexpected - Koflachgraben;46.66858200;13.61025300;889.9586181640625;55;NE;M6- / WI4-;https://www.bergsteigen.com/touren/eisklettern/the-sweet-taste-oft-he-unexpected-koflachgraben/;bergsteigen.com;
+761;The Wall;47.29204904;13.50717545;1124.3236083984375;275;W;WI3;https://www.bergsteigen.com/touren/eisklettern/the-wall/;bergsteigen.com;
+762;The White Edition - Gfölaner Bruch;46.57620000;10.73224100;;15;N;M7+ / WI5+ / 6;https://www.bergsteigen.com/touren/eisklettern/the-white-edition-gfoelaner-bruch/;bergsteigen.com;
+763;Theo-Riml-Gedenkweg - Großglockner;47.07740000;12.69960000;3147.0732421875;38;NE;90°;https://www.bergsteigen.com/touren/eisklettern/theo-riml-gedenkweg/;bergsteigen.com;636
+764;Thors Hammer - Hinteres Seebachtal;47.01575100;13.25713100;1518.5775146484375;240;SW;WI6 / M7;https://www.bergsteigen.com/touren/eisklettern/thors-hammer-hinteres-seebachtal/;bergsteigen.com;605
+765;Thron der Götter - Hinteres Seebachtal;47.01617000;13.25555000;1498.0579833984375;312;NW;WI5+;https://www.bergsteigen.com/touren/eisklettern/thron-der-goetter-hinteres-seebachtal/;bergsteigen.com;314
+766;Tigermaul - Langental;46.57136000;11.81302000;;15;N;M8 / WI5;https://www.bergsteigen.com/touren/eisklettern/tigermaul-langental/;bergsteigen.com;
+767;Time - Untersberg;47.72367000;13.01039000;1503.8848876953125;39;NE;50° / M7 / WI5;https://www.bergsteigen.com/touren/eisklettern/time-untersberg/;bergsteigen.com;
+768;Titanus Nove - Matlatal;47.02018000;13.40712600;1222.1944580078125;128;SE;M8;https://www.bergsteigen.com/touren/eisklettern/titanus-nove-matlatal/;bergsteigen.com;
+769;Toolf(l)ight - Felbertauern Nord;47.17200000;12.53300000;1500.714;281;W;M6 / WI5+;https://www.bergsteigen.com/touren/eisklettern/toolflight-felbertauern-nord/;bergsteigen.com;
+771;Totes Weib - Frein;47.73197300;15.48572000;856.58551025390625;73;E;M8;https://www.bergsteigen.com/touren/eisklettern/totes-weib-frein/;bergsteigen.com;
+775;Traumfänger - Sigmund-Thun-Klamm;47.25826589;12.73749948;820.8782;340;N;M9+;https://www.bergsteigen.com/touren/eisklettern/traumfaenger-sigmund-thun-klamm/;bergsteigen.com;452
+776;Traumsprung;47.25820000;12.73740000;822.3901;0;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/traumsprung/;bergsteigen.com;452
+777;Traunstein Nordwandkessel;47.88130700;13.84064000;1013.8907470703125;357;N;WI3 / M3;https://www.bergsteigen.com/touren/eisklettern/traunstein-nordwandkessel/;bergsteigen.com;
+778;Trawiesfall;47.59480000;15.13400000;1420.47412109375;15;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/trawiesfall/;bergsteigen.com;584
+779;Tre per Tre - Val di Gares;46.30674900;11.88266200;;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/tre-per-tre-val-di-gares/;bergsteigen.com;372
+780;Triptychon - Grünseefälle;47.15692500;12.61559900;1941.109;78;E;M7+ / WI6-;https://www.bergsteigen.com/touren/eisklettern/triptychon-gruenseefaelle/;bergsteigen.com;415
+781;Tristenbach Eisfall - Reintal / Taufers;46.93590220;12.09442380;1791.924;354;N;WI4-;https://www.bergsteigen.com/touren/eisklettern/tristenbach-eisfall-reintal-taufers/;bergsteigen.com;
+782;Tunnel - Perla Azurra - Langental;46.58197530;11.83141640;;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/tunnel-perla-azurra-langental/;bergsteigen.com;
+783;Tyrannosaurus - Rauchkofel Nordwand;46.96061300;11.99758120;;15;N;M5;https://www.bergsteigen.com/touren/eisklettern/tyrannosaurus-rauchkofel-nordwand/;bergsteigen.com;494
+784;Übernachtig - Altenberg;47.70310000;15.66515000;1352.1866455078125;15;N;M7 / WI5;https://www.bergsteigen.com/touren/eisklettern/uebernachtig-altenberg/;bergsteigen.com;333
+785;Übungsfälle Grüner See - Seetal;47.58532260;15.30092620;845.23480224609375;15;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/uebungsfaelle-gruener-see-seetal/;bergsteigen.com;
+786;Ultima Minuta - Langental;46.57032000;11.80343000;;15;N;M8- / WI5;https://www.bergsteigen.com/touren/eisklettern/ultima-minuta-langental/;bergsteigen.com;434
+787;Unterer Teil / Thun-Klamm;47.25882305;12.73826122;793.6902;0;N;WI4 / M10;https://www.bergsteigen.com/touren/eisklettern/unterer-teil-thun-klamm/;bergsteigen.com;
+790;Vergissmeinnicht;47.11186067;12.98064709;1358.6156005859375;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/vergissmeinnicht-1/;bergsteigen.com;
+792;Via Snowboard- Sass Pordoi;46.50525900;11.80563600;;15;N;M4 / WI4+;https://www.bergsteigen.com/touren/eisklettern/via-snowboard-sass-pordoi/;bergsteigen.com;332
+793;Vogelwild - Wildgall Nordostwand;46.90450000;12.13690000;2922.561279296875;15;N;60° / M5+;https://www.bergsteigen.com/touren/eisklettern/vogelwild-wildgall-nordostwand/;bergsteigen.com;595
+794;Vorderer Maralmfall - Maltal;47.03321600;13.39167000;1356.4698486328125;15;N;WI3+ / WI5;https://www.bergsteigen.com/touren/eisklettern/vorderer-maralmfall-maltal/;bergsteigen.com;
+795;Vzhodna Smer - Mala Rinka Nordwand;46.36630000;14.57230000;1881.259521484375;15;N;WI3 / M4;https://www.bergsteigen.com/touren/eisklettern/vzhodna-smer-mala-rinka-nordwand/;bergsteigen.com;
+796;Wageralm Gully;47.19856303;12.51061678;1408.856;49;NE;WI5+;https://www.bergsteigen.com/touren/eisklettern/wageralm-gully/;bergsteigen.com;
+797;Wageralmfall;47.20144243;12.50946879;1332.338;15;N;WI6-;https://www.bergsteigen.com/touren/eisklettern/wageralmfall/;bergsteigen.com;
+798;Warmduscher;47.58630000;12.98090000;;15;N;WI6-;https://www.bergsteigen.com/touren/eisklettern/warmduscher/;bergsteigen.com;556
+799;Warmup - Mölltal Kaltenbrunnerwald;46.88159300;12.89121400;1114.671;283;W;WI5;https://www.bergsteigen.com/touren/eisklettern/warmup-moelltal-kaltenbrunnerwald/;bergsteigen.com;380
+800;Warmup - Rauchkofel Nordwand;46.96061300;11.99758120;;15;N;M5+;https://www.bergsteigen.com/touren/eisklettern/warmup-rauchkofel-nordwand/;bergsteigen.com;494
+801;Wartepflicht - Felbertauern Nord;47.19400000;12.51100000;1671.073;85;E;WI6-;https://www.bergsteigen.com/touren/eisklettern/wartepflicht-felbertauern-nord/;bergsteigen.com;
+802;Wasserfallweg;47.57850000;14.65950000;958.19024658203125;15;N;WI6-;https://www.bergsteigen.com/touren/eisklettern/wasserfallweg-1/;bergsteigen.com;
+803;Wassermann, Wasserkopf Nordwand;46.89620000;12.05350000;;15;N;M6 / WI4;https://www.bergsteigen.com/touren/eisklettern/wassermann-wasserkopf-nordwand/;bergsteigen.com;488
+804;Wasserofen - Schneeberg;47.74290039;15.80405028;818.677001953125;234;SW;WI5 / WI7;https://www.bergsteigen.com/touren/eisklettern/wasserofen-schneeberg/;bergsteigen.com;
+805;Weg der Balkone;47.28736975;12.97399521;713.54388427734375;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/weg-der-balkone/;bergsteigen.com;
+806;Weisse Versuchung - Pflerscher Tribulaun Südwand;46.97980000;11.33910000;2242.60498046875;229;SW;M5 / WI5;https://www.bergsteigen.com/touren/eisklettern/weisse-versuchung-pflerscher-tribulaun-suedwand/;bergsteigen.com;
+807;Weisser Hagenfall;47.03639463;13.08707714;2027.5841064453125;15;N;WI5;https://www.bergsteigen.com/touren/eisklettern/weisser-hagenfall/;bergsteigen.com;
+808;Weisser Hai;47.09150000;13.11280000;1181.68798828125;15;N;WI4;https://www.bergsteigen.com/touren/eisklettern/weisser-hai/;bergsteigen.com;
+811;Wer suchet der findet - Torre Vitty;46.53667030;11.80884070;;15;N;M4 / WI4;https://www.bergsteigen.com/touren/eisklettern/wer-suchet-der-findet-torre-vitty/;bergsteigen.com;
+812;White Magic (Direct);47.13895870;11.82090360;827.05859375;15;N;M9;https://www.bergsteigen.com/touren/eisklettern/white-magic-direct-1/;bergsteigen.com;
+813;Who let the dogs out - Rosengarten;46.44348200;11.61355400;;15;N;M8+ / WI5+;https://www.bergsteigen.com/touren/eisklettern/who-let-the-dogs-out-rosengarten/;bergsteigen.com;
+815;Wildgerlostal Eisfälle;;;;;;WI4 / WI6;https://www.bergsteigen.com/touren/eisklettern/wildgerlostal-eisfaelle/;bergsteigen.com;
+816;Wintasun - Maltatal;47.01684300;13.40647700;1340.125244140625;15;N;WI4+;https://www.bergsteigen.com/touren/eisklettern/wintasun-maltatal/;bergsteigen.com;
+817;Wurmaul-Eisfall;46.91340568;11.62584192;;15;N;45° / WI5;https://www.bergsteigen.com/touren/eisklettern/wurmaul-eisfall/;bergsteigen.com;
+818;Yaba;47.85790000;15.27530000;683.98150634765625;27;NE;WI5+ / M4;https://www.bergsteigen.com/touren/eisklettern/yaba/;bergsteigen.com;
+819;Zauber der Vergänglichkeit - Hochbrett;47.50603000;13.30892000;1650.8585205078125;137;SE;WI5+ / M4;https://www.bergsteigen.com/touren/eisklettern/zauber-der-vergaenglichkeit-hochbrett/;bergsteigen.com;
+820;Zauberflöte und Papageno - Langental;46.57960000;11.79960000;;15;N;M9 / WI6;https://www.bergsteigen.com/touren/eisklettern/zauberfloete-und-papageno-langental/;bergsteigen.com;469
+822;Zeit zum Warten - Matlatal;47.01630000;13.40620000;1421.438232421875;15;N;WI6 / M6;https://www.bergsteigen.com/touren/eisklettern/zeit-zum-warten-matlatal/;bergsteigen.com;
+823;Zen, oder die Kunst, Eis zu hacken - Hinteres Seebachtal;47.01617000;13.25555000;1498.0579833984375;15;N;WI6+ / M6+;https://www.bergsteigen.com/touren/eisklettern/zen-oder-die-kunst-eis-zu-hacken-hinteres-seebachtal/;bergsteigen.com;314
+824;Zimska Smer - Prednja Glava;46.44119800;13.77132300;;15;N;WI6+;https://www.bergsteigen.com/touren/eisklettern/zimska-smer-prednja-glava/;bergsteigen.com;
+825;Zirbeneck Eisfall im Stubachtal;47.19910000;12.63260000;1734.727;276;W;WI5-;https://www.bergsteigen.com/touren/eisklettern/zirbeneck-eisfall-im-stubachtal/;bergsteigen.com;
+826;Zirmol - Reintal;46.93967969;12.06095409;;15;N;M8 / WI4;https://www.bergsteigen.com/touren/eisklettern/zirbol/;bergsteigen.com;
+827;Zong;47.25820000;12.73810000;832.0216;345;N;WI3+;https://www.bergsteigen.com/touren/eisklettern/zong/;bergsteigen.com;452
+828;Zsigmondycouloir - Zsigmondykopf am Elfer;46.63037900;12.37549900;;15;N;45° / M5 / WI4+;https://www.bergsteigen.com/touren/eisklettern/zsigmondycouloir-zsigmondykopf-am-elfer/;bergsteigen.com;
+829;"Zugspitze Nordwand, ""Gazert/Völcker"", ""1.Mai""";47.43027000;10.99215090;2078.620361328125;15;N;M5+ / M5;https://www.bergsteigen.com/touren/eisklettern/zugspitze-nordwand-gazertvoelcker/;bergsteigen.com;
+830;Zweite Geige - Langental (Gröden, Dolomiten).;46.57960000;11.79960000;;15;N;WI7 / M7;https://www.bergsteigen.com/touren/eisklettern/zweite-geige-langental-groeden-dolomiten/;bergsteigen.com;469
+831;Zylinder;47.15890000;12.53400000;1727.528;117;SE;WI5+;https://www.bergsteigen.com/touren/eisklettern/zylinder/;bergsteigen.com;
+832;Karlesfall;46.930180;10.903650;2475.736;266;W;WI4;https://www.geiselstein.com/blog/mittelbergferner-karlesfall-oetztaler-alpen-2630m-wi-4-2-sl;geiselstein.com;
+833;Mikrakulix - Stubaital;47.01856900;11.20570700;1548.116;17;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/kopie-falbesuner-eisfall-stubaital/;bergsteigen.com;
+834;Utopia - Reintal / Taufers;46.93201000;12.04487000;1768.776;304;NW;M7+;https://www.bergsteigen.com/touren/eisklettern/utopia/;bergsteigen.com;
+835;Tomb Raider - Ochsengarten;47.22053700;10.92458400;1557.084;301;NW;WI4-;https://www.bergsteigen.com/touren/eisklettern/tomb-raider-ochsengarten/;bergsteigen.com;
+836;Ground Launch - Hängende Gärten Lüsens;47.11390000;11.14070000;1890.756;320;NW;WI6 / M8;https://www.bergsteigen.com/touren/eisklettern/ground-launch-haengende-gaerten-luesens/;bergsteigen.com;89
+837;Linke Bazille - Hängende Gärten Lüsens;47.11390000;11.14070000;1890.756;320;NW;WI6 / M6+;https://www.bergsteigen.com/touren/eisklettern/linke-bazille-haengende-gaerten-luesens/;bergsteigen.com;89
+838;Klingentango - Hängende Gärten Lüsens;47.11390000;11.14070000;1890.756;320;NW;A1 / WI5+ / M8;https://www.bergsteigen.com/touren/eisklettern/klingentango-haengende-gaerten-luesens/;bergsteigen.com;89
+839;Bafflfall Sellrain;47.19700300;11.13822700;1439.599;77;E;WI3-;https://www.bergsteigen.com/touren/eisklettern/bafflfall-sellrain/;bergsteigen.com;
+840;Rinne und Ghostbusters Ochsengarten;47.22329900;10.92252400;1405.021;223;SW;WI3;https://www.bergsteigen.com/touren/eisklettern/rinne-und-ghostbusters-ochsengarten/;bergsteigen.com;
+841;Sir Max - Ochsengarten;47.22071200;10.92228800;1499.089;14;N;WI5-;https://www.bergsteigen.com/touren/eisklettern/kopie-tomb-raider-ochsengarten/;bergsteigen.com;
+842;Atlantis - Ochsengarten;47.22071900;10.92166500;1484.011;303;NW;WI5+;https://www.bergsteigen.com/touren/eisklettern/atlantis-ochsengarten/;bergsteigen.com;841
+843;Eis am Stiel - Ochsengarten;47.21980400;10.89415900;1182.669;17;N;WI4+ / WI5;https://www.bergsteigen.com/touren/eisklettern/eis-am-stiel-ochsengarten/;bergsteigen.com;
+844;Mischbachfall - Neustift Stubaital;47.06860600;11.26045600;1180.331;323;NW;WI5+;https://www.bergsteigen.com/touren/eisklettern/mischbachfall-neustift-stubaital/;bergsteigen.com;
+845;Falbesuner Eisfall - Stubaital;47.05863800;11.24035000;1228.038;107;E;WI4+;https://www.bergsteigen.com/touren/eisklettern/falbesuner-eisfall-stubaital/;bergsteigen.com;
+846;Schau mal Mama, Ich bin ein Kletterer!;47.14909020;12.54015330;1848.561;67;NE;M5-;https://www.bergsteigen.com/touren/eisklettern/schau-mal-mama-ich-bin-ein-kletterer/;bergsteigen.com;
+847;Kaiser direct - Grossglockner;47.07015890;12.69454060;3207.138;205;SW;M7;https://www.bergsteigen.com/touren/eisklettern/kaiser-direct-grossglockner/;bergsteigen.com;63
+848;Klassischer Renkfall - Renkfälle;47.00926700;10.69604100;2112.31;327;NW;WI4+;https://www.bergsteigen.com/touren/eisklettern/klassischer-renkfall-renkfaelle/;bergsteigen.com;258
+849;Harte Schale, weicher Kern - Kundler Klamm;47.44518300;11.98931000;618.26;204;SW;WI4+;https://www.bergsteigen.com/touren/eisklettern/harte-schale-weicher-kern-kundler-klamm/;bergsteigen.com;
+850;Wasserstufe - Kundler Klamm;47.46134000;11.98948000;539.216;284;W;WI4+;https://www.bergsteigen.com/touren/eisklettern/wasserstufe-kundler-klamm/;bergsteigen.com;
+851;Pfeilerzwiefacher - Hochstaufen;47.75614000;12.85531000;1362.408;38;NE;50° / M7+ / 6;https://www.bergsteigen.com/touren/eisklettern/pfeilerzwiefacher-hochstaufen/;bergsteigen.com;
+852;Laktose Frei - Weißzint Nordwand;46.97057200;11.74662900;3045.364;20;N;M6;https://www.bergsteigen.com/touren/eisklettern/?tx_webxbergsteigen_bergsteigen%5Baction%5D=show&tx_webxbergsteigen_bergsteigen%5Bcontroller%5D=Tour&tx_webxbergsteigen_bergsteigen%5Btour%5D=25482&cHash=aaa791208d2d90a304be47f8bbb88dda;bergsteigen.com;
+853;Grawa Eisgarten;47.01540000;11.19270000;1495.408;14;N;WI4;https://www.bergsteigen.com/touren/eisklettern/grawa-eisgarten/;bergsteigen.com;50
+854;2. Zwerg - Grawa Eisgarten;47.01642690;11.19605860;1495.883;316;NW;WI4-;https://www.bergsteigen.com/touren/eisklettern/?tx_webxbergsteigen_bergsteigen%5Baction%5D=show&tx_webxbergsteigen_bergsteigen%5Bcontroller%5D=tour&tx_webxbergsteigen_bergsteigen%5Btour%5D=25273&cHash=167acf289b45fc96c96ebdec881d5445;bergsteigen.com;50
+855;Seigesbachfall - Sellrain;47.20969000;11.20536800;1026.95;313;NW;WI3;https://www.bergsteigen.com/touren/eisklettern/seigesbachfall-sellrain/;bergsteigen.com;
+856;Zehentfall - Sellrain;47.20174100;11.19123800;1151.964;14;N;WI4;https://www.bergsteigen.com/touren/eisklettern/kopie-linker-und-rechter-zehentfaelle-sellrain/;bergsteigen.com;
+857;Linke Zehentfälle - Sellrain;47.20278700;11.19240800;1144.987;267;W;WI3;https://www.bergsteigen.com/touren/eisklettern/?tx_webxbergsteigen_bergsteigen%5Baction%5D=show&tx_webxbergsteigen_bergsteigen%5Bcontroller%5D=Tour&tx_webxbergsteigen_bergsteigen%5Btour%5D=26015&cHash=7c2b8695401795ba7adad0a9d900954f;bergsteigen.com;
+858;Stuppen Eisfall - Sellrain;47.19749900;11.17781600;1350.164;185;S;WI3+;https://www.bergsteigen.com/touren/eisklettern/kopie-zehentfall-sellrain/;bergsteigen.com;
+859;Kraftwerkreserve - Lüsens;47.10708600;11.13732200;1902.637;250;W;WI3;https://www.bergsteigen.com/touren/eisklettern/kraftwerkreserve-luesens/;bergsteigen.com;154
+860;Gasthausfall Sellrain;47.13386300;11.14411700;1754.617;285;W;WI4;https://www.bergsteigen.com/touren/eisklettern/gasthausfall-sellrain/;bergsteigen.com;
+861;Soul Reaver - Ochsengarten;47.22034100;10.92596800;1593.755;317;NW;WI5-;https://www.bergsteigen.com/touren/eisklettern/soul-reaver-ochsengarten/;bergsteigen.com;
+862;Mixed Gartl Ochsengarten;47.22337500;10.92296900;1406.705;79;E;WI5 / M7;https://www.bergsteigen.com/touren/eisklettern/kopie-bafflfall-sellrain/;bergsteigen.com;840
+863;Serles Kaskade - Serles;47.13423000;11.37917700;2063.862;330;NW;WI6;https://www.bergsteigen.com/touren/eisklettern/serles-kaskade-serles/;bergsteigen.com;
+864;Schluchtzwerg - Serles;47.13423000;11.37917700;2063.862;330;NW;WI6 / M6;https://www.bergsteigen.com/touren/eisklettern/schluchtzwerg-serles/;bergsteigen.com;863
+865;7ter Himmel - Am Himmel;47.97851000;15.53256400;667.1016;359;N;WI5 / M8;https://www.bergsteigen.com/touren/eisklettern/7ter-himmel-am-himmel/;bergsteigen.com;
+866;Krumau Eisfall;47.57253800;14.52177500;880.9295;286;W;WI5;https://www.bergsteigen.com/touren/eisklettern/krumau-eisfall/;bergsteigen.com;
+867;Himmelspforte - Am Himmel;47.98180000;15.54136900;689.0139;302;NW;WI3 / WI6-;https://www.bergsteigen.com/touren/eisklettern/himmelspforte-am-himmel/;bergsteigen.com;
+868;Mirafall - Am Himmel;47.98037100;15.53989600;653.5687;314;NW;WI5 / WI6-;https://www.bergsteigen.com/touren/eisklettern/mirafall-am-himmel/;bergsteigen.com;
+869;Bahnarena - Hieflau Gesäuse;47.59784200;14.72696200;542.9241;317;NW;WI5- / WI7-;https://www.bergsteigen.com/touren/eisklettern/bahnarena-hieflau-gesaeuse/;bergsteigen.com;
