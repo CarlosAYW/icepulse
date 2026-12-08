@@ -483,6 +483,18 @@ same_valley_dem_flag <- function(topo_pos_diff, barrier_m) {
   is.finite(topo_pos_diff) & is.finite(barrier_m) & topo_pos_diff <= 0.30 & barrier_m <= 120
 }
 
+# Stations whose table flag says "tl" but that deliver no air temperature
+# (GeoSphere 184 Pitztaler Gletscher: empty TL series in klima-v2-10min).
+STATIONS_WITHOUT_TL <- c("184")
+
+# Extra score for a large height gap between icefall and station. Within
+# ELEV_TOL_M the normal height term (1/400 per m) applies; beyond it every
+# further 100 m costs ELEV_PEN_PER_100M score points (1 point = 1 km).
+ELEV_TOL_M <- suppressWarnings(as.numeric(arg_value("--elev-tol-m=", "Inf")))
+ELEV_PEN_PER_100M <- suppressWarnings(as.numeric(arg_value("--elev-pen-per-100m=", "1")))
+if (!is.finite(ELEV_PEN_PER_100M)) ELEV_PEN_PER_100M <- 1
+if (is.na(ELEV_TOL_M)) ELEV_TOL_M <- Inf
+
 compute_station_assignments <- function(meta, affected_uids) {
   if (!file.exists(PATH_STATIONS)) {
     msg("Station table missing; skip station assignment: ", PATH_STATIONS)
@@ -516,6 +528,13 @@ compute_station_assignments <- function(meta, affected_uids) {
       station_lat, station_lon, station_altitude_m
     ) %>%
     left_join(station_params, by = "station_id")
+
+  # Only stations with a real air-temperature series are candidates; the
+  # model needs TL, and INCA is no substitute.
+  n_all <- nrow(stations)
+  stations <- stations %>%
+    filter(has_temp %in% TRUE, !station_id %in% STATIONS_WITHOUT_TL)
+  msg("Station candidates with air temperature: ", nrow(stations), " of ", n_all)
 
   if (nrow(stations) == 0) stop("No stations with valid coordinates found.", call. = FALSE)
 
@@ -577,8 +596,15 @@ compute_station_assignments <- function(meta, affected_uids) {
     elev_diff <- ice_elev - cand$station_altitude_m
     topo_diff <- abs(station_topo - ice_topo)
     param_penalty <- ifelse(cand$has_temp, 0, 100) + ifelse(cand$has_rh_or_td, 0, 50)
+    elev_penalty <- if (is.finite(ELEV_TOL_M)) {
+      ELEV_PEN_PER_100M * pmax(0, abs(elev_diff) - ELEV_TOL_M) / 100
+    } else {
+      0
+    }
+    elev_penalty[!is.finite(elev_penalty)] <- 0
     thermal_score <- 1.0 * cand$dist_km +
       (1 / 400) * abs(elev_diff) +
+      elev_penalty +
       3.0 * ifelse(is.finite(topo_diff), topo_diff, 0.5) +
       (1 / 250) * pmax(0, ifelse(is.finite(barrier), barrier, 150) - 80) +
       param_penalty
@@ -974,6 +1000,50 @@ msg("Project root: ", PROJECT_ROOT)
 stop_if_missing(PATH_META, "main icefall table")
 
 meta <- read_meta(PATH_META)
+
+# Recompute only the weather-station assignment for existing routes
+# (all routes, or those given with --uids=). Writes a comparison table to
+# data/AWS/station_reassign_check.csv; with --dry-run nothing else changes.
+#   Rscript scripts/add_new_icefalls.R --reassign-stations --dry-run
+#   Rscript scripts/add_new_icefalls.R --reassign-stations --elev-tol-m=500
+if (has_arg("--reassign-stations")) {
+  old_assign <- readr::read_csv(PATH_ASSIGN, show_col_types = FALSE, progress = FALSE)
+  target_uids <- if (length(uid_filter) > 0) uid_filter else sort(unique(parse_uid(old_assign$uid)))
+  new_assign <- compute_station_assignments(meta, target_uids)
+  cmp <- old_assign %>%
+    transmute(uid = parse_uid(uid), old_station_id = as.character(station_id),
+              old_station_name = station_name, old_dist_km = dist_km,
+              old_elev_diff_m = elev_diff_m) %>%
+    inner_join(
+      new_assign %>% transmute(uid, icefall_name, ice_lat, ice_lon, icefall_elev_m,
+                               new_station_id = as.character(station_id),
+                               new_station_name = station_name, new_source = source,
+                               new_station_lat = station_lat, new_station_lon = station_lon,
+                               new_dist_km = dist_km, new_elev_diff_m = elev_diff_m,
+                               new_path_barrier_m = path_barrier_m),
+      by = "uid"
+    ) %>%
+    mutate(changed = old_station_id != new_station_id) %>%
+    arrange(desc(changed), uid)
+  readr::write_csv(cmp, "data/AWS/station_reassign_check.csv", na = "")
+  changed_uids <- cmp$uid[cmp$changed]
+  msg("Routes with a new station: ", length(changed_uids), " of ", nrow(cmp))
+  print(cmp %>% filter(changed) %>%
+          select(uid, icefall_name, old_station_name, new_station_name, old_elev_diff_m, new_elev_diff_m, new_dist_km),
+        n = Inf, width = Inf)
+  if (DRY_RUN || length(changed_uids) == 0) {
+    msg("Dry run or nothing changed; assignment table left as is.")
+    quit(status = 0)
+  }
+  upsert_csv_by_uid(PATH_ASSIGN, new_assign %>% filter(uid %in% changed_uids), arrange_cols = "uid")
+  msg("Wrote assignment rows: ", PATH_ASSIGN)
+  if (!SKIP_CAP) {
+    msg("Update cold-air-pooling pairs for changed routes...")
+    run_cap_update(changed_uids)
+  }
+  msg("Done. Changed UIDs: ", paste(changed_uids, collapse = ", "))
+  quit(status = 0)
+}
 
 if (RERUN_OETZTAL) {
   input <- meta %>%
