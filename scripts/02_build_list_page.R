@@ -708,6 +708,18 @@ dir.create(DETAIL_DIR, showWarnings = FALSE, recursive = TRUE)
 old_detail_pages <- list.files(DETAIL_DIR, pattern = "^uid_[0-9]+[.]html$", full.names = TRUE)
 if (length(old_detail_pages) > 0) unlink(old_detail_pages)
 
+# Merged entries (scripts/merge_icefalls.py): old UID -> kept UID, with name + topo link
+MERGED_CSV <- file.path("data", "Koordinaten_Wasserfaelle", "merged_uids.csv")
+merged_df <- if (file.exists(MERGED_CSV)) {
+  readr::read_delim(MERGED_CSV, delim = ";", col_types = readr::cols(.default = "c"),
+                    show_col_types = FALSE, progress = FALSE)
+} else {
+  data.frame(old_uid = character(), new_uid = character(), old_name = character(),
+             old_difficulty = character(), old_topo_url = character())
+}
+merged_df$old_uid <- suppressWarnings(as.integer(merged_df$old_uid))
+merged_df$new_uid <- suppressWarnings(as.integer(merged_df$new_uid))
+
 # Cloudflare Worker + R2 Public base
 API_BASE  <- "https://icefalls-api.carlos-wydra.workers.dev"
 R2_PUBLIC <- "https://pub-1b553d6f009540c0881b434b7791c67c.r2.dev"
@@ -847,6 +859,15 @@ for (i in seq_len(nrow(out))) {
     approach = val("approach"), descent = val("descent"), description = val("description"),
     plot = plot_rel
   )
+  mrg <- merged_df[!is.na(merged_df$new_uid) & merged_df$new_uid == as.integer(uid), , drop = FALSE]
+  if (nrow(mrg) > 0) {
+    page_data$merged_uids <- as.list(mrg$old_uid)
+    page_data$merged_routes <- lapply(seq_len(nrow(mrg)), function(j) {
+      x <- list(uid = mrg$old_uid[j], name = mrg$old_name[j],
+                difficulty = mrg$old_difficulty[j], topo_url = mrg$old_topo_url[j])
+      x[!vapply(x, function(v) length(v) == 0 || is.na(v) || !nzchar(as.character(v)), logical(1))]
+    })
+  }
   page_data <- page_data[!vapply(page_data, is.null, logical(1))]
   page_json <- jsonlite::toJSON(page_data, auto_unbox = TRUE, digits = NA, na = "null")
   safe_js <- function(x) gsub("</", "<\\/", x, fixed = TRUE)
@@ -879,6 +900,20 @@ for (i in seq_len(nrow(out))) {
   )
   
   writeLines(enc2utf8(detail_html), out_file, useBytes = TRUE)
+}
+
+# Redirect pages for merged UIDs, so old links and bookmarks keep working
+kept_uids <- unique(as.integer(out$uid))
+for (j in seq_len(nrow(merged_df))) {
+  o <- merged_df$old_uid[j]; n <- merged_df$new_uid[j]
+  if (is.na(o) || is.na(n) || !(n %in% kept_uids) || o %in% kept_uids) next
+  target <- sprintf("uid_%03d.html", n)
+  writeLines(c(
+    "<!doctype html>", "<html lang='en'><head><meta charset='utf-8'/>",
+    paste0("<meta http-equiv='refresh' content='0; url=", target, "'/>"),
+    paste0("<link rel='canonical' href='", target, "'/><title>Moved - IcePulse</title></head>"),
+    paste0("<body><p>This icefall was merged. <a href='", target, "'>Continue</a></p></body></html>")
+  ), file.path(DETAIL_DIR, sprintf("uid_%03d.html", o)), useBytes = TRUE)
 }
 
 message("✅ Wrote detail pages: ", DETAIL_DIR, " (", length(unique(out$uid)), " UIDs)")
