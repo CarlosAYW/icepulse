@@ -1,0 +1,4 @@
+# große Zwischenraster, lassen sich mit 01_einzugsgebiet.py neu rechnen
+out/*/dem_10m.tif
+out/*/flowacc_10m.tif
+__pycache__/

@@ -1,0 +1,31 @@
+{
+  "uid": 840,
+  "name": "Rinne und Ghostbusters Ochsengarten",
+  "lat": 47.223299,
+  "lon": 10.922524,
+  "crs": "EPSG:3035",
+  "outlet": "wand",
+  "wand_radius_m": 100.0,
+  "wand_min_slope_deg": 45.0,
+  "n_outlet_cells": 40,
+  "pour_x": 4390922.959115325,
+  "pour_y": 2679293.2370555736,
+  "pour_lat": 47.22329899999999,
+  "pour_lon": 10.922524000000005,
+  "pour_z": 1412.525146484375,
+  "snap_shift_m": 0.0,
+  "centroid_lat": 47.22542640155214,
+  "centroid_lon": 10.921415070554668,
+  "area_km2": 0.0481,
+  "z_min": 1412.525146484375,
+  "z_mean": 1558.9393914553827,
+  "z_max": 1693.2681884765625,
+  "touches_window_edge_or_gap": false,
+  "res_m": 10.0,
+  "dem": [
+    "DTM1m_N2670000E4380000.tif",
+    "DTM1m_N2670000E4390000.tif",
+    "DTM1m_N2680000E4380000.tif",
+    "DTM1m_N2680000E4390000.tif"
+  ]
+}
