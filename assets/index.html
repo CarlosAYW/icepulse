@@ -318,6 +318,7 @@
       border: 1px solid var(--line); background: #fff; color: var(--ink-2);
     }
     .winters button:hover, .winters button.on { background: #44546a; border-color: #44546a; color: #fff; }
+    @media (pointer: coarse) { .winters { gap: 8px; } .winters button { min-height: 36px; padding: 6px 12px; font-size: 13.5px; } }
     .season-note { font-size: 12.5px; color: var(--ink-3); margin-top: 10px; max-width: 900px; }
     @media (max-width: 900px) {
       .quick { grid-template-columns: 1fr; }
@@ -429,12 +430,23 @@
       .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
       .foot-grid { grid-template-columns: 1fr; }
     }
+    .nav-links .short { display: none; }
     @media (max-width: 640px) {
       .nav-links a:not(.cta):not(.keep) { display: none; }
+      .nav .wrap { gap: 10px; padding: 0 12px; }
+      .nav-links a { padding: 10px 11px; white-space: nowrap; }
+      .nav-links .lg { display: none; }
+      .nav-links .short { display: inline; }
       .grid, .features, .compare { grid-template-columns: 1fr; }
       .big-num b { font-size: 30px; }
       .stat { padding: 14px 16px; }
       .stat b { font-size: 21px; }
+    }
+    @media (max-width: 370px) {
+      .brand { font-size: 17px; gap: 7px; }
+      .brand svg { width: 22px; height: 22px; }
+      .nav-links a { padding: 10px 9px; }
+      .nav-links .long { display: none; }
     }
   </style>
 </head>
@@ -448,10 +460,10 @@
       </a>
       <nav class="nav-links">
         <a class="keep" href="map.html">Map</a>
-        <a href="list.html">All icefalls</a>
+        <a class="keep" href="list.html"><span class="lg">All icefalls</span><span class="short">List</span></a>
         <a href="#season">This winter</a>
         <a href="#model">How it works</a>
-        <a class="cta" href="add_icefall.html">+ Add icefall</a>
+        <a class="cta" href="add_icefall.html" aria-label="Add an icefall">+ Add<span class="long"> icefall</span></a>
       </nav>
     </div>
   </header>
@@ -1026,8 +1038,9 @@
         document.querySelectorAll(".nRef").forEach((e) => (e.textContent = d.n_reference_routes));
 
         const N = d.season_days || 212;
-        const narrow = $("seasonChart").clientWidth < 620;
-        const W = narrow ? 520 : 1000, H = narrow ? 400 : 440, m = { l: 66, r: narrow ? 14 : 24, t: 22, b: 44 };
+        const cw = $("seasonChart").clientWidth, narrow = cw < 620;
+        // phones: draw close to the real pixel width, so the labels stay readable
+        const W = narrow ? Math.max(380, Math.min(520, Math.round(cw * 1.12))) : 1000, H = narrow ? Math.round(W * 0.82) : 440, m = { l: 66, r: narrow ? 14 : 24, t: 22, b: 44 };
         const cur = (d.current && d.current.values) || [];
         const all = past.flatMap((p) => p.values).concat(cur, d.typical || []).filter((v) => v != null);
         const ymax = Math.max(0.1, Math.ceil(Math.max(...all) * 10) / 10);

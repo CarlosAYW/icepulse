@@ -48,6 +48,14 @@ button, input, select { font: inherit; }
 @media (max-width: 640px) {
   .nav-links a:not(.cta):not(.keep) { display: none; }
   .nav .wrap { gap: 10px; padding: 0 12px; }
+  .nav-links a { padding: 10px 11px; white-space: nowrap; }
+}
+/* very narrow phones: shorter button text so the nav fits in one row */
+@media (max-width: 370px) {
+  .brand { font-size: 17px; gap: 7px; }
+  .brand svg { width: 22px; height: 22px; }
+  .nav-links a { padding: 10px 9px; }
+  .nav-links .long { display: none; }
 }
 
 /* Ice pill + class colours */
@@ -133,4 +141,13 @@ select.field { padding-right: 28px; }
 
 /* Imprint / privacy links at the bottom of every page */
 .legal-foot { text-align: center; padding: 18px 12px 26px; font-size: 13px; color: var(--ink-3); }
-.legal-foot a { color: var(--ink-3); }
+.legal-foot a { color: var(--ink-3); display: inline-block; padding: 8px 6px; }
+
+/* Touch screens: larger tap targets, no 300 ms zoom delay */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button, .chip, .btn, summary, label { touch-action: manipulation; }
+@media (pointer: coarse) {
+  .btn { min-height: 42px; }
+  .chip { min-height: 38px; padding: 7px 13px; }
+  .field { height: 44px; font-size: 16px; } /* 16px stops iOS from zooming into the field */
+}

@@ -105,7 +105,7 @@
       }
       .panel.collapsed { max-height: 150px; }
       .panel.collapsed .results, .panel.collapsed .count { display: none; }
-      .sheet-toggle { display: block; width: 100%; border: 0; background: #fff; padding: 6px 0 0; cursor: pointer; border-radius: 16px 16px 0 0; }
+      .sheet-toggle { display: block; width: 100%; border: 0; background: #fff; padding: 10px 0 6px; cursor: pointer; border-radius: 16px 16px 0 0; touch-action: none; }
       .sheet-toggle span { display: block; width: 44px; height: 5px; border-radius: 9px; background: #cbd5e1; margin: 0 auto; }
       .panel-top { border-radius: 0; padding-top: 8px; }
       .fbtn { display: none; }
@@ -120,7 +120,12 @@
       .legend .hint, .legend .grp { display: none; }
       .tools { top: 64px; right: 8px; }
       .leaflet-control-zoom { display: none; }
-      .leaflet-popup-content { width: 260px !important; }
+      .leaflet-popup-content { width: min(260px, calc(100vw - 70px)) !important; }
+      /* attribution sits above the folded sheet instead of on top of its buttons */
+      .leaflet-bottom { bottom: var(--sheet-h, 160px); z-index: 650; }
+      .panel { padding-bottom: env(safe-area-inset-bottom); }
+      .count button { padding: 8px 0; }
+      .item { min-height: 52px; }
     }
   </style>
 </head>
@@ -135,7 +140,7 @@
         <a class="keep active" href="map.html">Map</a>
         <a class="keep" href="list.html">List</a>
         <a href="index.html#season">This winter</a>
-        <a class="cta" href="add_icefall.html">+ Add icefall</a>
+        <a class="cta" href="add_icefall.html" aria-label="Add an icefall">+ Add<span class="long"> icefall</span></a>
       </nav>
     </div>
   </header>
@@ -365,9 +370,24 @@
     function setSheet(open) {
       $("panel").classList.toggle("collapsed", !open);
       $("panel").classList.toggle("expanded", open);
+      $("sheetToggle").setAttribute("aria-expanded", String(open));
+      sheetH();
     }
     $("sheetToggle").addEventListener("click", () => setSheet($("panel").classList.contains("collapsed")));
+    // swipe the handle up or down
+    let y0 = null;
+    $("sheetToggle").addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+    $("sheetToggle").addEventListener("touchend", (e) => {
+      if (y0 === null) return;
+      const dy = e.changedTouches[0].clientY - y0; y0 = null;
+      if (Math.abs(dy) > 25) { e.preventDefault(); setSheet(dy < 0); }
+    });
+    // keep the map attribution just above the folded sheet
+    const sheetH = () => document.querySelector(".app").style.setProperty("--sheet-h", ($("panel").classList.contains("collapsed") ? $("panel").offsetHeight : 0) + "px");
+    $("panel").addEventListener("transitionend", sheetH);
+    window.addEventListener("resize", sheetH);
     if (window.matchMedia("(min-width: 761px)").matches) setSheet(true);
+    sheetH();
 
     // Locate
     let me;

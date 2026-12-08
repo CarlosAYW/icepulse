@@ -115,7 +115,7 @@
         <p class="sub">Direct sun after the shading by the surrounding terrain.</p>
         <div id="daybar"></div>
         <div class="sunchart" id="sunchart"></div>
-        <div class="hint" id="sunhint">Move over the chart to see a date.</div>
+        <div class="hint" id="sunhint" aria-live="polite"></div>
       </section>
       <section class="card">
         <h2>Location</h2>
@@ -336,44 +336,69 @@
 
     const data = SUN.filter((d) => d && d.date && isFinite(num(d.sun_hours)));
     if (!data.length) { $("sunchart").innerHTML = ""; $("sunhint").textContent = "No seasonal sun data available."; return; }
-    const W = 600, Hh = 220, m = { l: 34, r: 10, t: 14, b: 26 };
+    const box = $("sunchart"), HINT = "Move over or tap the chart to see a date.";
+    let W, Hh, x, y, svg;
+    const m = { l: 34, r: 10, t: 14, b: 26 };
     const maxV = Math.max(1, Math.ceil(Math.max(...data.map((d) => num(d.sun_hours)))));
-    const x = (i) => m.l + (i / Math.max(1, data.length - 1)) * (W - m.l - m.r);
-    const y = (v) => Hh - m.b - (v / maxV) * (Hh - m.t - m.b);
-    const line = data.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(num(d.sun_hours)).toFixed(1)}`).join("");
-    const area = `${line}L${x(data.length - 1)},${y(0)}L${x(0)},${y(0)}Z`;
-    let g = "";
-    for (let v = 0; v <= maxV; v += maxV > 6 ? 2 : 1) {
-      g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#eef2f6"/><text x="${m.l - 6}" y="${y(v) + 4}" font-size="11" fill="#6b7a90" text-anchor="end">${v} h</text>`;
+    // Drawn at the box's real pixel width, so the labels stay readable on phones.
+    function draw() {
+      W = Math.round(Math.max(280, Math.min(640, box.clientWidth || 600)));
+      Hh = W < 480 ? 190 : 220;
+      x = (i) => m.l + (i / Math.max(1, data.length - 1)) * (W - m.l - m.r);
+      y = (v) => Hh - m.b - (v / maxV) * (Hh - m.t - m.b);
+      const line = data.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(num(d.sun_hours)).toFixed(1)}`).join("");
+      const area = `${line}L${x(data.length - 1)},${y(0)}L${x(0)},${y(0)}Z`;
+      let g = "";
+      for (let v = 0; v <= maxV; v += maxV > 6 ? 2 : 1) {
+        g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#eef2f6"/><text x="${m.l - 6}" y="${y(v) + 4}" font-size="11.5" fill="#6b7a90" text-anchor="end">${v} h</text>`;
+      }
+      let lastM = -1;
+      data.forEach((d, i) => {
+        const mo = new Date(d.date + "T12:00:00").getMonth();
+        if (mo !== lastM) { lastM = mo; g += `<text x="${x(i) + 2}" y="${Hh - 8}" font-size="12" fill="#44546a" font-weight="600">${new Date(d.date + "T12:00:00").toLocaleDateString("en-GB", { month: "short" })}</text><line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${Hh - m.b}" stroke="#f1f4f7"/>`; }
+      });
+      const today = new Date().toISOString().slice(0, 10);
+      const ti = data.findIndex((d) => d.date === today);
+      if (ti >= 0) g += `<line x1="${x(ti)}" x2="${x(ti)}" y1="${m.t}" y2="${Hh - m.b}" stroke="#0a6aa6" stroke-dasharray="3 3"/><text x="${x(ti)}" y="${m.t + 2}" font-size="11.5" font-weight="700" fill="#0a6aa6" text-anchor="middle">today</text>`;
+      g += `<path d="${area}" fill="rgba(246,185,59,.22)"/><path d="${line}" fill="none" stroke="#f1a400" stroke-width="2.2"/>`;
+      g += `<line id="hl" x1="0" x2="0" y1="${m.t}" y2="${Hh - m.b}" stroke="#44546a" opacity="0"/><circle id="hc" r="4.5" fill="#f1a400" stroke="#fff" stroke-width="2" opacity="0"/>`;
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Hours of direct sun per day over the season">${g}</svg>`;
+      svg = box.querySelector("svg");
+      const hl = svg.querySelector("#hl"), hc = svg.querySelector("#hc");
+      function show(e) {
+        const r = svg.getBoundingClientRect();
+        const px = ((e.clientX - r.left) / r.width) * W;
+        const i = Math.max(0, Math.min(data.length - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (data.length - 1))));
+        const d = data[i];
+        hl.setAttribute("x1", x(i)); hl.setAttribute("x2", x(i)); hl.setAttribute("opacity", ".5");
+        hc.setAttribute("cx", x(i)); hc.setAttribute("cy", y(num(d.sun_hours))); hc.setAttribute("opacity", "1");
+        $("sunhint").textContent = `${new Date(d.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" })}: ${num(d.sun_hours).toFixed(1)} h of direct sun`;
+      }
+      svg.addEventListener("pointermove", show);
+      svg.addEventListener("pointerdown", show);
+      svg.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "mouse") return;
+        hl.setAttribute("opacity", "0"); hc.setAttribute("opacity", "0"); $("sunhint").textContent = HINT;
+      });
     }
-    let lastM = -1;
-    data.forEach((d, i) => {
-      const mo = new Date(d.date + "T12:00:00").getMonth();
-      if (mo !== lastM) { lastM = mo; g += `<text x="${x(i) + 2}" y="${Hh - 8}" font-size="11.5" fill="#44546a" font-weight="600">${new Date(d.date + "T12:00:00").toLocaleDateString("en-GB", { month: "short" })}</text><line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${Hh - m.b}" stroke="#f1f4f7"/>`; }
-    });
-    const today = new Date().toISOString().slice(0, 10);
-    const ti = data.findIndex((d) => d.date === today);
-    if (ti >= 0) g += `<line x1="${x(ti)}" x2="${x(ti)}" y1="${m.t}" y2="${Hh - m.b}" stroke="#0a6aa6" stroke-dasharray="3 3"/><text x="${x(ti)}" y="${m.t + 2}" font-size="11" font-weight="700" fill="#0a6aa6" text-anchor="middle">today</text>`;
-    g += `<path d="${area}" fill="rgba(246,185,59,.22)"/><path d="${line}" fill="none" stroke="#f1a400" stroke-width="2.2"/>`;
-    g += `<line id="hl" x1="0" x2="0" y1="${m.t}" y2="${Hh - m.b}" stroke="#44546a" opacity="0"/><circle id="hc" r="4.5" fill="#f1a400" stroke="#fff" stroke-width="2" opacity="0"/>`;
-    $("sunchart").innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Hours of direct sun per day over the season">${g}</svg>`;
-    const svg = $("sunchart").querySelector("svg"), hl = svg.querySelector("#hl"), hc = svg.querySelector("#hc");
-    svg.addEventListener("mousemove", (e) => {
-      const r = svg.getBoundingClientRect();
-      const px = ((e.clientX - r.left) / r.width) * W;
-      const i = Math.max(0, Math.min(data.length - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (data.length - 1))));
-      const d = data[i];
-      hl.setAttribute("x1", x(i)); hl.setAttribute("x2", x(i)); hl.setAttribute("opacity", ".5");
-      hc.setAttribute("cx", x(i)); hc.setAttribute("cy", y(num(d.sun_hours))); hc.setAttribute("opacity", "1");
-      $("sunhint").textContent = `${new Date(d.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" })}: ${num(d.sun_hours).toFixed(1)} h of direct sun`;
-    });
-    svg.addEventListener("mouseleave", () => { hl.setAttribute("opacity", "0"); hc.setAttribute("opacity", "0"); $("sunhint").textContent = "Move over the chart to see a date."; });
+    $("sunhint").textContent = HINT;
+    draw();
+    let rw = box.clientWidth;
+    window.addEventListener("resize", () => { if (Math.abs(box.clientWidth - rw) >= 24) { rw = box.clientWidth; draw(); } });
   })();
 
   // ---------- map ----------
   (function map() {
     if (!isFinite(lat) || !isFinite(lon) || !window.L) { $("dmap").style.display = "none"; return; }
-    const m = L.map("dmap", { scrollWheelZoom: false }).setView([lat, lon], 14);
+    // Touch screens: one finger scrolls the page, not the map, until the map is tapped once.
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    const m = L.map("dmap", { scrollWheelZoom: false, dragging: !touch }).setView([lat, lon], 14);
+    if (touch) {
+      const h = document.createElement("p");
+      h.className = "maphint"; h.textContent = "Tap the map to move it. Pinch to zoom.";
+      $("dmap").after(h);
+      m.once("click", () => { m.dragging.enable(); h.textContent = "Drag to move the map. Pinch to zoom."; });
+    }
     const topo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", { maxZoom: 17, subdomains: "abc",
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a>' });
     const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
