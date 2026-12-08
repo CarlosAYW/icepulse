@@ -525,9 +525,86 @@ get_lwd_station_tlrf <- function(start_date, end_date, station_code) {
   wide
 }
 
+# ----------------------------
+# LWD stations of the other provinces (Vbg, Sbg, Stmk, OÖ, NÖ) via lawinen.at
+# SMET files: "woche" = last 7 days, "jahr" = last 365 days (10-min, partly 5/15/30-min).
+# TA in Kelvin, RH as fraction 0..1, nodata -999, timestamps UTC.
+# ----------------------------
+PATH_LWD_AT <- "data/AWS/stations_lwd_at.csv"
+
+lwd_at_region <- function(station_id) {
+  if (!file.exists(PATH_LWD_AT)) stop("Missing: ", PATH_LWD_AT)
+  meta <- readr::read_csv(PATH_LWD_AT, show_col_types = FALSE, progress = FALSE,
+                          col_types = readr::cols(.default = readr::col_character()))
+  reg <- meta$smet_region[match(as.character(station_id), meta$station_id)]
+  if (length(reg) == 0 || is.na(reg)) stop("LWD_AT station not in ", PATH_LWD_AT, ": ", station_id)
+  reg
+}
+
+read_smet_tlrf <- function(url) {
+  tmp <- tempfile(fileext = ".smet.gz")
+  on.exit(unlink(tmp), add = TRUE)
+  resp <- request(url) |>
+    req_user_agent("icefall-model/1.0 (R httr2)") |>
+    req_retry(max_tries = 4) |>
+    req_error(is_error = function(r) FALSE) |>
+    req_perform(path = tmp)
+  if (resp_status(resp) >= 400) stop("SMET download failed (HTTP ", resp_status(resp), "): ", url)
+
+  lines <- readLines(gzfile(tmp), warn = FALSE, encoding = "UTF-8")
+  hdr_val <- function(key) {
+    l <- grep(paste0("^", key, "\\s*="), lines, value = TRUE)
+    if (length(l) == 0) return(NA_character_)
+    trimws(sub("^[^=]*=", "", l[1]))
+  }
+  fields <- strsplit(hdr_val("fields"), "\\s+")[[1]]
+  nodata <- suppressWarnings(as.numeric(hdr_val("nodata")))
+  if (!is.finite(nodata)) nodata <- -999
+  i_data <- grep("^\\[DATA\\]", lines)
+  if (length(i_data) == 0 || i_data[1] >= length(lines)) {
+    return(tibble(timestamp = as.POSIXct(character(), tz = TZ_LOCAL), TL = numeric(), RF = numeric()))
+  }
+  body <- lines[(i_data[1] + 1):length(lines)]
+  body <- body[nzchar(trimws(body))]
+  parts <- strsplit(trimws(body), "\\s+")
+  col <- function(name) {
+    j <- match(name, fields)
+    if (is.na(j)) return(rep(NA_real_, length(parts)))
+    v <- suppressWarnings(as.numeric(vapply(parts, function(p) if (length(p) >= j) p[[j]] else NA_character_, character(1))))
+    v[!is.finite(v) | v == nodata] <- NA_real_
+    v
+  }
+  ts <- vapply(parts, `[[`, character(1), 1)
+  ta_k <- col("TA")
+  rh <- col("RH")
+  tibble(
+    timestamp = with_tz(lubridate::ymd_hms(ts, tz = "UTC", quiet = TRUE), TZ_LOCAL),
+    TL = ta_k - 273.15,
+    RF = rh * 100
+  ) %>%
+    filter(!is.na(timestamp)) %>%
+    # implausible values (sensor errors) are dropped
+    mutate(
+      TL = ifelse(TL < -45 | TL > 40, NA_real_, TL),
+      RF = ifelse(RF < 0 | RF > 105, NA_real_, pmin(RF, 100))
+    )
+}
+
+get_lwd_at_station_tlrf <- function(start_date, end_date, station_id) {
+  reg <- lwd_at_region(station_id)
+  # The weekly file is small; the yearly file is needed for anything older than ~6 days.
+  period <- if (as.Date(start_date) >= Sys.Date() - 6) "woche" else "jahr"
+  url <- sprintf("https://lawinen.at/smet/%s/%s/%s.smet.gz", reg, period, station_id)
+  read_smet_tlrf(url) %>%
+    filter(timestamp >= as.POSIXct(start_date, tz = TZ_LOCAL),
+           timestamp <  as.POSIXct(as.Date(end_date) + 1, tz = TZ_LOCAL)) %>%
+    arrange(timestamp)
+}
+
 get_station_tlrf <- function(start_date, end_date, station_id, source) {
   if (identical(source, "GeoSphere")) return(get_geosphere_station_tlrf(start_date, end_date, station_id))
   if (identical(source, "LWD"))      return(get_lwd_station_tlrf(start_date, end_date, station_id))
+  if (identical(source, "LWD_AT"))   return(get_lwd_at_station_tlrf(start_date, end_date, station_id))
   stop("Unknown source: ", source)
 }
 
@@ -653,7 +730,7 @@ fallback_station_assignment <- function(uid) {
       station_altitude_m = to_num(altitude_m),
       source = as.character(source)
     ) %>%
-    filter(source %in% c("GeoSphere", "LWD"), is.finite(station_lat), is.finite(station_lon))
+    filter(source %in% c("GeoSphere", "LWD", "LWD_AT"), is.finite(station_lat), is.finite(station_lon))
 
   # Only stations with real air temperature (184 has the flag but no TL data).
   if ("tl" %in% names(stations)) {
