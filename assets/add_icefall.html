@@ -15,13 +15,15 @@
     h1 { font-size: 24px; margin: 8px 0; }
     p { line-height: 1.45; }
     .muted { color: var(--muted); font-size: 14px; }
-    #map { height: 340px; border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; }
+    #map { height: 420px; border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
     label { display: block; font-size: 14px; font-weight: 600; margin-top: 12px; }
     input, textarea { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; margin-top: 4px; }
     textarea { min-height: 70px; resize: vertical; }
     button { font: inherit; font-weight: 600; margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 10px; background: var(--accent); color: #ffffff; cursor: pointer; }
+    .leaflet-control-layers-expanded { font-size: 13px; padding: 6px 8px; }
+    @media (max-width: 560px) { #map { height: 380px; } .leaflet-control-layers-expanded { font-size: 12px; padding: 4px 6px; } }
     #note { display: none; margin-top: 12px; padding: 8px 10px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); font-size: 14px; }
   </style>
 </head>
@@ -42,7 +44,7 @@
   </header>
   <main>
     <h1>Add an icefall</h1>
-    <p>Missing a route? Click its position on the map and fill in what you know. Grey dots are routes already included.</p>
+    <p>Missing a route? Click its position on the map and fill in what you know. Switch to <em>Satellite</em> or <em>Orthophoto Austria</em> (top right) to place the point exactly on the ice. Grey dots are routes already included.</p>
     <p class="muted">The next step opens a form on GitHub, which needs a free account. Your submission is public there. It is added to the map after a review.</p>
 
     <div id="map"></div>
@@ -78,10 +80,35 @@
 
     var map = L.map("map").fitBounds([[RASTER.south, RASTER.west], [RASTER.north, RASTER.east]]);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 18,
-      attribution: "&copy; OpenStreetMap contributors"
-    }).addTo(map);
+    // Background maps: the satellite and orthophoto layers help to place the point on the ice itself.
+    var BASEMAP_AT = 'Datenquelle: <a href="https://basemap.at" target="_blank" rel="noopener">basemap.at</a>';
+    var BASES = {
+      "Map": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+      }),
+      "Terrain": L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+        maxZoom: 17, subdomains: "abc",
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, SRTM | &copy; <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)'
+      }),
+      "Satellite": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19, attribution: "Tiles &copy; Esri, Maxar, Earthstar Geographics"
+      }),
+      "Orthophoto Austria": L.tileLayer("https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg", {
+        maxZoom: 19, maxNativeZoom: 19, bounds: [[46.35, 9.5], [49.05, 17.2]], attribution: BASEMAP_AT
+      }),
+      "Map Austria": L.tileLayer("https://mapsneu.wien.gv.at/basemap/geolandbasemap/normal/google3857/{z}/{y}/{x}.png", {
+        maxZoom: 19, bounds: [[46.35, 9.5], [49.05, 17.2]], attribution: BASEMAP_AT
+      })
+    };
+    var BASE_KEY = "icepulse-add-base";
+    var startBase = "Map";
+    try { if (BASES[localStorage.getItem(BASE_KEY)]) startBase = localStorage.getItem(BASE_KEY); } catch (e) { /* no storage */ }
+    BASES[startBase].addTo(map);
+    L.control.layers(BASES, null, { collapsed: window.innerWidth < 560, position: "topright" }).addTo(map);
+    map.on("baselayerchange", function (e) {
+      try { localStorage.setItem(BASE_KEY, e.name); } catch (err) { /* no storage */ }
+    });
     L.rectangle([[RASTER.south, RASTER.west], [RASTER.north, RASTER.east]], {
       color: "#1c7ed6", weight: 2, fill: false, interactive: false
     }).addTo(map);
