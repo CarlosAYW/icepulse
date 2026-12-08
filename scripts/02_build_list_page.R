@@ -720,6 +720,31 @@ merged_df <- if (file.exists(MERGED_CSV)) {
 merged_df$old_uid <- suppressWarnings(as.integer(merged_df$old_uid))
 merged_df$new_uid <- suppressWarnings(as.integer(merged_df$new_uid))
 
+# Wall geometry per route (analysis/icefall_structure + scripts/structure_fallback.R):
+# shown on the detail page so users see how the wall angle for the sun was found.
+STRUCT_CSV <- file.path("data", "derived", "icefall_structure", "icefall_structure_analysis.csv")
+struct_df <- if (file.exists(STRUCT_CSV)) {
+  readr::read_csv(STRUCT_CSV, col_types = readr::cols(.default = "c"), show_col_types = FALSE, progress = FALSE)
+} else {
+  data.frame(uid = character())
+}
+struct_df$uid <- suppressWarnings(as.integer(struct_df$uid))
+wall_info <- function(uid) {
+  w <- struct_df[!is.na(struct_df$uid) & struct_df$uid == uid, , drop = FALSE]
+  if (nrow(w) == 0) return(NULL)
+  w <- w[1, , drop = FALSE]
+  g <- function(col) {
+    if (!col %in% names(w)) return(NULL)
+    v <- w[[col]][[1]]
+    if (is.na(v) || !nzchar(trimws(v)) || v %in% c("NA", "NaN")) return(NULL)
+    v
+  }
+  n <- function(col) { v <- suppressWarnings(as.numeric(g(col))); if (length(v) == 1 && is.finite(v)) round(v, 1) else NULL }
+  x <- list(status = g("line_status"), dem = g("dem_source"), res_m = n("dem_resolution_m"),
+            slope_mean = n("slope_mean_deg"), slope_p90 = n("slope_p90_deg"))
+  x[!vapply(x, is.null, logical(1))]
+}
+
 # Cloudflare Worker + R2 Public base
 API_BASE  <- "https://icefalls-api.carlos-wydra.workers.dev"
 R2_PUBLIC <- "https://pub-1b553d6f009540c0881b434b7791c67c.r2.dev"
@@ -859,6 +884,8 @@ for (i in seq_len(nrow(out))) {
     approach = val("approach"), descent = val("descent"), description = val("description"),
     plot = plot_rel
   )
+  wi <- wall_info(as.integer(uid))
+  if (length(wi) > 0) page_data$wall <- wi
   mrg <- merged_df[!is.na(merged_df$new_uid) & merged_df$new_uid == as.integer(uid), , drop = FALSE]
   if (nrow(mrg) > 0) {
     page_data$merged_uids <- as.list(mrg$old_uid)
