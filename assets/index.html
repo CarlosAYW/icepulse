@@ -835,7 +835,7 @@
         <details class="formulas">
           <summary>Show all factors and parameters</summary>
           <table class="ftable">
-            <tr><th>Elevation shift</th><td><code>T = T<sub>station</sub> − 0.0065 K/m · Δz</code>. With an active regional inversion the measured gradients of two layers (below / above 1935 m) are used instead.</td></tr>
+            <tr><th>Elevation shift</th><td><code>T = T<sub>station</sub> − 0.0065 K/m · Δz</code>. With an active inversion the measured gradients of the icefall's own station profile are used instead: valley, slope and ridge stations near the route (up to three per level), two levels where the mountains are low.</td></tr>
             <tr><th>Cold-air pool (CAP)</th><td><code>−6.5 K · CAP difference · confidence · wind · sun · inversion · build-up</code>. Full strength below 1 m/s wind, zero above 2 m/s; weakened by direct radiation (gone at 180 W/m²); 35 % without inversion; builds up with τ = 2.9 h after onset (Rauchöcker et al. 2024). Positive difference: route colder than the station.</td></tr>
             <tr><th>Wind factor</th><td><code>1 + 0.06 · wind speed (max 15 m/s) · exposure</code>. Exposure 0–9 is looked up for the current wind direction in 5° steps from the terrain around the route. Applies to growth and to warm-air melt.</td></tr>
             <tr><th>Dry-air factor</th><td><code>1 + 0.25 · (1 − RH/100)</code> on growth.</td></tr>
