@@ -275,12 +275,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 87,3,Kamm,AKLE1,LWD,Saupanzen,1957,10.2,,576,501,1530
 87,3,Kamm,ABRA2,LWD,Alpbach Wiedersberger Horn,1834,10.9,,576,501,1530
 87,3,Kamm,AKLE2,LWD,Kleiner Beil,1880,11.8,,576,501,1530
-88,1,Tal,87,GeoSphere,Seefeld,1182,19.7,,2014,1548,2773
-88,1,Tal,136,GeoSphere,Umhausen,1035,21.1,,2014,1548,2773
-88,2,Hang,SSLA2,LWD,Lampsenspitze Schneestation,2111,5.9,,2014,1548,2773
-88,3,Kamm,KZWO1,LWD,Zwölferkogel,2988,4.2,,2014,1548,2773
-88,3,Kamm,SSLA1,LWD,Lampsenspitze Windstation,2870,4.5,,2014,1548,2773
-88,3,Kamm,KUET1,LWD,Kühtai Hochalter,2678,5.2,,2014,1548,2773
 89,1,Tal,87,GeoSphere,Seefeld,1182,23.7,,1865,1670,3035
 89,2,Hang,NFRA2,LWD,Franz-Senn-Hütte Kl Horntal,2503,2.7,,1865,1670,3035
 89,2,Hang,SSLA2,LWD,Lampsenspitze Schneestation,2111,4.6,,1865,1670,3035
@@ -333,12 +327,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 112,2,Hang,MIOG2,LWD,Goldried Kessel,2081,9.3,,1361,1100,2886
 112,2,Hang,KFIG2,LWD,Kals am Großglockner-Figol,1743,10.6,,1361,1100,2886
 112,3,Kamm,PESE2,LWD,Eselrücken,2450,6.4,,1361,1100,2886
-113,1,Tal,87,GeoSphere,Seefeld,1182,19.7,,2016,1548,2774
-113,1,Tal,136,GeoSphere,Umhausen,1035,21.1,,2016,1548,2774
-113,2,Hang,SSLA2,LWD,Lampsenspitze Schneestation,2111,5.9,,2016,1548,2774
-113,3,Kamm,KZWO1,LWD,Zwölferkogel,2988,4.1,,2016,1548,2774
-113,3,Kamm,SSLA1,LWD,Lampsenspitze Windstation,2870,4.5,,2016,1548,2774
-113,3,Kamm,KUET1,LWD,Kühtai Hochalter,2678,5.2,,2016,1548,2774
 114,1,Tal,20,GeoSphere,Ehrwald,982,2.4,,1443,963,2413
 114,2,Hang,LGRU2,LWD,Grubigstein Schneestation,1841,6.8,,1443,963,2413
 114,2,Hang,LGRU1,LWD,Grubigstein Windstation,1871,6.9,,1443,963,2413
@@ -378,11 +366,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 127,1,Tal,43,GeoSphere,Kals,1352,24.2,notloesung,3213,2030,3183
 127,2,Hang,PESE2,LWD,Eselrücken,2450,9.7,,3213,2030,3183
 127,3,Kamm,PESE1,LWD,Kreuzspitze,3155,6.6,,3213,2030,3183
-129,1,Tal,14701,GeoSphere,Neustift/Milders,1007,4.1,,1581,1008,2571
-129,2,Hang,FSEE2,LWD,Schlicker Alm,1645,9.3,,1581,1008,2571
-129,3,Kamm,NELF1,LWD,Elferspitze Windstation,2440,1.6,,1581,1008,2571
-129,3,Kamm,GGAL1,LWD,Kalkwand,2444,2.1,,1581,1008,2571
-129,3,Kamm,GGAL2,LWD,Gallreideschrofen,2180,2.3,,1581,1008,2571
 132,1,Tal,139,GeoSphere,Steinach am Brenner,1036,4.2,,1143,1094,2249
 132,2,Hang,14825,GeoSphere,Schmirn,1464,8.1,,1143,1094,2249
 132,3,Kamm,GGAL2,LWD,Gallreideschrofen,2180,11.4,,1143,1094,2249
@@ -404,20 +387,9 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 143,2,Hang,KFIG2,LWD,Kals am Großglockner-Figol,1743,10.8,,1398,1280,2836
 143,3,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,7.2,,1398,1280,2836
 143,3,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,7.4,,1398,1280,2836
-144,1,Tal,87,GeoSphere,Seefeld,1182,19.7,,2014,1548,2773
-144,1,Tal,136,GeoSphere,Umhausen,1035,21.1,,2014,1548,2773
-144,2,Hang,SSLA2,LWD,Lampsenspitze Schneestation,2111,5.9,,2014,1548,2773
-144,3,Kamm,KZWO1,LWD,Zwölferkogel,2988,4.2,,2014,1548,2773
-144,3,Kamm,SSLA1,LWD,Lampsenspitze Windstation,2870,4.5,,2014,1548,2773
-144,3,Kamm,KUET1,LWD,Kühtai Hochalter,2678,5.2,,2014,1548,2773
 145,1,Tal,20,GeoSphere,Ehrwald,982,5.9,,1329,851,2042
 145,2,Kamm,LGRU1,LWD,Grubigstein Windstation,1871,8.1,,1329,851,2042
 145,2,Kamm,LGRU2,LWD,Grubigstein Schneestation,1841,8.1,,1329,851,2042
-146,1,Tal,14701,GeoSphere,Neustift/Milders,1007,4.3,,1671,1016,2573
-146,2,Hang,FSEE2,LWD,Schlicker Alm,1645,9.6,,1671,1016,2573
-146,3,Kamm,NELF1,LWD,Elferspitze Windstation,2440,1.7,,1671,1016,2573
-146,3,Kamm,GGAL1,LWD,Kalkwand,2444,1.9,,1671,1016,2573
-146,3,Kamm,GGAL2,LWD,Gallreideschrofen,2180,2.1,,1671,1016,2573
 148,1,Tal,175,GeoSphere,Innsbruck Flughafen,578,9.0,,1962,1066,2331
 148,1,Tal,39,GeoSphere,Innsbruck Universität,578,10.0,,1962,1066,2331
 148,2,Hang,FSEE2,LWD,Schlicker Alm,1645,3.2,,1962,1066,2331
@@ -464,11 +436,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 161,3,Kamm,KAUN1,LWD,Roter Schrofen,2700,11.1,,1590,1452,3043
 161,3,Kamm,SRET2,LWD,Rettenbachferner,2970,11.6,,1590,1452,3043
 161,3,Kamm,SRET1,LWD,Schwarze Schneid,3370,12.1,,1590,1452,3043
-162,1,Tal,16,GeoSphere,Brenner,1412,9.1,,2450,1458,2928
-162,1,Tal,14825,GeoSphere,Schmirn,1464,9.8,,2450,1458,2928
-162,1,Tal,139,GeoSphere,Steinach am Brenner,1036,12.9,,2450,1458,2928
-162,2,Hang,TTUX2,LWD,Tuxerjoch Schneestation,2380,7.3,,2450,1458,2928
-162,3,Kamm,TTUX1,LWD,Tuxerjoch Windstation,2518,6.9,,2450,1458,2928
 163,1,Tal,61,GeoSphere,Mayrhofen,640,9.2,,1192,1135,2754
 163,2,Kamm,TLAE1,LWD,Rastkogel Windstation,2538,18.2,,1192,1135,2754
 164,1,Tal,175,GeoSphere,Innsbruck Flughafen,578,25.2,notloesung,2032,1687,3068
@@ -517,11 +484,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 171,2,Kamm,TODO2,LWD,Krinnenspitze,1990,0.2,,1808,937,1886
 171,2,Kamm,TODO,LWD,Krinnenalpe Schneestation,1523,0.5,,1808,937,1886
 171,2,Kamm,HHAH1,LWD,Hahnenkamm Windstation,1884,4.1,,1808,937,1886
-172,1,Tal,14701,GeoSphere,Neustift/Milders,1007,4.1,,1586,1008,2571
-172,2,Hang,FSEE2,LWD,Schlicker Alm,1645,9.4,,1586,1008,2571
-172,3,Kamm,NELF1,LWD,Elferspitze Windstation,2440,1.6,,1586,1008,2571
-172,3,Kamm,GGAL1,LWD,Kalkwand,2444,2.1,,1586,1008,2571
-172,3,Kamm,GGAL2,LWD,Gallreideschrofen,2180,2.3,,1586,1008,2571
 173,1,Tal,14701,GeoSphere,Neustift/Milders,1007,4.0,,1663,1002,2547
 173,2,Hang,FSEE2,LWD,Schlicker Alm,1645,9.2,,1663,1002,2547
 173,3,Kamm,NELF1,LWD,Elferspitze Windstation,2440,1.7,,1663,1002,2547
@@ -682,12 +644,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 217,1,Tal,139,GeoSphere,Steinach am Brenner,1036,13.1,,2552,1492,2941
 217,2,Hang,TTUX2,LWD,Tuxerjoch Schneestation,2380,7.4,,2552,1492,2941
 217,3,Kamm,TTUX1,LWD,Tuxerjoch Windstation,2518,7.0,,2552,1492,2941
-218,1,Tal,87,GeoSphere,Seefeld,1182,19.7,,2005,1550,2775
-218,1,Tal,136,GeoSphere,Umhausen,1035,21.1,,2005,1550,2775
-218,2,Hang,SSLA2,LWD,Lampsenspitze Schneestation,2111,6.0,,2005,1550,2775
-218,3,Kamm,KZWO1,LWD,Zwölferkogel,2988,4.1,,2005,1550,2775
-218,3,Kamm,SSLA1,LWD,Lampsenspitze Windstation,2870,4.6,,2005,1550,2775
-218,3,Kamm,KUET1,LWD,Kühtai Hochalter,2678,5.2,,2005,1550,2775
 219,1,Tal,61,GeoSphere,Mayrhofen,640,10.9,,1446,1174,2821
 219,2,Kamm,TLAE1,LWD,Rastkogel Windstation,2538,19.1,,1446,1174,2821
 220,1,Tal,87,GeoSphere,Seefeld,1182,17.6,,1602,1205,2691
@@ -734,11 +690,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 232,3,Kamm,NSGR1,LWD,Rotadl,3010,3.7,,2210,1647,3172
 232,3,Kamm,NSGS1,LWD,Schaufeljoch,3160,4.1,,2210,1647,3172
 232,3,Kamm,NNOW1,LWD,Nockwand Wind,3092,4.4,,2210,1647,3172
-233,1,Tal,20,GeoSphere,Ehrwald,982,2.3,,1395,963,2413
-233,2,Hang,LGRU2,LWD,Grubigstein Schneestation,1841,6.7,,1395,963,2413
-233,2,Hang,LGRU1,LWD,Grubigstein Windstation,1871,6.9,,1395,963,2413
-233,2,Hang,NASS2,LWD,Nassereither Alm,1750,7.7,,1395,963,2413
-233,3,Kamm,NASS1,LWD,Nassereith Wannig,2484,7.3,,1395,963,2413
 234,1,Tal,210,GeoSphere,St.Leonhard im Pitztal,1454,1.4,,1491,1430,3023
 234,2,Hang,SLSE1,LWD,Seirlöcher Kogel,2410,0.8,,1491,1430,3023
 234,2,Hang,SLAG1,LWD,Agetwoad,2330,4.2,,1491,1430,3023
@@ -781,23 +732,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 244,2,Hang,151,GeoSphere,Achenkirch,931,8.5,,1824,528,1892
 244,3,Kamm,EERF2,LWD,Erfurter Hütte,1824,1.8,,1824,528,1892
 244,3,Kamm,EERF1,LWD,Dalfazkamm,2140,2.6,,1824,528,1892
-245,1,Tal,15210,GeoSphere,Virgen,1212,11.9,,1396,1280,2836
-245,2,Hang,KFIG1,LWD,Ganotzkogel,2335,9.4,,1396,1280,2836
-245,2,Hang,82,GeoSphere,Rudolfshütte,2317,9.5,,1396,1280,2836
-245,2,Hang,KFIG2,LWD,Kals am Großglockner-Figol,1743,10.8,,1396,1280,2836
-245,3,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,7.2,,1396,1280,2836
-245,3,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,7.4,,1396,1280,2836
-246,1,Tal,20,GeoSphere,Ehrwald,982,2.4,,1443,963,2413
-246,2,Hang,LGRU2,LWD,Grubigstein Schneestation,1841,6.8,,1443,963,2413
-246,2,Hang,LGRU1,LWD,Grubigstein Windstation,1871,6.9,,1443,963,2413
-246,2,Hang,NASS2,LWD,Nassereither Alm,1750,7.7,,1443,963,2413
-246,3,Kamm,NASS1,LWD,Nassereith Wannig,2484,7.3,,1443,963,2413
-247,1,Tal,87,GeoSphere,Seefeld,1182,19.7,,2014,1548,2773
-247,1,Tal,136,GeoSphere,Umhausen,1035,21.1,,2014,1548,2773
-247,2,Hang,SSLA2,LWD,Lampsenspitze Schneestation,2111,5.9,,2014,1548,2773
-247,3,Kamm,KZWO1,LWD,Zwölferkogel,2988,4.2,,2014,1548,2773
-247,3,Kamm,SSLA1,LWD,Lampsenspitze Windstation,2870,4.5,,2014,1548,2773
-247,3,Kamm,KUET1,LWD,Kühtai Hochalter,2678,5.2,,2014,1548,2773
 248,1,Tal,210,GeoSphere,St.Leonhard im Pitztal,1454,0.5,,1636,1454,3033
 248,2,Hang,SLSE1,LWD,Seirlöcher Kogel,2410,1.8,,1636,1454,3033
 248,2,Hang,SLAG1,LWD,Agetwoad,2330,5.2,,1636,1454,3033
@@ -840,11 +774,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 259,1,Tal,126,GeoSphere,Haiming,659,10.9,notloesung,2562,1827,2768
 259,1,Tal,136,GeoSphere,Umhausen,1035,12.6,notloesung,2562,1827,2768
 259,2,Kamm,KZWO1,LWD,Zwölferkogel,2988,1.1,,2562,1827,2768
-260,1,Tal,38,GeoSphere,Imst,773,14.0,,1212,1175,2750
-260,1,Tal,126,GeoSphere,Haiming,659,21.5,,1212,1175,2750
-260,2,Hang,SLBU2,LWD,Burgbach Mauchele,2097,1.6,,1212,1175,2750
-260,2,Hang,KAUN2,LWD,Falkaunsalpe,2038,5.6,,1212,1175,2750
-260,3,Kamm,SLBU1,LWD,Burgbach Brechgrad,2359,2.1,,1212,1175,2750
 261,1,Tal,76,GeoSphere,Reutte,842,11.6,,1723,976,1823
 261,1,Tal,20,GeoSphere,Ehrwald,982,16.7,,1723,976,1823
 261,2,Kamm,LGRU1,LWD,Grubigstein Windstation,1871,14.7,,1723,976,1823
@@ -875,8 +804,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 266,3,Kamm,NNOW1,LWD,Nockwand Wind,3092,5.2,,1813,1385,3119
 266,3,Kamm,NSGR1,LWD,Rotadl,3010,9.2,,1813,1385,3119
 266,3,Kamm,NSGS1,LWD,Schaufeljoch,3160,9.2,,1813,1385,3119
-268,1,Tal,61,GeoSphere,Mayrhofen,640,11.1,,1452,1174,2822
-268,2,Kamm,TLAE1,LWD,Rastkogel Windstation,2538,19.1,,1452,1174,2822
 270,1,Tal,210,GeoSphere,St.Leonhard im Pitztal,1454,3.3,,1991,1568,3105
 270,2,Hang,SLRI1,LWD,Rifflsee Muttenkopf,2293,2.8,,1991,1568,3105
 270,2,Hang,SLRI2,LWD,Rifflsee Talstation Grubenkopf,2227,3.1,,1991,1568,3105
@@ -951,12 +878,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 295,3,Kamm,TLAE1,LWD,Rastkogel Windstation,2538,7.1,,801,645,2526
 296,1,Tal,61,GeoSphere,Mayrhofen,640,1.5,,766,639,2508
 296,2,Kamm,TLAE1,LWD,Rastkogel Windstation,2538,7.2,,766,639,2508
-298,1,Tal,175,GeoSphere,Innsbruck Flughafen,578,25.6,notloesung,2033,1702,3079
-298,1,Tal,39,GeoSphere,Innsbruck Universität,578,27.6,notloesung,2033,1702,3079
-298,1,Tal,126,GeoSphere,Haiming,659,29.7,notloesung,2033,1702,3079
-298,2,Hang,NFRA2,LWD,Franz-Senn-Hütte Kl Horntal,2503,2.2,,2033,1702,3079
-298,2,Hang,SSLA2,LWD,Lampsenspitze Schneestation,2111,5.6,,2033,1702,3079
-298,3,Kamm,NFRA1,LWD,Franz-Senn-Hütte Horntaler Spitzl,2846,1.6,,2033,1702,3079
 299,1,Tal,126,GeoSphere,Haiming,659,10.3,notloesung,2645,1856,2747
 299,1,Tal,136,GeoSphere,Umhausen,1035,13.5,notloesung,2645,1856,2747
 299,2,Kamm,KZWO1,LWD,Zwölferkogel,2988,0.6,,2645,1856,2747
@@ -1011,10 +932,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 323,1,Tal,9406,GeoSphere,Golling,490,9.0,,565,447,1676
 323,2,Kamm,STEI1,LWD_AT,Steinwaendhorn Windstation,1848,11.1,,565,447,1676
 323,2,Kamm,BIED2,LWD_AT,Biedereralm Schneestation,1617,11.2,,565,447,1676
-326,1,Tal,167,GeoSphere,Mürzzuschlag,705,10.4,,1355,788,1774
-326,2,Kamm,LURG2,LWD_AT,Schneealpe Lurgbauer Schneemessstation,1745,2.6,,1355,788,1774
-326,2,Kamm,ZIKA2,LWD_AT,Zikafahnl,1442,3.0,,1355,788,1774
-326,2,Kamm,TRIN1,LWD_AT,Trinkstein,1850,4.1,,1355,788,1774
 327,1,Tal,18231,GeoSphere,Gmünd,738,11.1,,1082,828,2590
 327,2,Kamm,ZEPP1,LWD_AT,Wlv Zepperkar Wind,2320,13.9,,1082,828,2590
 327,2,Kamm,ZEPP2,LWD_AT,Wlv Zepperkar Schnee,2150,14.3,,1082,828,2590
@@ -1091,10 +1008,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 371,1,Tal,18231,GeoSphere,Gmünd,738,14.3,,1026,884,2757
 371,2,Hang,15640,GeoSphere,Kölnbreinsperre,1916,9.7,,1026,884,2757
 371,3,Kamm,ZEPP1,LWD_AT,Wlv Zepperkar Wind,2320,12.6,,1026,884,2757
-373,1,Tal,195,GeoSphere,Mittersill,783,16.8,,1883,1243,3022
-373,2,Hang,82,GeoSphere,Rudolfshütte,2317,2.6,,1883,1243,3022
-373,3,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,7.2,,1883,1243,3022
-373,3,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,7.5,,1883,1243,3022
 376,1,Tal,195,GeoSphere,Mittersill,783,8.7,,1316,1132,2687
 376,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,6.0,,1316,1132,2687
 376,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,6.0,,1316,1132,2687
@@ -1121,10 +1034,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 391,2,Hang,PESE2,LWD,Eselrücken,2450,11.8,,1685,1541,3031
 391,3,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,4.9,,1685,1541,3031
 391,3,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,5.4,,1685,1541,3031
-393,1,Tal,195,GeoSphere,Mittersill,783,16.8,,1884,1243,3019
-393,2,Hang,82,GeoSphere,Rudolfshütte,2317,2.6,,1884,1243,3019
-393,3,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,7.2,,1884,1243,3019
-393,3,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,7.5,,1884,1243,3019
 395,1,Tal,18231,GeoSphere,Gmünd,738,15.2,,1326,1116,2813
 395,2,Hang,15640,GeoSphere,Kölnbreinsperre,1916,10.7,,1326,1116,2813
 395,3,Kamm,ZEPP1,LWD_AT,Wlv Zepperkar Wind,2320,17.3,tiefer_als_kamm,1326,1116,2813
@@ -1148,16 +1057,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 404,3,Kamm,FESH2,LWD_AT,Oebb Feuersang Schnee 2,2113,1.0,,1261,1092,2524
 404,3,Kamm,THOM1,LWD_AT,Thomaseck Wind,2217,2.2,,1261,1092,2524
 404,3,Kamm,STKB1,LWD_AT,Stubnerkogel/Berg,2210,4.7,,1261,1092,2524
-409,1,Tal,87,GeoSphere,Seefeld,1182,19.7,,2005,1550,2775
-409,1,Tal,136,GeoSphere,Umhausen,1035,21.1,,2005,1550,2775
-409,2,Hang,SSLA2,LWD,Lampsenspitze Schneestation,2111,6.0,,2005,1550,2775
-409,3,Kamm,KZWO1,LWD,Zwölferkogel,2988,4.1,,2005,1550,2775
-409,3,Kamm,SSLA1,LWD,Lampsenspitze Windstation,2870,4.6,,2005,1550,2775
-409,3,Kamm,KUET1,LWD,Kühtai Hochalter,2678,5.2,,2005,1550,2775
-411,1,Tal,113,GeoSphere,Zell am See,754,9.9,,1456,935,2908
-411,2,Kamm,KADL1,LWD,Kals Adlersruhe (Erzherzog-Johann-Hütte),3454,15.3,,1456,935,2908
-411,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,17.0,,1456,935,2908
-411,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,17.4,,1456,935,2908
 415,1,Tal,195,GeoSphere,Mittersill,783,16.8,,1926,1244,3019
 415,2,Hang,82,GeoSphere,Rudolfshütte,2317,2.6,,1926,1244,3019
 415,3,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,7.1,,1926,1244,3019
@@ -1188,19 +1087,12 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 431,1,Tal,195,GeoSphere,Mittersill,783,12.6,,1672,1369,2717
 431,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,1.8,,1672,1369,2717
 431,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,2.2,,1672,1369,2717
-432,1,Tal,195,GeoSphere,Mittersill,783,12.6,,1672,1369,2717
-432,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,1.8,,1672,1369,2717
-432,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,2.2,,1672,1369,2717
 433,1,Tal,195,GeoSphere,Mittersill,783,8.6,,1027,870,2436
 433,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,9.8,,1027,870,2436
 437,1,Tal,137,GeoSphere,Döllach,1071,16.5,notloesung,2370,1728,3183
 437,2,Hang,GRFU1,LWD_AT,Grohag Fuscher Toerl,2453,7.2,,2370,1728,3183
 437,2,Hang,GRMA1,LWD_AT,Grohag Mankei Wirt,2267,7.3,,2370,1728,3183
 437,3,Kamm,KADL1,LWD,Kals Adlersruhe (Erzherzog-Johann-Hütte),3454,3.8,,2370,1728,3183
-438,1,Tal,195,GeoSphere,Mittersill,783,17.0,,1912,1274,3047
-438,2,Hang,82,GeoSphere,Rudolfshütte,2317,2.3,,1912,1274,3047
-438,3,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,7.3,,1912,1274,3047
-438,3,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,7.7,,1912,1274,3047
 439,1,Tal,181,GeoSphere,Bludenz,571,8.4,,836,708,2198
 439,2,Hang,MASO1,LWD_AT,Masonalpe,1654,4.4,,836,708,2198
 439,3,Kamm,SPUL1,LWD_AT,Spullersee,1825,9.3,,836,708,2198
@@ -1219,11 +1111,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 443,1,Tal,195,GeoSphere,Mittersill,783,12.6,,1628,1370,2717
 443,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,1.8,,1628,1370,2717
 443,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,2.2,,1628,1370,2717
-445,1,Hang,THOM2,LWD_AT,Thomaseck Schnee,2014,1.1,,1579,1129,2549
-445,1,Hang,FESE2,LWD_AT,Oebb Feuersang Schnee 3,1857,2.3,,1579,1129,2549
-445,1,Hang,FEHA1,LWD_AT,Oebb Feuersang Hauptmessfeld,2033,2.4,,1579,1129,2549
-445,2,Kamm,THOM1,LWD_AT,Thomaseck Wind,2217,1.0,,1579,1129,2549
-445,2,Kamm,FESH2,LWD_AT,Oebb Feuersang Schnee 2,2113,2.5,,1579,1129,2549
 449,1,Tal,149,GeoSphere,Mallnitz,1197,9.8,,3022,1604,2853
 449,2,Kamm,213,GeoSphere,Sonnblick,3109,27.5,weit,3022,1604,2853
 451,1,Tal,195,GeoSphere,Mittersill,783,13.7,notloesung,1941,1431,2726
@@ -1259,10 +1146,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 463,2,Hang,15640,GeoSphere,Kölnbreinsperre,1916,8.7,,1421,958,2814
 463,3,Kamm,ZEPP1,LWD_AT,Wlv Zepperkar Wind,2320,13.3,tiefer_als_kamm,1421,958,2814
 463,3,Kamm,THOM1,LWD_AT,Thomaseck Wind,2217,22.8,tiefer_als_kamm,1421,958,2814
-464,1,Tal,195,GeoSphere,Mittersill,783,16.8,,1883,1243,3022
-464,2,Hang,82,GeoSphere,Rudolfshütte,2317,2.6,,1883,1243,3022
-464,3,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,7.2,,1883,1243,3022
-464,3,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,7.5,,1883,1243,3022
 465,1,Tal,156,GeoSphere,St.Johann im Pongau,634,10.1,,799,660,1941
 465,2,Kamm,HASS1,LWD_AT,Hasseck_Wind,2100,3.3,,799,660,1941
 465,2,Kamm,HASS2,LWD_AT,Hasseck_Schnee,1990,3.6,,799,660,1941
@@ -1270,16 +1153,9 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 467,1,Tal,137,GeoSphere,Döllach,1071,20.5,notloesung,3200,2095,3186
 467,2,Hang,GRFU1,LWD_AT,Grohag Fuscher Toerl,2453,10.6,,3200,2095,3186
 467,3,Kamm,KADL1,LWD,Kals Adlersruhe (Erzherzog-Johann-Hütte),3454,0.9,,3200,2095,3186
-471,1,Tal,195,GeoSphere,Mittersill,783,12.2,,1575,1356,2713
-471,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,2.1,,1575,1356,2713
-471,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,2.5,,1575,1356,2713
 472,1,Tal,149,GeoSphere,Mallnitz,1197,2.0,,1647,1210,2571
 472,2,Hang,FESH2,LWD_AT,Oebb Feuersang Schnee 2,2113,10.3,,1647,1210,2571
 472,3,Kamm,THOM1,LWD_AT,Thomaseck Wind,2217,8.0,,1647,1210,2571
-475,1,Tal,113,GeoSphere,Zell am See,754,9.9,,1456,935,2908
-475,2,Kamm,KADL1,LWD,Kals Adlersruhe (Erzherzog-Johann-Hütte),3454,15.3,,1456,935,2908
-475,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,17.0,,1456,935,2908
-475,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,17.4,,1456,935,2908
 477,1,Tal,147,GeoSphere,Gröbming,766,14.8,,2597,1048,2255
 477,2,Hang,GALS2,LWD_AT,Galsterberg Bottinghaus Schneemessstation,1686,11.1,,2597,1048,2255
 477,3,Kamm,GALS1,LWD_AT,Galsterberg Kalteck Windmessstation,1977,10.4,,2597,1048,2255
@@ -1411,9 +1287,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 581,3,Kamm,HAKA1,LWD_AT,Hauser Kaibling Windmessstation,2006,11.3,,2016,1336,2425
 581,3,Kamm,GALS1,LWD_AT,Galsterberg Kalteck Windmessstation,1977,13.7,,2016,1336,2425
 581,3,Kamm,GRAG1,LWD_AT,Wlv Graggaberalm Windmessfeld,2010,14.1,,2016,1336,2425
-583,1,Tal,195,GeoSphere,Mittersill,783,12.6,,1628,1370,2717
-583,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,1.8,,1628,1370,2717
-583,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,2.2,,1628,1370,2717
 584,1,Tal,1,GeoSphere,Aflenz,783,10.8,,1435,848,1970
 584,2,Hang,SAED2,LWD_AT,Salzatal Edelbodenalm,1348,6.3,,1435,848,1970
 584,3,Kamm,EISM1,LWD_AT,Hochschwab Eismauer Windmessstation,2181,3.2,,1435,848,1970
@@ -1422,9 +1295,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 586,2,Hang,15715,GeoSphere,Katschberg,1635,4.8,,1200,1057,2235
 586,3,Kamm,ZEPP2,LWD_AT,Wlv Zepperkar Schnee,2150,4.3,,1200,1057,2235
 586,3,Kamm,ZEPP1,LWD_AT,Wlv Zepperkar Wind,2320,4.6,,1200,1057,2235
-594,1,Tal,195,GeoSphere,Mittersill,783,12.3,,1599,1365,2715
-594,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,1.9,,1599,1365,2715
-594,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,2.3,,1599,1365,2715
 596,1,Tal,195,GeoSphere,Mittersill,783,6.6,,1286,1037,2557
 596,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,6.5,,1286,1037,2557
 596,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,6.7,,1286,1037,2557
@@ -1461,9 +1331,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 610,2,Hang,15640,GeoSphere,Kölnbreinsperre,1916,6.7,,1350,1099,2817
 610,3,Kamm,ZEPP1,LWD_AT,Wlv Zepperkar Wind,2320,12.8,tiefer_als_kamm,1350,1099,2817
 610,3,Kamm,THOM1,LWD_AT,Thomaseck Wind,2217,21.4,tiefer_als_kamm,1350,1099,2817
-611,1,Tal,195,GeoSphere,Mittersill,783,12.6,,1606,1369,2716
-611,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,1.9,,1606,1369,2716
-611,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,2.3,,1606,1369,2716
 613,1,Tal,129,GeoSphere,Lofer Ort,622,16.5,,744,696,2159
 613,1,Tal,113,GeoSphere,Zell am See,754,22.3,,744,696,2159
 613,2,Hang,GADE2,LWD_AT,Wlv Gadenstaett Schneemessfeld,1708,11.6,,744,696,2159
@@ -1480,9 +1347,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 618,2,Kamm,VEIT2,LWD_AT,Veitsch Schneemessstation,1323,6.9,,788,795,1645
 618,2,Kamm,VEIT1,LWD_AT,Veitsch Windmessstation,1973,7.0,,788,795,1645
 618,2,Kamm,NIED1,LWD_AT,Niederalpl Wetterin Windmessstation,1419,8.9,,788,795,1645
-625,1,Tal,195,GeoSphere,Mittersill,783,12.2,,1575,1356,2713
-625,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,2.1,,1575,1356,2713
-625,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,2.5,,1575,1356,2713
 627,1,Tal,9406,GeoSphere,Golling,490,6.0,,1473,513,2002
 627,2,Kamm,BIED2,LWD_AT,Biedereralm Schneestation,1617,6.8,,1473,513,2002
 627,2,Kamm,STEI1,LWD_AT,Steinwaendhorn Windstation,1848,7.7,,1473,513,2002
@@ -1512,9 +1376,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 650,1,Tal,9406,GeoSphere,Golling,490,9.1,,535,447,1669
 650,2,Kamm,STEI1,LWD_AT,Steinwaendhorn Windstation,1848,11.1,,535,447,1669
 650,2,Kamm,BIED2,LWD_AT,Biedereralm Schneestation,1617,11.2,,535,447,1669
-653,1,Tal,195,GeoSphere,Mittersill,783,12.2,,1617,1353,2714
-653,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,2.1,,1617,1353,2714
-653,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,2.4,,1617,1353,2714
 659,1,Tal,78,GeoSphere,Rauris,934,34.4,notloesung,1429,1120,2608
 659,2,Hang,THOM2,LWD_AT,Thomaseck Schnee,2014,1.7,,1429,1120,2608
 659,2,Hang,FESE2,LWD_AT,Oebb Feuersang Schnee 3,1857,3.6,,1429,1120,2608
@@ -1586,10 +1447,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 697,2,Kamm,LURG2,LWD_AT,Schneealpe Lurgbauer Schneemessstation,1745,14.9,,894,665,1406
 698,1,Tal,113,GeoSphere,Zell am See,754,3.2,,803,754,2402
 698,2,Kamm,85,GeoSphere,Schmittenhöhe,1956,7.8,,803,754,2402
-700,1,Tal,43,GeoSphere,Kals,1352,16.3,notloesung,3190,2097,3186
-700,1,Tal,137,GeoSphere,Döllach,1071,20.5,notloesung,3190,2097,3186
-700,2,Hang,GRFU1,LWD_AT,Grohag Fuscher Toerl,2453,10.5,,3190,2097,3186
-700,3,Kamm,KADL1,LWD,Kals Adlersruhe (Erzherzog-Johann-Hütte),3454,0.8,,3190,2097,3186
 702,1,Tal,1,GeoSphere,Aflenz,783,1.7,,817,692,1733
 702,2,Kamm,GRAA1,LWD_AT,Graualm,1508,9.1,,817,692,1733
 705,1,Tal,195,GeoSphere,Mittersill,783,16.9,,1932,1247,3025
@@ -1632,20 +1489,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 720,2,Hang,THOM1,LWD_AT,Thomaseck Wind,2217,5.9,,1959,1587,2756
 720,2,Hang,THOM2,LWD_AT,Thomaseck Schnee,2014,6.1,,1959,1587,2756
 720,3,Kamm,213,GeoSphere,Sonnblick,3109,6.7,,1959,1587,2756
-722,1,Tal,5,GeoSphere,Bad Aussee,743,7.3,,1708,711,1815
-722,1,Tal,132,GeoSphere,Bad Ischl,507,9.6,,1708,711,1815
-722,1,Tal,9,GeoSphere,Bad Goisern,538,11.3,,1708,711,1815
-722,2,Kamm,LOSE2,LWD_AT,Altaussee Loser Schneemessstation,1573,1.4,,1708,711,1815
-722,2,Kamm,GRAH1,LWD_AT,Grundlsee Ahornkogel Windmessstation,1710,4.1,,1708,711,1815
-722,2,Kamm,GRAH2,LWD_AT,Grundlsee Ahornkogel Schneemessstation,1640,4.2,,1708,711,1815
-724,1,Tal,113,GeoSphere,Zell am See,754,3.2,,829,754,2415
-724,2,Kamm,82,GeoSphere,Rudolfshütte,2317,16.1,,829,754,2415
-724,2,Kamm,BRUD1,LWD_AT,Wlv Bruderhof Windmessfeld,2036,16.7,,829,754,2415
-724,2,Kamm,GRFU1,LWD_AT,Grohag Fuscher Toerl,2453,17.1,,829,754,2415
-728,1,Tal,113,GeoSphere,Zell am See,754,3.4,,833,755,2431
-728,2,Kamm,82,GeoSphere,Rudolfshütte,2317,16.0,,833,755,2431
-728,2,Kamm,BRUD1,LWD_AT,Wlv Bruderhof Windmessfeld,2036,16.7,,833,755,2431
-728,2,Kamm,GRFU1,LWD_AT,Grohag Fuscher Toerl,2453,17.0,,833,755,2431
 730,1,Tal,10005,GeoSphere,Mooslandl,530,10.2,,632,589,1673
 730,2,Hang,EERA2,LWD_AT,Eisenerzer Ramsau Gemeindealm Schneemessstation,1018,6.0,,632,589,1673
 730,3,Kamm,TAMI2,LWD_AT,Gesäuse Tamischbachturm Schneemessstation,1425,8.3,,632,589,1673
@@ -1710,10 +1553,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 761,3,Kamm,GOTT1,LWD_AT,Wlv Gottschallalm Wind,1845,3.5,,1124,983,2129
 761,3,Kamm,OSEW1,LWD_AT,Obertauern/Seekar Windstation,2193,3.9,,1124,983,2129
 761,3,Kamm,OSES2,LWD_AT,Obertauern/Seekar Schneemessfeld,2178,3.9,,1124,983,2129
-763,1,Tal,43,GeoSphere,Kals,1352,16.2,notloesung,3147,2098,3186
-763,1,Tal,137,GeoSphere,Döllach,1071,20.3,notloesung,3147,2098,3186
-763,2,Hang,GRFU1,LWD_AT,Grohag Fuscher Toerl,2453,10.4,,3147,2098,3186
-763,3,Kamm,KADL1,LWD,Kals Adlersruhe (Erzherzog-Johann-Hütte),3454,0.8,,3147,2098,3186
 767,1,Tal,131,GeoSphere,Salzburg Flughafen,430,7.7,,1504,435,1573
 767,1,Tal,145,GeoSphere,Salzburg Freisaal,419,7.8,,1504,435,1573
 767,2,Kamm,BIED2,LWD_AT,Biedereralm Schneestation,1617,21.8,,1504,435,1573
@@ -1728,29 +1567,9 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 771,1,Tal,BRGR1,LWD_AT,Brunngraben,732,17.0,,857,856,1533
 771,1,Tal,7301,GeoSphere,Kernhof-St. Aegyd am Neuwalde,679,19.0,,857,856,1533
 771,2,Kamm,MICH2,LWD_AT,Schneealpe Michlbauer Schneemessstation,1737,9.9,,857,856,1533
-775,1,Tal,113,GeoSphere,Zell am See,754,3.2,,821,754,2412
-775,2,Kamm,82,GeoSphere,Rudolfshütte,2317,16.1,,821,754,2412
-775,2,Kamm,BRUD1,LWD_AT,Wlv Bruderhof Windmessfeld,2036,16.7,,821,754,2412
-775,2,Kamm,GRFU1,LWD_AT,Grohag Fuscher Toerl,2453,17.1,,821,754,2412
-776,1,Tal,113,GeoSphere,Zell am See,754,3.2,,822,754,2413
-776,2,Kamm,82,GeoSphere,Rudolfshütte,2317,16.1,,822,754,2413
-776,2,Kamm,BRUD1,LWD_AT,Wlv Bruderhof Windmessfeld,2036,16.7,,822,754,2413
-776,2,Kamm,GRFU1,LWD_AT,Grohag Fuscher Toerl,2453,17.1,,822,754,2413
 777,1,Tal,6621,GeoSphere,Altmünster,438,3.1,,1014,422,1198
 777,2,Kamm,205,GeoSphere,Feuerkogel,1618,11.6,,1014,422,1198
 777,2,Kamm,KASB1,LWD_AT,Kasberg - Gruenau im Almtal,1600,13.2,,1014,422,1198
-778,1,Tal,1,GeoSphere,Aflenz,783,10.7,,1420,848,1970
-778,2,Hang,SAED2,LWD_AT,Salzatal Edelbodenalm,1348,6.3,,1420,848,1970
-778,3,Kamm,EISM1,LWD_AT,Hochschwab Eismauer Windmessstation,2181,3.3,,1420,848,1970
-778,3,Kamm,SONN2,LWD_AT,Hochschwab Sonnschienalm Schneemessstation,1524,7.1,,1420,848,1970
-780,1,Tal,195,GeoSphere,Mittersill,783,16.9,,1941,1245,3020
-780,2,Hang,82,GeoSphere,Rudolfshütte,2317,2.6,,1941,1245,3020
-780,3,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,7.1,,1941,1245,3020
-780,3,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,7.5,,1941,1245,3020
-784,1,Tal,167,GeoSphere,Mürzzuschlag,705,10.4,,1352,788,1774
-784,2,Kamm,LURG2,LWD_AT,Schneealpe Lurgbauer Schneemessstation,1745,2.7,,1352,788,1774
-784,2,Kamm,ZIKA2,LWD_AT,Zikafahnl,1442,3.0,,1352,788,1774
-784,2,Kamm,TRIN1,LWD_AT,Trinkstein,1850,4.1,,1352,788,1774
 785,1,Tal,1,GeoSphere,Aflenz,783,6.3,,845,737,1670
 785,2,Kamm,GRAA1,LWD_AT,Graualm,1508,7.6,,845,737,1670
 787,1,Tal,113,GeoSphere,Zell am See,754,3.2,,794,754,2402
@@ -1821,10 +1640,6 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 822,3,Kamm,THOM1,LWD_AT,Thomaseck Wind,2217,22.8,tiefer_als_kamm,1421,958,2814
 825,1,Tal,195,GeoSphere,Mittersill,783,13.6,,1735,1025,2684
 825,2,Kamm,82,GeoSphere,Rudolfshütte,2317,7.2,,1735,1025,2684
-827,1,Tal,113,GeoSphere,Zell am See,754,3.2,,832,754,2412
-827,2,Kamm,82,GeoSphere,Rudolfshütte,2317,16.1,,832,754,2412
-827,2,Kamm,BRUD1,LWD_AT,Wlv Bruderhof Windmessfeld,2036,16.6,,832,754,2412
-827,2,Kamm,GRFU1,LWD_AT,Grohag Fuscher Toerl,2453,17.0,,832,754,2412
 831,1,Tal,195,GeoSphere,Mittersill,783,13.1,notloesung,1728,1404,2722
 831,2,Kamm,MIOH1,LWD,Hochgasser Windstation,2910,1.4,,1728,1404,2722
 831,2,Kamm,MIOH2,LWD,Hochgasser Schneestation,2850,1.8,,1728,1404,2722
