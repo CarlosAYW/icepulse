@@ -338,7 +338,8 @@ choose_dem_for_lonlat <- function(lon, lat, dem_catalog) {
     pt <- tryCatch(terra::project(p_ll, terra::crs(entry$raster)), error = function(e) NULL)
     if (is.null(pt)) next
     z <- extract_point(entry$raster, pt)
-    if (is.finite(z)) {
+    # Some rasters (e.g. the Oetztal 50 cm DOM) store unflagged 0 as nodata at their edges.
+    if (is.finite(z) && z > 0) {
       return(list(spec = entry$spec, raster = entry$raster, point = pt, point_elev_m = z))
     }
   }
