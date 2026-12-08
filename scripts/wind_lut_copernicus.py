@@ -80,7 +80,7 @@ def main():
         out = keep + [{k: str(v) for k, v in r.items()} for r in new]
         out.sort(key=lambda r: (int(r["uid"]), int(float(r["dir_deg"]))))
         with open(PATH_WIND, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=list(wind_rows[0].keys()), extrasaction="ignore")
+            w = csv.DictWriter(f, fieldnames=list(wind_rows[0].keys()), extrasaction="ignore", lineterminator="\n")
             w.writeheader()
             w.writerows(out)
         print("geschrieben:", PATH_WIND, len(new), "Zeilen neu")
