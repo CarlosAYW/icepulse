@@ -57,6 +57,22 @@
     ["First ascent", D.first_ascent], ["Length", D.height], ["Approach", D.approach], ["Descent", D.descent], ["Description", D.description]
   ].filter((x) => has(x[1]));
 
+  // How the wall angle for the sun was found (data/derived/icefall_structure, see diagram_uid.R)
+  const wallTxt = (function () {
+    const w = D.wall || {};
+    const dem = String(w.dem || ""), res = num(w.res_m);
+    const demTxt = /BEV_ALS|DOM_Oetztal/.test(dem) ? `a ${isFinite(res) && res <= 1 ? res + " m" : "high-resolution"} laser-scan terrain model`
+      : /eudem/i.test(dem) ? "a coarse 25 m terrain model"
+      : dem ? `a ${isFinite(res) ? res + " m" : ""} terrain model` : "";
+    const mean = num(w.slope_mean), p90 = num(w.slope_p90);
+    const seed = isFinite(mean) && isFinite(p90) ? 0.35 * mean + 0.65 * p90 : isFinite(p90) ? p90 : isFinite(mean) ? mean : NaN;
+    const tilt = isFinite(seed) ? Math.round(Math.min(85, Math.max(45, seed))) : NaN;
+    if (w.status === "ok") return `Wall angle for the sun: about <b>${tilt}°</b>, from the route line traced in ${esc(demTxt)}.`;
+    if (w.status === "fallback" && isFinite(tilt)) return `Wall angle for the sun: about <b>${tilt}°</b>, estimated from the slope around the icefall${demTxt ? " in " + esc(demTxt) : ""} – the route line itself could not be traced, so the sun may be less exact here.`;
+    if (w.status === "fallback") return "The wall could not be found in the terrain model, so a typical angle of 65° is assumed – the sun may be less exact here.";
+    return "";
+  })();
+
   const merged = Array.isArray(D.merged_routes) ? D.merged_routes : [];
   const routesHtml = merged.length ? `<section class="card sec"><h2>Routes at this icefall</h2><ul class="routes">${
     [{ uid: D.uid, name: D.name, difficulty: D.difficulty, topo_url: D.topo_url }].concat(merged).map((r) =>
@@ -116,6 +132,7 @@
         <div id="daybar"></div>
         <div class="sunchart" id="sunchart"></div>
         <div class="hint" id="sunhint" aria-live="polite"></div>
+        ${wallTxt ? `<p class="small wallnote">${wallTxt}</p>` : ""}
       </section>
       <section class="card">
         <h2>Location</h2>
