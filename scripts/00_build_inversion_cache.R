@@ -1,32 +1,46 @@
 # ============================================================
-# Build ONE global inversion time series (not per-UID) and cache it.
-# - GeoSphere station: 38 (Imst) 10-min TL
-# - LWD stations: IMUT2 (Muttekopfhütte) TL, IMUT1 (Vorderer Maldonkopf) TL
-# Output:
-#   data/_cache_inversion/inversion_YYYYMMDD.rds
+# Inversion per icefall (not one global series).
+#
+# Each icefall in Austria has its own profile of real weather stations
+# (data/AWS/inversion_profiles.csv, built by scripts/build_inversion_profiles.py):
+#   level 1 = valley floor (Tal), level 2 = slope (Hang, only where the relief
+#   is >= 900 m), last level = ridge (Kamm). Up to 3 stations per level; their
+#   temperatures and heights are averaged per 10-min step.
+# Icefalls with the same set of stations share one profile series.
+#
+# Output: data/_cache_inversion/inversion_YYYYMMDD.rds
+#   list(map  = tibble(uid, profile_key),
+#        data = named list profile_key -> tibble(time, inv_active, inv_class,
+#               inv_grad_max_C_per_100m, inv_score_C, grad01_K_per_m,
+#               grad12_K_per_m, grad02_K_per_m, I01, I12, I02, z0_m, z1_m, z2_m))
+# Icefalls without a profile (outside Austria, no valley station) get no
+# inversion in diagram_uid.R (constant lapse rate).
 # ============================================================
 
 suppressPackageStartupMessages({
   library(httr2)
-  library(httr)
+  library(jsonlite)
   library(dplyr)
   library(lubridate)
   library(tidyr)
   library(readr)
   library(zoo)
-  library(stringr)
 })
 
 TZ_LOCAL <- "Europe/Vienna"
 MODEL_STEP_MIN <- 10
 step_str <- paste0(MODEL_STEP_MIN, " mins")
 
+PATH_PROFILES <- "data/AWS/inversion_profiles.csv"
+
+source("scripts/weather_cache.R")
+source("scripts/station_fetch.R")
+
 # ----------------------------
 # Time range (as in the model)
 # ----------------------------
-NOW_LOCAL <- with_tz(Sys.time(), TZ_LOCAL)
 model_end_date_raw <- Sys.getenv("MODEL_END_DATE", "")
-END_DATE <- if (nzchar(model_end_date_raw)) as.Date(model_end_date_raw) else as.Date(NOW_LOCAL)
+END_DATE <- if (nzchar(model_end_date_raw)) as.Date(model_end_date_raw) else as.Date(with_tz(Sys.time(), TZ_LOCAL))
 if (is.na(END_DATE)) stop("MODEL_END_DATE is not a valid date: ", model_end_date_raw)
 
 season_start_oct <- function(d) {
@@ -34,408 +48,163 @@ season_start_oct <- function(d) {
   y <- year(d); m <- month(d)
   as.Date(sprintf("%d-10-01", ifelse(m >= 10, y, y - 1)))
 }
-# Full season (Oct 1 through today) so inv_active exists for every 10-min timestamp
 START_DATE <- season_start_oct(END_DATE)
 
-# ----------------------------
-# Helpers
-# ----------------------------
-
-Z0_m <-  860  # Imst
-Z1_m <- 1935  # Muttekopfhütte
-Z2_m <- 2580  # Vorderer Maldonkopf
-
-
-`%||%` <- function(a, b) if (!is.null(a)) a else b
-
-to_num <- function(x) {
-  if (is.numeric(x)) return(x)
-  x <- as.character(x)
-  x <- gsub(",", ".", x, fixed = TRUE)
-  suppressWarnings(as.numeric(x))
-}
-
-# --- robust datetime parse without lubridate::parse_date_time (avoids regex issues) ---
-parse_dt_safe <- function(x, tz = TZ_LOCAL) {
-  x <- as.character(x)
-  x[x %in% c("", "NA", "NaN", "NULL")] <- NA_character_
-  
-  # try common formats seen in LWD/GeoSphere CSVs
-  fmts <- c(
-    "%Y-%m-%dT%H:%M:%OSZ",
-    "%Y-%m-%dT%H:%M:%OS",
-    "%Y-%m-%d %H:%M:%OS",
-    "%d.%m.%Y %H:%M:%OS",
-    "%d.%m.%Y %H:%M",
-    "%Y-%m-%d %H:%M",
-    "%Y-%m-%d"
-  )
-  
-  out <- rep(as.POSIXct(NA), length(x))
-  for (f in fmts) {
-    miss <- is.na(out) & !is.na(x)
-    if (!any(miss)) break
-    cand <- suppressWarnings(as.POSIXct(x[miss], tz = tz, format = f))
-    out[miss] <- cand
-  }
-  
-  # if still NA: try lubridate ymd_hms/dmy_hms (these usually work without heavy regex)
-  miss <- is.na(out) & !is.na(x)
-  if (any(miss)) {
-    cand <- suppressWarnings(lubridate::ymd_hms(x[miss], tz = tz))
-    out[miss] <- cand
-  }
-  miss <- is.na(out) & !is.na(x)
-  if (any(miss)) {
-    cand <- suppressWarnings(lubridate::dmy_hms(x[miss], tz = tz))
-    out[miss] <- cand
-  }
-  
-  out
-}
-
-# ----------------------------
-# GeoSphere TL (CSV output to avoid JSON timestamp parsing)
-# ----------------------------
-get_geosphere_tl <- function(start_date, end_date, station_id) {
-  # dataset: klima-v2-10min (per GeoSphere changelog)
-  base_url <- "https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-10min"
-  
-  # Use full-day window; we can cut later.
-  start_q <- sprintf("%s", as.character(as.Date(start_date)))
-  end_q   <- sprintf("%s", as.character(as.Date(end_date + 1)))  # end is exclusive (next day)
-  
-  req <- request(base_url) |>
-    req_url_query(
-      station_ids    = as.character(station_id),
-      parameters     = "tl",
-      start          = start_q,
-      end            = end_q,
-      output_format  = "csv"
-    ) |>
-    req_user_agent("icefall-model/1.0 (R httr2)") |>
-    req_retry(max_tries = 3)
-  
-  resp <- req_perform(req)
-  if (resp_status(resp) >= 400) {
-    stop("GeoSphere TL failed HTTP ", resp_status(resp), ": ", resp_body_string(resp))
-  }
-  
-  txt <- resp_body_string(resp)
-  df <- readr::read_csv(I(txt), show_col_types = FALSE, progress = FALSE)
-  
-  # time column names differ; catch the usual ones
-  nms <- names(df)
-  tcol <- nms[which.max(grepl("time|timestamp|date", tolower(nms)))]
-  if (is.na(tcol) || tcol == "") stop("GeoSphere CSV: no obvious time column. Columns: ", paste(nms, collapse=", "))
-  
-  # pick the TL column explicitly (avoid accidentally taking station_id=38)
-  val_candidates <- setdiff(nms, tcol)
-  val_col <- val_candidates[which(tolower(val_candidates) %in% c("tl", "temperature", "air_temperature"))[1]]
-  if (is.na(val_col) || !nzchar(val_col)) {
-    # common in GeoSphere CSV: parameter column is literally 'tl'
-    # if not found, take the LAST non-time column (usually the parameter)
-    val_col <- tail(val_candidates, 1)
-  }
-  
-  out <- df |>
-    transmute(
-      timestamp = parse_dt_safe(.data[[tcol]], tz = "UTC") |> with_tz(TZ_LOCAL),
-      TL = to_num(.data[[val_col]])
-    ) |>
-    filter(!is.na(timestamp)) |>
-    arrange(timestamp) |>
-    filter(timestamp >= as.POSIXct(start_date, tz = TZ_LOCAL),
-           timestamp <  as.POSIXct(end_date + 1, tz = TZ_LOCAL))
-  
-  if (nrow(out) == 0) stop("GeoSphere TL: no rows after parsing/filter.")
-  
-  message("GeoSphere TL ok: station=", station_id,
-          " rows=", nrow(out),
-          " [", format(min(out$timestamp)), " .. ", format(max(out$timestamp)), "]")
-  
-  out
-}
-
-# ----------------------------
-# LWD TL (LT): seasonal first, then *_latest
-# - Reuse the proven logic from diagram_uid.R (httr2 + resp_body_raw)
-# - Add fallback using *_LT_latest.csv
-# ----------------------------
-season_label <- function(date) {
-  y <- year(date); m <- month(date)
-  ifelse(m >= 10, sprintf("%d_%d", y, y + 1), sprintf("%d_%d", y - 1, y))
-}
-
-# Switch: Sys.setenv(DEBUG_LWD="1")
-DEBUG_LWD <- identical(Sys.getenv("DEBUG_LWD", "0"), "1")
-
-read_lwd_url <- function(url) {
-  # Some clients occasionally receive 400/403 from wiski, so:
-  # - accept content types
-  # - set Referer
-  # - retry
-  resp <- tryCatch(
-    request(url) |>
-      req_headers(
-        "Accept" = "text/csv,text/plain,*/*",
-        "Referer" = "https://wiski.tirol.gv.at/",
-        "Accept-Language" = "de,en;q=0.8"
-      ) |>
-      req_user_agent("icefall-model/1.0 (R httr2)") |>
-      req_retry(max_tries = 4) |>
-      req_error(is_error = function(r) FALSE) |>
-      req_perform(),
-    error = function(e) NULL
-  )
-  
-  if (is.null(resp)) return(NULL)
-  st <- resp_status(resp)
-  
-  raw <- tryCatch(resp_body_raw(resp), error = function(e) NULL)
-  if (DEBUG_LWD) {
-    msg <- tryCatch(resp_body_string(resp), error = function(e) "")
-    msg <- substr(msg, 1, 200)
-    message("LWD GET ", st, " -> ", url)
-    if (nzchar(msg)) message("LWD body head: ", gsub("
-", " ", msg))
-  }
-  
-  if (st >= 400 || is.null(raw) || length(raw) == 0) return(NULL)
-  
-  txt0 <- tryCatch(rawToChar(raw), error = function(e) NA_character_)
-  if (is.na(txt0)) return(NULL)
-  txt <- iconv(txt0, from = "", to = "UTF-8", sub = "byte")
-  
-  # LWD files typically use ';' as delimiter
-  tmp <- tryCatch(readr::read_delim(I(txt), delim = ";", show_col_types = FALSE, progress = FALSE),
-                  error = function(e) NULL)
-  if (is.null(tmp) || nrow(tmp) == 0) return(NULL)
-  attr(tmp, "_source_url") <- url
-  tmp
-}
-
-parse_dt_any <- function(x, tz = TZ_LOCAL) {
-  x <- as.character(x)
-  x[x %in% c("", "NA", "NaN", "NULL")] <- NA_character_
-  out <- suppressWarnings(lubridate::dmy_hms(x, tz = tz))
-  if (all(is.na(out))) out <- suppressWarnings(lubridate::dmy_hm(x, tz = tz))
-  if (all(is.na(out))) out <- suppressWarnings(lubridate::ymd_hms(x, tz = tz))
-  if (all(is.na(out))) out <- suppressWarnings(lubridate::ymd_hm(x, tz = tz))
-  out
-}
-
-read_lwd_param <- function(station_code, param, season) {
-  url <- sprintf("https://wiski.tirol.gv.at/lawine/produkte/ogd/%s/%s_%s_%s.csv",
-                 station_code, station_code, param, season)
-  df <- read_lwd_url(url)
-  if (is.null(df)) return(NULL)
-  
-  nms <- names(df)
-  nms_low <- tolower(iconv(nms, from = "", to = "ASCII//TRANSLIT", sub = ""))
-  dt_i <- which(grepl("datetime|date_time|zeitstempel|timestamp|datumzeit|datum_zeit|zeit|datum", nms_low))
-  dt_col <- if (length(dt_i)) nms[dt_i[1]] else NA_character_
-  
-  if (!is.na(dt_col)) {
-    t <- parse_dt_any(df[[dt_col]], tz = TZ_LOCAL)
-    val_col <- setdiff(nms, dt_col)[1]
-    return(tibble(timestamp = t, value = to_num(df[[val_col]])) %>% filter(!is.na(timestamp)))
-  }
-  
-  # fallback: first two cols
-  if (ncol(df) >= 2) {
-    t <- parse_dt_any(df[[1]], tz = TZ_LOCAL)
-    return(tibble(timestamp = t, value = to_num(df[[2]])) %>% filter(!is.na(timestamp)))
-  }
-  NULL
-}
-
-read_lwd_latest <- function(station_code, param = "LT") {
-  url <- sprintf("https://wiski.tirol.gv.at/lawine/produkte/ogd/%s/%s_%s_latest.csv",
-                 station_code, station_code, param)
-  df <- read_lwd_url(url)
-  if (is.null(df)) return(NULL)
-  
-  nms <- names(df)
-  nms_low <- tolower(iconv(nms, from = "", to = "ASCII//TRANSLIT", sub = ""))
-  dt_i <- which(grepl("datetime|date_time|zeitstempel|timestamp|datumzeit|datum_zeit|zeit|datum", nms_low))
-  dt_col <- if (length(dt_i)) nms[dt_i[1]] else NA_character_
-  
-  if (!is.na(dt_col)) {
-    t <- parse_dt_any(df[[dt_col]], tz = TZ_LOCAL)
-    val_col <- setdiff(nms, dt_col)[1]
-    return(tibble(timestamp = t, value = to_num(df[[val_col]])) %>% filter(!is.na(timestamp)))
-  }
-  
-  if (ncol(df) >= 2) {
-    t <- parse_dt_any(df[[1]], tz = TZ_LOCAL)
-    return(tibble(timestamp = t, value = to_num(df[[2]])) %>% filter(!is.na(timestamp)))
-  }
-  NULL
-}
-
-get_lwd_tl <- function(start_date, end_date, station_code) {
-  # 1) seasonal (Oct 1 through today)
-  seasons <- unique(season_label(seq(as.Date(start_date), as.Date(end_date), by = "day")))
-  tl <- bind_rows(lapply(seasons, function(seas) read_lwd_param(station_code, "LT", seas)))
-  
-  # 2) fallback: latest (if the station lacks seasonal files)
-  if (nrow(tl) == 0) tl <- read_lwd_latest(station_code, "LT")
-  
-  if (is.null(tl) || nrow(tl) == 0) {
-    stop("No LWD TL data for station ", station_code,
-         " (seasonal + latest failed). Tip: Sys.setenv(DEBUG_LWD=\"1\")")
-  }
-  
-  out <- tl %>%
-    transmute(timestamp, TL = value) %>%
-    arrange(timestamp) %>%
-    filter(timestamp >= as.POSIXct(start_date, tz = TZ_LOCAL),
-           timestamp <  as.POSIXct(end_date + 1, tz = TZ_LOCAL))
-  
-  if (nrow(out) == 0) stop("LWD TL: 0 rows after date filter. station=", station_code)
-  
-  message("LWD TL ok: station=", station_code,
-          " rows=", nrow(out),
-          " [", format(min(out$timestamp)), " .. ", format(max(out$timestamp)), "]")
-  
-  out
-}
-
-# ----------------------------
-# 1) Load
-# ----------------------------
-# IDs:
-#  - GeoSphere: "38"  (Imst)
-#  - LWD:      "IMUT2" (Muttekopfhütte)
-#  - LWD:      "IMUT1" (Vorderer Maldonkopf)
-
-imst <- get_geosphere_tl(START_DATE, END_DATE, station_id = "38") %>% rename(T0 = TL)  # 860m
-mutk <- get_lwd_tl(START_DATE, END_DATE, station_code = "IMUT2")  %>% rename(T1 = TL)  # 1935m
-mald <- get_lwd_tl(START_DATE, END_DATE, station_code = "IMUT1")  %>% rename(T2 = TL)  # 2580m
-
-# ----------------------------
-# 2) Align to 10-min grid + join
-# ----------------------------
-min_ts <- min(imst$timestamp, mutk$timestamp, mald$timestamp, na.rm = TRUE)
-max_ts <- max(imst$timestamp, mutk$timestamp, mald$timestamp, na.rm = TRUE)
-
 grid <- tibble(time = seq(
-  from = floor_date(min_ts, step_str),
-  to   = ceiling_date(max_ts, step_str),
-  by   = step_str
+  as.POSIXct(START_DATE, tz = TZ_LOCAL),
+  as.POSIXct(END_DATE + 1, tz = TZ_LOCAL) - lubridate::minutes(MODEL_STEP_MIN),
+  by = step_str
 ))
 
-roll_to_10min <- function(df, value_col, out_name) {
-  df %>%
-    mutate(time = floor_date(timestamp, step_str)) %>%
+# Same thresholds as before (deg C per 100 m, persistence 3 h on / 2 h off)
+INV_ON_C_100M  <- 0.20
+INV_OFF_C_100M <- 0.05
+win_on  <- as.integer(3 * 60 / MODEL_STEP_MIN)
+win_off <- as.integer(2 * 60 / MODEL_STEP_MIN)
+MAX_GAP_STEPS <- as.integer(6 * 60 / MODEL_STEP_MIN)
+
+# ----------------------------
+# 1) Profiles
+# ----------------------------
+if (!file.exists(PATH_PROFILES)) stop("Missing: ", PATH_PROFILES)
+prof <- readr::read_csv(PATH_PROFILES, show_col_types = FALSE, progress = FALSE,
+                        col_types = cols(uid = col_integer(), level = col_integer(),
+                                         station_id = col_character(), source = col_character(),
+                                         altitude_m = col_double(), .default = col_character()))
+
+keys <- prof %>%
+  arrange(uid, level, source, station_id) %>%
+  group_by(uid) %>%
+  summarise(profile_key = paste(paste0(level, ":", source, ":", station_id), collapse = "|"), .groups = "drop")
+
+# ----------------------------
+# 2) Station temperatures (shared weather cache with diagram_uid.R)
+# ----------------------------
+stations <- prof %>% distinct(source, station_id, altitude_m)
+message("Inversion: ", nrow(keys), " icefalls, ", n_distinct(keys$profile_key), " profiles, ",
+        nrow(stations), " stations")
+
+fetch_station_tl <- function(source, station_id) {
+  res <- tryCatch(
+    incremental_fetch(
+      file.path(WX_CACHE_DIR, sprintf("station_%s_%s_%s.rds", source, station_id, format(START_DATE, "%Y%m%d"))),
+      START_DATE, END_DATE,
+      fetch = function(from, to) get_station_tlrf(from, to, station_id, source),
+      time_col = "timestamp",
+      whole_season = identical(source, "LWD")
+    ),
+    error = function(e) {
+      message("  station ", source, " ", station_id, " failed: ", conditionMessage(e))
+      NULL
+    }
+  )
+  if (is.null(res) || !"TL" %in% names(res) || nrow(res) == 0) return(NULL)
+  res %>%
+    transmute(time = floor_date(with_tz(as.POSIXct(timestamp, tz = TZ_LOCAL), TZ_LOCAL), step_str),
+              TL = to_num(TL)) %>%
+    filter(!is.na(time)) %>%
     group_by(time) %>%
-    summarise(val = mean(.data[[value_col]], na.rm = TRUE), .groups = "drop") %>%
+    summarise(TL = if (all(is.na(TL))) NA_real_ else mean(TL, na.rm = TRUE), .groups = "drop") %>%
     right_join(grid, by = "time") %>%
     arrange(time) %>%
-    mutate(
-      val = zoo::na.locf(val, na.rm = FALSE),
-      val = zoo::na.locf(val, na.rm = FALSE, fromLast = TRUE)
-    ) %>%
-    transmute(time, !!out_name := val)
+    mutate(TL = zoo::na.approx(TL, na.rm = FALSE, maxgap = MAX_GAP_STEPS)) %>%
+    pull(TL)
 }
 
-df0 <- roll_to_10min(imst, value_col = "T0", out_name = "T0")
-df1 <- roll_to_10min(mutk, value_col = "T1", out_name = "T1")
-df2 <- roll_to_10min(mald, value_col = "T2", out_name = "T2")
+tl <- list()
+for (i in seq_len(nrow(stations))) {
+  k <- paste0(stations$source[i], ":", stations$station_id[i])
+  v <- fetch_station_tl(stations$source[i], stations$station_id[i])
+  if (!is.null(v) && any(is.finite(v))) tl[[k]] <- v
+}
+message("Inversion: ", length(tl), " of ", nrow(stations), " stations with temperature")
 
-inv <- df0 %>%
-  left_join(df1, by = "time") %>%
-  left_join(df2, by = "time") %>%
-  mutate(
-    # Temperature differences (deg C)
-    I01 = T1 - T0,
-    I12 = T2 - T1,
-    I02 = T2 - T0,
-    
-    # Physical gradients dT/dz (K/m); positive = inversion
-    grad01_K_per_m = I01 / (Z1_m - Z0_m),
-    grad12_K_per_m = I12 / (Z2_m - Z1_m),
-    grad02_K_per_m = I02 / (Z2_m - Z0_m),
-    
-    # Express inversion strength as a positive gradient (°C/100 m)
-    inv_grad_max_C_per_100m = pmax(0, pmax(grad01_K_per_m, grad12_K_per_m)) * 100,
-    
-    inv_score_C = 0.7 * pmax(0, I01) + 0.3 * pmax(0, I12),
-    
-    inv_class = case_when(
-      inv_grad_max_C_per_100m < 0.05 ~ "none",
-      inv_grad_max_C_per_100m < 0.20 ~ "weak",
-      inv_grad_max_C_per_100m < 0.50 ~ "moderate",
-      TRUE                            ~ "strong"
-    )
-  )
-
-# Persistence/hysteresis
-win_on  <- as.integer(3 * 60 / MODEL_STEP_MIN)  # 18 steps
-win_off <- as.integer(2 * 60 / MODEL_STEP_MIN)  # 12 steps
-
-roll_all <- function(x, w) zoo::rollapplyr(x, w, FUN = function(v) all(v, na.rm = TRUE), fill = FALSE, partial = TRUE)
-
-cond_on  <- inv$inv_grad_max_C_per_100m >= 0.20
-cond_off <- inv$inv_grad_max_C_per_100m <  0.05
-
-# Persistence/hysteresis
-win_on  <- as.integer(3 * 60 / MODEL_STEP_MIN)  # 18 steps
-win_off <- as.integer(2 * 60 / MODEL_STEP_MIN)  # 12 steps
-
+# ----------------------------
+# 3) One series per profile
+# ----------------------------
 roll_all <- function(x, w) zoo::rollapplyr(x, w, FUN = function(v) all(v, na.rm = TRUE),
                                            fill = FALSE, partial = TRUE)
 
-cond_on  <- inv$inv_grad_max_C_per_100m >= 0.20   # Inversion "an"
-cond_off <- inv$inv_grad_max_C_per_100m <  0.05   # Inversion "aus"
-
-on_ok  <- roll_all(cond_on,  win_on)
-off_ok <- roll_all(cond_off, win_off)
-
-inv_active <- logical(nrow(inv))
-state <- FALSE
-for (i in seq_len(nrow(inv))) {
-  if (!state && on_ok[i])  state <- TRUE
-  if ( state && off_ok[i]) state <- FALSE
-  inv_active[i] <- state
+level_mean <- function(rows) {
+  # mean temperature and mean height of the stations that report at each step
+  ks <- paste0(rows$source, ":", rows$station_id)
+  ok <- ks %in% names(tl)
+  n <- nrow(grid)
+  if (!any(ok)) return(list(T = rep(NA_real_, n), z = rep(NA_real_, n)))
+  Tm <- do.call(cbind, tl[ks[ok]])
+  Zm <- matrix(rows$altitude_m[ok], nrow = n, ncol = sum(ok), byrow = TRUE)
+  Zm[is.na(Tm)] <- NA
+  list(T = rowMeans(Tm, na.rm = TRUE) |> (\(x) ifelse(is.nan(x), NA_real_, x))(),
+       z = rowMeans(Zm, na.rm = TRUE) |> (\(x) ifelse(is.nan(x), NA_real_, x))())
 }
 
-inv <- inv %>%
-  mutate(
-    inv_active = inv_active,
-    Z0_m = Z0_m, Z1_m = Z1_m, Z2_m = Z2_m
-  ) %>%
-  select(time, inv_active, inv_class,
-         inv_grad_max_C_per_100m, inv_score_C,
-         grad01_K_per_m, grad12_K_per_m, grad02_K_per_m,
-         I01, I12, I02, Z0_m, Z1_m, Z2_m)
+profile_series <- function(rows) {
+  lv <- sort(unique(rows$level))
+  L <- lapply(lv, function(l) level_mean(rows[rows$level == l, ]))
+  T0 <- L[[1]]$T; z0 <- L[[1]]$z
+  T1 <- if (length(L) >= 2) L[[2]]$T else NA_real_
+  z1 <- if (length(L) >= 2) L[[2]]$z else NA_real_
+  T2 <- if (length(L) >= 3) L[[3]]$T else NA_real_
+  z2 <- if (length(L) >= 3) L[[3]]$z else NA_real_
 
-on_ok  <- roll_all(cond_on,  win_on)
-off_ok <- roll_all(cond_off, win_off)
+  # A missing middle level: use the valley-to-top gradient instead
+  if (length(L) >= 3) {
+    miss1 <- is.na(T1)
+    T1[miss1] <- T2[miss1]; z1[miss1] <- z2[miss1]
+    T2[miss1] <- NA_real_; z2[miss1] <- NA_real_
+  }
 
-inv_active <- logical(nrow(inv))
-state <- FALSE
-for (i in seq_len(nrow(inv))) {
-  if (!state && on_ok[i])  state <- TRUE
-  if ( state && off_ok[i]) state <- FALSE
-  inv_active[i] <- state
-}
+  I01 <- T1 - T0; I12 <- T2 - T1; I02 <- ifelse(is.na(T2), T1, T2) - T0
+  g01 <- ifelse(is.finite(z1 - z0) & (z1 - z0) > 50, I01 / (z1 - z0), NA_real_)
+  g12 <- ifelse(is.finite(z2 - z1) & (z2 - z1) > 50, I12 / (z2 - z1), NA_real_)
+  g02 <- ifelse(is.finite(I02), I02 / (ifelse(is.na(z2), z1, z2) - z0), NA_real_)
 
-inv <- inv %>%
-  mutate(inv_active = inv_active) %>%
-  select(
-    time, inv_active, inv_class,
-    inv_grad_max_C_per_100m, inv_score_C,
-    grad01_K_per_m, grad12_K_per_m, grad02_K_per_m,
-    I01, I12, I02
+  gmax <- pmax(0, pmax(g01, g12, na.rm = TRUE), na.rm = TRUE) * 100
+  gmax[is.na(g01)] <- NA_real_   # no valley station or no upper level -> unknown
+
+  cond_on  <- !is.na(gmax) & gmax >= INV_ON_C_100M
+  cond_off <- is.na(gmax) | gmax < INV_OFF_C_100M
+  on_ok  <- roll_all(cond_on,  win_on)
+  off_ok <- roll_all(cond_off, win_off)
+  active <- logical(length(gmax)); state <- FALSE
+  for (i in seq_along(gmax)) {
+    if (!state && on_ok[i])  state <- TRUE
+    if ( state && off_ok[i]) state <- FALSE
+    active[i] <- state
+  }
+
+  tibble(
+    time = grid$time,
+    inv_active = active,
+    inv_class = case_when(
+      is.na(gmax)              ~ "none",
+      gmax < INV_OFF_C_100M    ~ "none",
+      gmax < INV_ON_C_100M     ~ "weak",
+      gmax < 0.50              ~ "moderate",
+      TRUE                     ~ "strong"
+    ),
+    inv_grad_max_C_per_100m = gmax,
+    inv_score_C = 0.7 * pmax(0, coalesce(I01, 0)) + 0.3 * pmax(0, coalesce(I12, 0)),
+    grad01_K_per_m = g01, grad12_K_per_m = g12, grad02_K_per_m = g02,
+    I01 = I01, I12 = I12, I02 = I02,
+    z0_m = z0, z1_m = z1, z2_m = z2
   )
+}
+
+ukeys <- unique(keys$profile_key)
+data <- setNames(vector("list", length(ukeys)), ukeys)
+for (k in ukeys) {
+  u <- keys$uid[match(k, keys$profile_key)]
+  data[[k]] <- profile_series(prof[prof$uid == u, ])
+}
+
+share_on <- mean(vapply(data, function(d) mean(d$inv_active), numeric(1)))
+message("Inversion: mean share of time with active inversion = ", round(100 * share_on, 1), " %")
 
 # ----------------------------
-# 3) Save
+# 4) Save
 # ----------------------------
 dir.create("data/_cache_inversion", recursive = TRUE, showWarnings = FALSE)
 out_rds <- file.path("data/_cache_inversion", sprintf("inversion_%s.rds", format(END_DATE, "%Y%m%d")))
-saveRDS(inv, out_rds)
-
+saveRDS(list(map = keys, data = data), out_rds)
 message("Inversion cache written: ", out_rds)

@@ -32,9 +32,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.release_tag }}
         run: |
+          # Ein altes site.tar.gz würde die Seite auf einen früheren Stand zurücksetzen
+          # (so passiert am 2026-12-08: Paket vom Vortag, Karte und Liste waren wieder alt).
+          # publish_local_build.sh lädt das Paket direkt vor dem Start hoch, älter als 6 h heißt: veraltet.
+          uploaded=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | select(.name=="site.tar.gz") | .updatedAt')
+          age_h=$(( ( $(date +%s) - $(date -d "$uploaded" +%s) ) / 3600 ))
+          echo "site.tar.gz hochgeladen: $uploaded (vor $age_h h)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$age_h" -ge 6 ]; then
+            echo "::error::site.tar.gz ist $age_h h alt und wird nicht veröffentlicht. Erst scripts/publish_local_build.sh laufen lassen oder 'IcePulse täglich bauen' starten."
+            exit 1
+          fi
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'site.tar.gz' --pattern 'caches.tar.gz' --dir /tmp/local
           tar -xzf /tmp/local/site.tar.gz
           tar -xzf /tmp/local/caches.tar.gz
+          # Statische Seiten und assets immer aus dem aktuellen Repo-Stand nehmen,
+          # nicht aus dem lokalen Paket (lokaler Klon kann älter sein als main).
+          for p in index.html add_icefall.html map.html list.html imprint.html privacy.html; do cp "assets/$p" "site/$p"; done
+          mkdir -p site/assets
+          find assets -mindepth 1 -maxdepth 1 ! -name '*.html' -exec cp -R {} site/assets/ \;
+          V="$(date +%s)"
+          shopt -s nullglob
+          sed -i -E "s#(assets/(explore|detail)\.(js|css))(\?v=[0-9]+)?(['\"])#\1?v=${V}\5#g" site/*.html site/icefalls/*.html
+          rm -rf site/map_files site/img
           test -s site/map.html
           test -s site/list.html
           echo "Seite: $(du -sh site | cut -f1), Diagramme: $(ls site/plots | wc -l)" | tee -a "$GITHUB_STEP_SUMMARY"

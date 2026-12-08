@@ -68,3 +68,4 @@ Thumbs.db
 
 # BEV 1-m-DTM-Ausschnitte (scripts/dem_download), gross und nur lokal
 /data/DEM/BEV_1m/
+/data/DEM/_cache_copernicus90/
