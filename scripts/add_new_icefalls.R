@@ -1104,13 +1104,15 @@ if (has_arg("--reassign-stations")) {
   print(cmp %>% filter(changed) %>%
           select(uid, icefall_name, old_station_name, new_station_name, old_elev_diff_m, new_elev_diff_m, new_dist_km),
         n = Inf, width = Inf)
-  if (DRY_RUN || length(changed_uids) == 0) {
-    msg("Dry run or nothing changed; assignment table left as is.")
+  # All recomputed rows are written, so flags like has_temp stay current
+  # even where the station itself did not change.
+  if (DRY_RUN) {
+    msg("Dry run; assignment table left as is.")
     quit(status = 0)
   }
-  upsert_csv_by_uid(PATH_ASSIGN, new_assign %>% filter(uid %in% changed_uids) %>% select(-any_of(c("relief_m", "elev_tol_m"))), arrange_cols = "uid")
+  upsert_csv_by_uid(PATH_ASSIGN, new_assign %>% select(-any_of(c("relief_m", "elev_tol_m"))), arrange_cols = "uid")
   msg("Wrote assignment rows: ", PATH_ASSIGN)
-  if (!SKIP_CAP) {
+  if (!SKIP_CAP && length(changed_uids) > 0) {
     msg("Update cold-air-pooling pairs for changed routes...")
     run_cap_update(changed_uids)
   }
