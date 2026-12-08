@@ -1070,13 +1070,15 @@ meta <- read_meta(PATH_META)
 #   Rscript scripts/add_new_icefalls.R --reassign-stations --elev-tol-m=500
 if (has_arg("--reassign-stations")) {
   old_assign <- readr::read_csv(PATH_ASSIGN, show_col_types = FALSE, progress = FALSE)
-  target_uids <- if (length(uid_filter) > 0) uid_filter else sort(unique(parse_uid(old_assign$uid)))
+  # All routes of the main table (also those that never had a station row).
+  target_uids <- if (length(uid_filter) > 0) uid_filter else sort(unique(parse_uid(meta$uid)))
+  target_uids <- target_uids[is.finite(target_uids)]
   new_assign <- compute_station_assignments(meta, target_uids)
   cmp <- old_assign %>%
     transmute(uid = parse_uid(uid), old_station_id = as.character(station_id),
               old_station_name = station_name, old_dist_km = dist_km,
               old_elev_diff_m = elev_diff_m) %>%
-    inner_join(
+    right_join(
       new_assign %>% transmute(uid, icefall_name, ice_lat, ice_lon, icefall_elev_m,
                                new_station_id = as.character(station_id),
                                new_station_name = station_name, new_source = source,
@@ -1086,7 +1088,7 @@ if (has_arg("--reassign-stations")) {
                                relief_m, elev_tol_m),
       by = "uid"
     ) %>%
-    mutate(changed = old_station_id != new_station_id) %>%
+    mutate(changed = is.na(old_station_id) | old_station_id != new_station_id) %>%
     arrange(desc(changed), uid)
   readr::write_csv(cmp, "data/AWS/station_reassign_check.csv", na = "")
   changed_uids <- cmp$uid[cmp$changed]
