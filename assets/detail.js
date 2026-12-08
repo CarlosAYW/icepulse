@@ -45,7 +45,8 @@
         <div class="sm">This route lies outside the model area, so there is no ice estimate.</div></div>`;
 
   const st = has(D.station_id)
-    ? `<div class="tile"><div class="k">Weather station</div><div class="v">${esc(D.station_id)}${has(D.source) ? ` <span class="s">(${esc(D.source)})</span>` : ""}</div>
+    ? `<div class="tile"><div class="k">Weather station</div><div class="v">${esc(has(D.station_name) ? D.station_name : D.station_id)}</div>
+        ${has(D.station_credit) ? `<div class="s">Data: ${esc(D.station_credit)}</div>` : has(D.source) ? `<div class="s">Data: ${esc(D.source)}</div>` : ""}
         <div class="s">${isFinite(num(D.dist_km)) ? num(D.dist_km).toFixed(1) + " km away" : ""}${isFinite(num(D.elev_diff_m)) ? ` · route ${Math.abs(Math.round(num(D.elev_diff_m)))} m ${num(D.elev_diff_m) >= 0 ? "higher" : "lower"}` : ""}</div></div>`
     : "";
 
@@ -56,6 +57,13 @@
   const routeRows = [
     ["First ascent", D.first_ascent], ["Length", D.height], ["Approach", D.approach], ["Descent", D.descent], ["Description", D.description]
   ].filter((x) => has(x[1]));
+  // Route texts are taken from the topo source: name it next to them.
+  const routeSrc = (function () {
+    if (!has(D.topo_url)) return "";
+    let host = "";
+    try { host = new URL(D.topo_url).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
+    return `<p class="sub" style="margin-top:10px">Route information: <a href="${esc(D.topo_url)}" target="_blank" rel="noopener">${esc(host)}</a></p>`;
+  })();
 
   // How the wall angle for the sun was found (data/derived/icefall_structure, see diagram_uid.R)
   const wallTxt = (function () {
@@ -151,7 +159,8 @@
     ${routesHtml}
 
     ${routeRows.length ? `<section class="card sec"><h2>Route</h2><div class="kv" style="margin-top:10px">
-      ${routeRows.map(([k, v]) => `<div class="k">${esc(k)}</div><div>${esc(v)}</div>`).join("")}</div></section>` : ""}
+      ${routeRows.map(([k, v]) => `<div class="k">${esc(k)}</div><div>${esc(v)}</div>`).join("")}</div>
+      ${routeSrc}</section>` : ""}
 
     <section class="card sec" id="photos">
       <h2>Photos this season</h2>
@@ -417,9 +426,9 @@
       m.once("click", () => { m.dragging.enable(); h.textContent = "Drag to move the map. Pinch to zoom."; });
     }
     const topo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", { maxZoom: 17, subdomains: "abc",
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a>' });
-    const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
-    const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Tiles &copy; Esri" });
+      attribution: 'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)' });
+    const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' });
+    const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community" });
     topo.addTo(m);
     L.control.layers({ Terrain: topo, Map: osm, Satellite: sat }, null, { collapsed: true }).addTo(m);
     const s = modeled ? 34 : 18;

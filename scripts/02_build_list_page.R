@@ -304,6 +304,33 @@ if (file.exists(PATH_ASSIGN)) {
     mutate(uid = parse_uid(uid))
 }
 
+# Who measures the station: shown on the detail page as data credit.
+# LWD_AT stations come from lawinen.at, but are run by many operators (data/AWS/stations_lwd_at.csv).
+lwd_at_ops <- if (file.exists("data/AWS/stations_lwd_at.csv")) {
+  read.csv("data/AWS/stations_lwd_at.csv", encoding = "UTF-8", stringsAsFactors = FALSE)
+} else NULL
+LWD_AT_REGION <- c(vor = "Vorarlberg", sbg = "Salzburg", stm = "Styria", ooe = "Upper Austria", noe = "Lower Austria")
+station_credit <- function(source, station_id) {
+  if (is.null(source) || is.na(source)) return(NULL)
+  if (identical(source, "GeoSphere")) return("GeoSphere Austria")
+  if (identical(source, "LWD")) return("Land Tirol (avalanche warning service Tyrol)")
+  if (identical(source, "LWD_AT")) {
+    reg <- "Austrian avalanche warning services"
+    op <- NA_character_
+    if (!is.null(lwd_at_ops) && !is.null(station_id)) {
+      i <- match(station_id, lwd_at_ops$station_id)
+      if (!is.na(i)) {
+        op <- lwd_at_ops$operator[i]
+        rg <- LWD_AT_REGION[lwd_at_ops$smet_region[i]]
+        if (!is.na(rg)) reg <- paste("avalanche warning service", rg)
+      }
+    }
+    if (!is.na(op) && grepl("^LWD", op)) op <- NA_character_
+    return(if (!is.na(op) && nzchar(op)) paste0(op, ", via ", reg, " (lawinen.at)") else paste0(reg, " (lawinen.at)"))
+  }
+  NULL
+}
+
 # ----------------------------
 # 3) Sun horizons (optional)
 # ----------------------------
@@ -404,7 +431,7 @@ out <- meta %>% left_join(model_sum, by = "uid")
 if (!is.null(assign)) {
   assign_slim <- assign %>%
     dplyr::select(dplyr::any_of(c(
-      "uid", "station_id", "source", "dist_km", "elev_diff_m",
+      "uid", "station_id", "station_name", "source", "dist_km", "elev_diff_m",
       "icefall_name", "ice_lon", "ice_lat", "icefall_elev_m", "icefall_height_m"
     ))) %>%
     dplyr::mutate(uid = parse_uid(uid))
@@ -879,7 +906,8 @@ for (i in seq_len(nrow(out))) {
     lat = if (is.finite(lat)) lat else NULL, lon = if (is.finite(lon)) lon else NULL,
     thickness_m = val("thickness_latest_m"), thickness_time = val("thickness_latest_time_local"),
     sun_hours_today = val("sun_hours_today_h"), sun_range = val("sun_today_range_txt"),
-    station_id = val("station_id"), source = val("source"), dist_km = val("dist_km"), elev_diff_m = val("elev_diff_m"),
+    station_id = val("station_id"), station_name = val("station_name"),
+    station_credit = station_credit(val("source"), val("station_id")), source = val("source"), dist_km = val("dist_km"), elev_diff_m = val("elev_diff_m"),
     topo_url = val("topo_url"), first_ascent = val("first_ascent"), height = val("icefall_height_m"),
     approach = val("approach"), descent = val("descent"), description = val("description"),
     plot = plot_rel
