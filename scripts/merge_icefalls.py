@@ -1,6 +1,9 @@
 """Merge icefall entries that describe the same spot.
 
 Reads data/Koordinaten_Wasserfaelle/merged_uids.csv (old_uid;new_uid;old_name;old_difficulty;old_topo_url;merged_on).
+The original coordinates of every route (also merged ones) are kept in
+route_coordinates.csv (column merged_into).
+
 All old_uid rows are removed from every data table (same tables as
 scripts/remove_icefalls.py). Name, difficulty and topo link of the merged routes stay
 in merged_uids.csv.
