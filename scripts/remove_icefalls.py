@@ -30,6 +30,8 @@ TABLES = [
     ("data/Wind/wind_vulnerability_5deg.csv", ",", "uid", None),
     ("data/derived/icefall_structure/icefall_structure_analysis.csv", ",", "uid", None),
     ("data/derived/icefall_structure/icefall_structure_qa.csv", ",", "uid", None),
+    ("data/AWS/inversion_profiles.csv", ",", "uid", None),
+    ("data/seasons/reference_uids.csv", ",", "uid", None),
 ]
 GEOJSON = ["data/derived/icefall_structure/icefall_routes.geojson"]
 

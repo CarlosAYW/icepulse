@@ -131,3 +131,7 @@
 .icetable th[scope="row"], .icetable thead th:first-child { text-align: left; font-weight: 600; }
 .icetable thead th { position: sticky; top: 0; background: #f5f8fb; }
 .icedl { margin-top: 10px; color: var(--ink-3); }
+
+/* Routes of merged entries */
+.routes{margin:10px 0 0;padding-left:20px;line-height:1.7}
+.routes .rdiff{color:#6b7c88;font-size:.92em;margin-left:4px}

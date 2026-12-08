@@ -57,6 +57,12 @@
     ["First ascent", D.first_ascent], ["Length", D.height], ["Approach", D.approach], ["Descent", D.descent], ["Description", D.description]
   ].filter((x) => has(x[1]));
 
+  const merged = Array.isArray(D.merged_routes) ? D.merged_routes : [];
+  const routesHtml = merged.length ? `<section class="card sec"><h2>Routes at this icefall</h2><ul class="routes">${
+    [{ uid: D.uid, name: D.name, difficulty: D.difficulty, topo_url: D.topo_url }].concat(merged).map((r) =>
+      `<li>${has(r.topo_url) ? `<a href="${esc(r.topo_url)}" target="_blank" rel="noopener">${esc(r.name || "UID " + r.uid)} ↗</a>` : esc(r.name || "UID " + r.uid)}${has(r.difficulty) ? ` <span class="rdiff">${esc(r.difficulty)}</span>` : ""}</li>`
+    ).join("")}</ul></section>` : "";
+
   $("app").innerHTML = `
     <nav class="crumbs"><a href="../index.html">Home</a>›<a href="../list.html">All icefalls</a>›<a href="../map.html?uid=${D.uid}">Map</a>›<span>UID ${esc(D.uid_pad)}</span></nav>
     <div class="dp-head">
@@ -124,6 +130,8 @@
         </div>
       </section>
     </div>
+
+    ${routesHtml}
 
     ${routeRows.length ? `<section class="card sec"><h2>Route</h2><div class="kv" style="margin-top:10px">
       ${routeRows.map(([k, v]) => `<div class="k">${esc(k)}</div><div>${esc(v)}</div>`).join("")}</div></section>` : ""}
@@ -393,9 +401,15 @@
     const st = $("imgStatus"), gal = $("gallery");
     st.textContent = "Loading …"; gal.innerHTML = "";
     try {
-      const res = await fetch(`${API_BASE}/api/images?uid=${D.uid}`);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const all = await res.json();
+      // merged entries keep the photos uploaded under their old UIDs
+      const uids = [D.uid].concat(Array.isArray(D.merged_uids) ? D.merged_uids : []);
+      const lists = await Promise.all(uids.map(async (u, i) => {
+        const res = await fetch(`${API_BASE}/api/images?uid=${u}`);
+        if (!res.ok) { if (i === 0) throw new Error("HTTP " + res.status); return []; }
+        const j = await res.json();
+        return Array.isArray(j) ? j : [];
+      }));
+      const all = [].concat(...lists);
       const now = new Date();
       const start = `${now.getMonth() >= 9 ? now.getFullYear() : now.getFullYear() - 1}-10-01`;
       const arr = Array.isArray(all) ? all.filter((x) => !x.shot_date || x.shot_date >= start) : [];
