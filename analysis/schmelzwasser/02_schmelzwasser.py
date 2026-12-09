@@ -32,6 +32,12 @@ ROOT = HERE.parents[1]
 ap = argparse.ArgumentParser()
 ap.add_argument("--uid", type=int, required=True)
 ap.add_argument("--station", help="Stations-ID (Standard: aus data/AWS/icefalls_nearest_station.csv)")
+ap.add_argument("--profil", default="",
+                help="Weitere Temperaturstationen für ein Höhenprofil (Inversionen), z. B. "
+                     "'lwd_NASS2_LT.csv:1750,lwd_KUET1_LT.csv:2678' (Dateien in data/uid_<UID>/, Spalten time,value, "
+                     "Zeit in MEZ wie bei der LWD Tirol). Die Zelltemperatur wird dann je Stunde linear zwischen den "
+                     "Stationshöhen interpoliert, außerhalb mit -6.5 K/km.")
+ap.add_argument("--tag", default="", help="Zusatz für die Ausgabedateien, z. B. '_profil'")
 a = ap.parse_args()
 OUT = HERE / "out" / f"uid_{a.uid}"
 DATA = HERE / "data" / f"uid_{a.uid}"
@@ -126,6 +132,29 @@ print(f"Station: {len(met)} Stunden {met.index[0]} - {met.index[-1]}, Lücken in
 times = met.index
 nt = len(times)
 Tcell = met["tl"].values[:, None] + LAPSE * (zc[None, :] - Z_ST)
+if a.profil:
+    prof = [(times, met["tl"].values, Z_ST)]
+    for item in a.profil.split(","):
+        fn, zz_ = item.rsplit(":", 1)
+        sp = pd.read_csv(DATA / fn, parse_dates=["time"]).set_index("time")["value"]
+        sp.index = sp.index - pd.Timedelta(hours=1)          # MEZ -> UTC
+        sp = sp[~sp.index.duplicated()].reindex(times).interpolate(limit=3)
+        prof.append((times, sp.values, float(zz_)))
+        print(f"Profilstation {fn} ({zz_} m): {np.isfinite(sp.values).mean():.1%} der Stunden vorhanden")
+    zs = np.array([p_[2] for p_ in prof])
+    order_z = np.argsort(zs); zs = zs[order_z]
+    Ts = np.stack([prof[k][1] for k in order_z], axis=1)          # (t, n_st)
+    n_prof = 0
+    for t_ in range(len(times)):
+        ok = np.isfinite(Ts[t_])
+        if ok.sum() < 2:
+            continue
+        zz_, tt_ = zs[ok], Ts[t_, ok]
+        v = np.interp(zc, zz_, tt_)
+        v = np.where(zc < zz_[0], tt_[0] + LAPSE * (zc - zz_[0]), v)
+        v = np.where(zc > zz_[-1], tt_[-1] + LAPSE * (zc - zz_[-1]), v)
+        Tcell[t_] = v; n_prof += 1
+    print(f"Temperatur aus Höhenprofil in {n_prof} von {len(times)} Stunden")
 Gh = met["cglo"].values.clip(0)
 Rc = met["rr"].values.clip(0)
 
@@ -208,9 +237,10 @@ for c in ["melt", "outflow", "sg_release"]:
     daily[c + "_Ls"] = daily[c + "_m3"] * 1000 / 86400
 daily["absSW_MJ_total"] = daily.absSW_MJm2 * A
 daily["melt_potential_SW_mm"] = daily.absSW_MJm2 / LF
-daily.to_csv(OUT / "daily_catchment.csv", float_format="%.4f", index_label="date")
+daily.to_csv(OUT / f"daily_catchment{a.tag}.csv", float_format="%.4f", index_label="date")
 
 summ = {"uid": a.uid, "name": info["name"], "station": f"{station} {st['name']} ({Z_ST:.0f} m)",
+        "temperatur_profil": a.profil or None,
         "area_ha": round(A / 1e4, 2), "n_cells": int(nc), "z_min": round(float(zc.min())), "z_max": round(float(zc.max())),
         "svf_mean": round(float(svf.mean()), 3),
         "radiation_ratio_cell_vs_horizontal": round(float(Gcell.mean() / max(Gh.mean(), 1e-6)), 3),
@@ -218,7 +248,9 @@ summ = {"uid": a.uid, "name": info["name"], "station": f"{station} {st['name']} 
 last = daily.index[-1]
 periods = [("2025/26 Dez-Feb (Eiswachstum)", "2025-12-01", "2026-02-28"), ("2025/26 Nov-Maerz", "2025-11-01", "2026-03-31"),
            ("2025/26 Okt-Mai", "2025-10-01", "2026-05-31"), ("2025/26 April-Mai", "2026-04-01", "2026-05-31"),
-           (f"2026/27 bisher (Okt bis {last:%d.%m.})", "2026-10-01", str(last.date()))]
+           (f"2026/27 bisher (Okt bis {last:%d.%m.})", "2026-10-01", str(last.date())),
+           ("2026/27 Frostphase ab 22.11.", "2026-11-22", str(last.date())),
+           ("2026/27 Sonnige Inversion 29.11.-08.12.", "2026-11-29", "2026-12-08")]
 for name, b0, b1 in periods:
     p = daily.loc[b0:b1]
     if p.empty:
@@ -232,6 +264,8 @@ for name, b0, b1 in periods:
         "SNOWGRID_SWE_Abnahme_m3": round(float(p.sg_release_m3.sum()), 1),
         "SNOWGRID_SWE_max_mm": round(float(p.swe_snowgrid_mm.max()), 0),
         "Modell_SWE_max_mm": round(float(p.swe_model_mm.max()), 0),
+        "Einstrahlung_Hang_MJ_m2": round(float((p.G_cell_Wm2 * 0.0864).sum()), 1),
+        "Einstrahlung_Hang_GJ": round(float((p.G_cell_Wm2 * 0.0864).sum() * A / 1000), 1),
         "absorbierte_SW_Energie_GJ": round(float(p.absSW_MJ_total.sum() / 1000), 1),
         "SW_Schmelzpotenzial_m3": round(float((p.melt_potential_SW_mm / 1000 * A).sum()), 1),
         "Schneefall_mm": round(float(p.snow_mm.sum()), 0), "Regen_mm": round(float(p.rain_mm.sum()), 0),
@@ -254,5 +288,5 @@ summ["SNOWGRID_Klimatologie"] = {
     "Freisetzung_DezFeb_2025_26_mm": round(float(djf.get(2026, np.nan)), 1),
 }
 pd.DataFrame({"swe_max_mm": mx, "release_DJF_mm": djf}).to_csv(OUT / "snowgrid_klimatologie_pixel.csv", index_label="saison_ende")
-(OUT / "summary.json").write_text(json.dumps(summ, indent=2, ensure_ascii=False), encoding="utf-8")
+(OUT / f"summary{a.tag}.json").write_text(json.dumps(summ, indent=2, ensure_ascii=False), encoding="utf-8")
 print(json.dumps(summ, indent=2, ensure_ascii=False))

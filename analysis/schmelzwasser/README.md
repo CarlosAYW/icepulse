@@ -63,3 +63,25 @@ Schmelzwasser gespeist wird: Er bekommt wiederholt Schmelzwasserschübe, die an 
 - Der Auslass ist eine Annahme aus dem Gelände. Wenn das Wasser an einer bestimmten Stelle über die Kante kommt
   oder aus einer Quelle am Wandfuß austritt, sollte man das mit Ortskenntnis nachziehen (`--lat/--lon --snap`).
 - Das DGM-Fenster hat Lücken (Mosaik nur um Eisfälle). Das Einzugsgebiet berührt keine Lücke.
+
+### Nachtrag 2026-12-09: Inversionen über ein Temperatur-Höhenprofil
+
+Carlos' Beobachtung: In den sonnigen Tagen Ende November/Anfang Dezember ist der Schnee auf den Wiesen über dem Fall
+geschmolzen. Mit −6,5 K/km von der Talstation Umhausen sah das Modell davon nichts, weil Umhausen im Kaltluftsee lag
+(Tagesmittel −5 °C, Nassereither Alm auf 1750 m gleichzeitig +2 bis +3 °C, 24 h über 0 °C).
+
+Neu: `02_schmelzwasser.py --profil lwd_NASS2_LT.csv:1750,lwd_KUET1_LT.csv:2678 --tag _profil` interpoliert die
+Temperatur je Stunde linear zwischen Umhausen, Nassereither Alm und Kühtai Hochalter (LWD Tirol, wiski OGD).
+Ergebnisse in `summary_profil.json` / `daily_catchment_profil.csv`; die Karte `out/uid_840/karte.html` nutzt diese Variante.
+
+| Zeitraum | Wasser | Ø L/s | Einstrahlung Hang | absorbiert |
+|---|---|---|---|---|
+| 2026/27 Okt bis 9.12. | 4 090 m³ (davon 1 545 m³ Schmelze) | 0,68 | 555 MJ/m² | 19 000 GJ |
+| Frostphase ab 22.11. | 1 110 m³ | 0,72 | 85 MJ/m² | 1 620 GJ |
+| Sonnige Inversion 29.11.–8.12. | 940 m³ | 1,1 (Spitze 3,2 am 2.12.) | 58 MJ/m² = 2 760 GJ | 1 390 GJ |
+| 2025/26 Dez–Feb | 4 320 m³ | 0,56 | 568 MJ/m² | 15 900 GJ |
+
+Die Wand selbst (≈1400 m) blieb in der Inversion im Tagesmittel bei −0,6 bis −2 °C: Schmelzwasser vom besonnten Hang
+trifft auf eine kalte Wand, also genau die Lage, in der der Fall wächst. SNOWGRID (1 km) zeigt in dieser Zeit keine
+SWE-Abnahme, es löst den Südhang und die Inversion nicht auf. Die gemessene Globalstrahlung in Umhausen lag an den
+klaren Tagen bei etwa 85 % der theoretischen Klarhimmel-Strahlung auf die Horizontale, ist also brauchbar.
