@@ -581,7 +581,7 @@
           </div>
         </div>
         <div class="winters" id="winterBtns" aria-label="Highlight a past winter"></div>
-        <p class="season-note">Median over the same <span class="nRef">107</span> routes every day. Past winters come from the decadal model runs of the master thesis (station data, 2012/13–2025/26, modelled until the end of April); this winter from the daily IcePulse run. The model was slightly corrected after the thesis, so small differences between the two are possible.</p>
+        <p class="season-note">Median over the same <span class="nRef">107</span> routes every day. Past winters come from the decadal model runs of the master thesis (station data, 2012/13–2025/26, 1 October to 31 May); this winter from the daily IcePulse run. The model was slightly corrected after the thesis, so small differences between the two are possible.</p>
       </div>
     </section>
 
@@ -1159,8 +1159,8 @@
             : `<b>${diff > 0 ? "▲ " + diff : "▼ " + Math.abs(diff)} cm</b> ${diff > 0 ? "more" : "less"} than a typical winter on ${esc(dateTxt)}`;
         }
         const vals = past.map((p) => p.values[lastI]).filter((x) => x != null);
-        if (!vals.length) {   // past winters of the thesis end on 30 April
-          $("seasonRank").textContent = "Past winters were only modelled until the end of April.";
+        if (!vals.length) {
+          $("seasonRank").textContent = "No past winters to compare on this date.";
           return;
         }
         const rank = vals.filter((x) => x > v).length + 1;
