@@ -231,7 +231,7 @@
         <span class="bar bar-${r._cls}"></span>
         <div class="body">
           <div class="hd">
-            <div><a class="nm" href="${esc(r._detail)}">${esc(r._name)}</a><div class="mt">${metaLine(r)}</div></div>
+            <div><a class="nm" href="${esc(r._detail)}">${esc(r._name)}</a><div class="mt">${metaLine(r, IP.routeHit(r, state.q) ? "Route: " + IP.routeHit(r, state.q) : null)}</div></div>
             ${cmHtml(r._t)}
           </div>
           <div class="tags">${sunHtml(r)}${dist}<span class="photo" data-uid="${r.uid}"></span></div>

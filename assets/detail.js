@@ -75,7 +75,7 @@
 
   const merged = Array.isArray(D.merged_routes) ? D.merged_routes : [];
   const routesHtml = merged.length ? `<section class="card sec"><h2>Routes at this icefall</h2><ul class="routes">${
-    [{ uid: D.uid, name: D.name, difficulty: D.difficulty, topo_url: D.topo_url }].concat(merged).map((r) =>
+    [{ uid: D.uid, name: D.route_name || D.name, difficulty: D.difficulty, topo_url: D.topo_url }].concat(merged).map((r) =>
       `<li>${has(r.topo_url) ? `<a href="${esc(r.topo_url)}" target="_blank" rel="noopener">${esc(r.name || "UID " + r.uid)} ↗</a>` : esc(r.name || "UID " + r.uid)}${has(r.difficulty) ? ` <span class="rdiff">${esc(r.difficulty)}</span>` : ""}</li>`
     ).join("")}</ul></section>` : "";
 

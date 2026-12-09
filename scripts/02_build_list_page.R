@@ -425,6 +425,38 @@ if (!is.null(assign)) {
   out$elev_diff_m <- NA_real_
 }
 
+# Merged entries (scripts/merge_icefalls.py): old UID -> kept UID, with name + topo link
+MERGED_CSV <- file.path("data", "Koordinaten_Wasserfaelle", "merged_uids.csv")
+merged_df <- if (file.exists(MERGED_CSV)) {
+  readr::read_delim(MERGED_CSV, delim = ";", col_types = readr::cols(.default = "c"),
+                    show_col_types = FALSE, progress = FALSE)
+} else {
+  data.frame(old_uid = character(), new_uid = character(), old_name = character(),
+             old_difficulty = character(), old_topo_url = character())
+}
+merged_df$old_uid <- suppressWarnings(as.integer(merged_df$old_uid))
+merged_df$new_uid <- suppressWarnings(as.integer(merged_df$new_uid))
+
+# route_name = name of the route that kept the UID (shown in "Routes at this icefall").
+# route_names = all route names at this point, incl. merged ones, so the search finds them.
+out$route_name <- out$name
+merged_names <- merged_df[!is.na(merged_df$new_uid) & !is.na(merged_df$old_name) & nzchar(merged_df$old_name), , drop = FALSE]
+out$route_names <- vapply(seq_len(nrow(out)), function(i) {
+  nms <- c(out$route_name[i], merged_names$old_name[merged_names$new_uid == out$uid[i]])
+  nms <- unique(nms[!is.na(nms) & nzchar(nms)])
+  if (length(nms) > 1) paste(nms, collapse = " | ") else NA_character_
+}, character(1))
+
+# Display names for points with several routes (uid;display_name), e.g. 089 Hängende Gärten / Easy Afternoon
+DISPLAY_CSV <- file.path("data", "Koordinaten_Wasserfaelle", "display_names.csv")
+if (file.exists(DISPLAY_CSV)) {
+  disp <- readr::read_delim(DISPLAY_CSV, delim = ";", col_types = readr::cols(.default = "c"),
+                            show_col_types = FALSE, progress = FALSE)
+  disp <- disp[!is.na(disp$display_name) & nzchar(trimws(disp$display_name)), , drop = FALSE]
+  idx <- match(out$uid, parse_uid(disp$uid))
+  out$name <- ifelse(is.na(idx), out$name, trimws(disp$display_name[idx]))
+}
+
 if (!is.null(sun)) {
   out <- out %>% left_join(sun, by = "uid")
 } else {
@@ -708,17 +740,7 @@ dir.create(DETAIL_DIR, showWarnings = FALSE, recursive = TRUE)
 old_detail_pages <- list.files(DETAIL_DIR, pattern = "^uid_[0-9]+[.]html$", full.names = TRUE)
 if (length(old_detail_pages) > 0) unlink(old_detail_pages)
 
-# Merged entries (scripts/merge_icefalls.py): old UID -> kept UID, with name + topo link
-MERGED_CSV <- file.path("data", "Koordinaten_Wasserfaelle", "merged_uids.csv")
-merged_df <- if (file.exists(MERGED_CSV)) {
-  readr::read_delim(MERGED_CSV, delim = ";", col_types = readr::cols(.default = "c"),
-                    show_col_types = FALSE, progress = FALSE)
-} else {
-  data.frame(old_uid = character(), new_uid = character(), old_name = character(),
-             old_difficulty = character(), old_topo_url = character())
-}
-merged_df$old_uid <- suppressWarnings(as.integer(merged_df$old_uid))
-merged_df$new_uid <- suppressWarnings(as.integer(merged_df$new_uid))
+# merged_df (old UID -> kept UID) is read in step 5, before the JSON is written.
 
 # Wall geometry per route (analysis/icefall_structure + scripts/structure_fallback.R):
 # shown on the detail page so users see how the wall angle for the sun was found.
@@ -871,7 +893,7 @@ for (i in seq_len(nrow(out))) {
   )
   page_data <- list(
     uid = uid, uid_pad = uid_pad,
-    name = val("name"), difficulty = val("difficulty"),
+    name = val("name"), route_name = val("route_name"), difficulty = val("difficulty"),
     aspect = if (is.na(aspect_plain)) NULL else aspect_plain,
     aspect_cardinal = val("aspect_cardinal"),
     aspect_deg = if (is.finite(aspect_deg)) round(aspect_deg) else NULL,
