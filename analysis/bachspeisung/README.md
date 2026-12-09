@@ -10,13 +10,16 @@ Schmelzwasser-Rechnung (`analysis/schmelzwasser/`).
 
 | Klasse | Anzahl | Bedeutung |
 |---|---:|---|
-| sicher | 80 | GGN-Bach (Einzugsgebiet < 100 km²) ≤ 25 m |
-| wahrscheinlich | 41 | derselbe Bachtyp 25–75 m |
-| fluss_daneben | 24 | nur großes Gewässer (≥ 100 km²) ≤ 75 m, Talfluss |
-| nein | 276 | kein GGN-Gewässer in 75 m → Schmelzwasser |
-| ausserhalb_at | 148 | GGN deckt nur Österreich ab |
+| sicher | 109 | Bach ≤ 25 m |
+| wahrscheinlich | 55 | Bach 25–75 m |
+| fluss_daneben | 18 | nur großer Fluss (GGN ≥ 100 km² oder OSM river) ≤ 75 m |
+| nein | 239 | kein Gewässer in 75 m → Schmelzwasser |
+| ausserhalb_at | 148 | beide Netze nur für Österreich ausgewertet |
 
-**Bachgespeist: 121 von 421** Eisfällen in Österreich.
+„Bach“ = GGN-Gewässer der Klasse < 10 km² oder 10 km², oder OSM waterway=stream/drain/ditch.
+
+**Bachgespeist: 164 von 421** Eisfällen in Österreich (nur GGN: 121; OSM bringt 43 dazu,
+meist kleine namenlose Gerinne).
 Ergebnis je Eisfall: `bachspeisung.csv`. Karte: `karte/index.html`.
 
 ## Daten
@@ -26,7 +29,9 @@ Ergebnis je Eisfall: `bachspeisung.csv`. Karte: `karte/index.html`.
   Die v19-„nicht WRG-Gewässer“ (Runsen, Tiefenlinien) liegen bei keinem Eisfall näher als 100 m.
 - Flussgebietseinheiten Österreich (BMLUK) als Landesgrenze:
   <https://docs.umweltbundesamt.at/s/EMFH3Acz6dqgKn9>.
-- OpenStreetMap (waterway=stream) wäre feiner, Overpass war beim Lauf aber gesperrt bzw. überlastet.
+- OpenStreetMap, Geofabrik-Auszug Österreich vom 2026-12-08 (austria-261208-free.shp.zip),
+  Layer gis_osm_waterways_free_1, © OpenStreetMap-Mitwirkende, ODbL. Feiner als das GGN.
+- Die Landes-Gewässernetze (z. B. tiris Fliessgewaesser) sind das gleiche GGN v19, nicht feiner.
 
 ## Ablauf
 
@@ -34,13 +39,15 @@ Ergebnis je Eisfall: `bachspeisung.csv`. Karte: `karte/index.html`.
 2. `00_ggn_im_browser.js` im Browser auf docs.umweltbundesamt.at ausführen
    (der Server ist aus dem Cloud-Container nicht erreichbar). Liefert
    `daten/ggn_v19_nahbereich_roh.json` und `daten/uids_ausserhalb_at.txt`.
-3. `python 02_auswerten.py` → `bachspeisung.csv`, `gewaesser_nahbereich.geojson`.
-4. `python 03_karte_daten.py` → Daten für `karte/`.
+3. `00b_osm_im_browser.js` im Browser auf download.geofabrik.de → `daten/osm_nahbereich_roh.json`.
+4. `python 02_auswerten.py` → `bachspeisung.csv`, `gewaesser_nahbereich.geojson`.
+5. `python 03_karte_daten.py` → Daten für `karte/`.
 
 ## Grenzen
 
 - Topo-Koordinaten liegen meist am Wandfuß und sind einige 10 m ungenau.
 - Ein Bach neben der Wand ist nicht automatisch der Speiser (z. B. UID 840, Koordinate am
   Stuibenbach). Solche Fälle stehen in `daten/manuelle_korrekturen.csv`.
-- Sehr kleine Rinnsale fehlen im GGN; solche Eisfälle landen bei „nein“.
+- Was in keinem Netz eingezeichnet ist (Sickerwasser, sehr kurze Rinnen), landet bei „nein“.
+  Noch feiner ginge es nur über Fließwege aus dem DGM (Abflussakkumulation).
 - Ob ein Bach im Winter Wasser führt, steht nicht im GGN.
