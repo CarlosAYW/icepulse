@@ -49,6 +49,11 @@ DIR_SUN       <- "data/suntime"
 PATH_WINDLUT  <- "data/Wind/wind_vulnerability_5deg.csv"
 PATH_STRUCTURE <- "data/derived/icefall_structure/icefall_structure_analysis.csv"
 PATH_CAP <- "data/CAP/icefall_station_cap.csv"
+# Cold-air pool potential v2 from the terrain at each point (icefall and
+# station), see analysis/cold_air_pooling/06_cap_terrain_v2.py. Preferred over
+# the old pair table; drives both the CAP temperature correction and the
+# cold-retention factor, so both come from one site property.
+PATH_CAP_V2 <- "data/CAP/cap_terrain_v2.csv"
 PATH_INV_DIR <- "data/_cache_inversion"
 PATH_INV_RDS <- file.path(PATH_INV_DIR, sprintf("inversion_%s.rds", format(END_DATE, "%Y%m%d")))
 PATH_ELEV_DEM <- "data/DEM/DEM_Tirol_INCAgrid_1km_epsg4326.tif"
@@ -563,6 +568,30 @@ cap_icefall_uid <- cap_num(cap_uid, "icefall_cap_potential")
 cap_station_uid <- cap_num(cap_uid, "station_cap_potential")
 cap_delta_uid <- cap_num(cap_uid, "cap_delta", 0)
 cap_pair_confidence_uid <- cap_num(cap_uid, "cap_pair_confidence", 0)
+cap_v2_all <- if (file.exists(PATH_CAP_V2)) {
+  readr::read_csv(
+    PATH_CAP_V2, show_col_types = FALSE, progress = FALSE,
+    col_types = readr::cols(.default = readr::col_character())
+  )
+} else {
+  tibble(entity_type = character(), entity_id = character(), cap_v2 = character())
+}
+cap_v2_get <- function(type, id) {
+  hit <- cap_v2_all %>% filter(entity_type == type, entity_id == as.character(id)) %>% slice(1)
+  if (nrow(hit) == 1) to_num(hit$cap_v2) else NA_real_
+}
+cap_v2_icefall_uid <- cap_v2_get("icefall", UID_TEST)
+cap_v2_station_uid <- cap_v2_get("station", row_uid$station_id)
+CAP_V2_CONFIDENCE <- 0.9  # Copernicus GLO-30 (30 m) instead of a 5-m DEM
+if (is.finite(cap_v2_icefall_uid) && is.finite(cap_v2_station_uid)) {
+  cap_icefall_uid <- cap_v2_icefall_uid
+  cap_station_uid <- cap_v2_station_uid
+  cap_delta_uid <- cap_v2_icefall_uid - cap_v2_station_uid
+  cap_pair_confidence_uid <- CAP_V2_CONFIDENCE
+} else {
+  message("CAP v2 missing for UID ", UID_TEST, " / station ", row_uid$station_id,
+          " (run analysis/cold_air_pooling/06_cap_terrain_v2.py); using cap_dem_v1 pair table.")
+}
 cap_delta_uid <- ifelse(is.finite(cap_delta_uid), pmax(-1, pmin(1, cap_delta_uid)), 0)
 cap_pair_confidence_uid <- ifelse(is.finite(cap_pair_confidence_uid), clamp01(cap_pair_confidence_uid), 0)
 
@@ -1060,10 +1089,13 @@ wx <- wx %>%
 
 surface_mm <- numeric(nrow(wx))
 core_mm <- numeric(nrow(wx))
-retention_dz_fac_uid <- clamp01((abs(dz_m) - 150) / 300)
-retention_barrier_fac_uid <- clamp01((path_barrier_m_uid - 80) / 160)
-retention_topo_fac_uid <- clamp01((0.16 - topo_pos_diff_uid) / 0.10)
-retention_fac_uid <- retention_dz_fac_uid * retention_barrier_fac_uid * retention_topo_fac_uid
+# Cold retention ("Kältefalle") = the icefall's own cold-air pool potential
+# (cap_terrain_v2): high only where the route sits low in a sheltered valley
+# whose floor collects cold air, or in a deeply incised gully. The former rule
+# (height difference, ridge on the straight line and similar slope position
+# relative to the weather station) described the station pair, not the site,
+# and gave e.g. UID 220 the full value but its neighbour UID 839 none.
+retention_fac_uid <- if (is.finite(cap_v2_icefall_uid)) clamp01(cap_v2_icefall_uid) else 0
 exposure_barrier_fac_uid <- 1 - clamp01((path_barrier_m_uid - 40) / 120)
 exposure_topo_fac_uid <- clamp01((topo_pos_diff_uid - 0.18) / 0.12)
 exposure_fac_uid <- exposure_barrier_fac_uid * exposure_topo_fac_uid
