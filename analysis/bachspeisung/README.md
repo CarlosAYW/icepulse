@@ -20,7 +20,9 @@ Schmelzwasser-Rechnung (`analysis/schmelzwasser/`).
 
 **Bachgespeist: 164 von 421** Eisfällen in Österreich (nur GGN: 121; OSM bringt 43 dazu,
 meist kleine namenlose Gerinne).
-Ergebnis je Eisfall: `bachspeisung.csv`. Karte: `karte/index.html`.
+Ergebnis je Eisfall: `bachspeisung.csv`. Karte: `karte/index.html` (Artifact, ohne Hintergrund) und
+`karte/karte_mit_hintergrund.html` (eine Datei, lokal im Browser öffnen: Orthofoto, Topo,
+Gelände, Schummerung von basemap.at und OpenTopoMap; erzeugt mit `04_karte_lokal.py`).
 
 ## Daten
 
