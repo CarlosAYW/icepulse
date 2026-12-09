@@ -1,0 +1,29 @@
+{
+  "300 m²": {
+    "wasser_angebot_m3": 1114,
+    "gefrierkapazitaet_m3": 115,
+    "gefroren_m3": 50,
+    "anteil_gefroren": 0.045,
+    "eis_ende_m3": 33,
+    "eis_dicke_cm": 11.1,
+    "eis_dicke_ohne_wasserlimit_cm": 33.2
+  },
+  "750 m²": {
+    "wasser_angebot_m3": 1114,
+    "gefrierkapazitaet_m3": 286,
+    "gefroren_m3": 113,
+    "anteil_gefroren": 0.101,
+    "eis_ende_m3": 71,
+    "eis_dicke_cm": 9.4,
+    "eis_dicke_ohne_wasserlimit_cm": 33.2
+  },
+  "1500 m²": {
+    "wasser_angebot_m3": 1114,
+    "gefrierkapazitaet_m3": 573,
+    "gefroren_m3": 207,
+    "anteil_gefroren": 0.186,
+    "eis_ende_m3": 121,
+    "eis_dicke_cm": 8.0,
+    "eis_dicke_ohne_wasserlimit_cm": 33.2
+  }
+}

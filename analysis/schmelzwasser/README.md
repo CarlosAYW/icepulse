@@ -85,3 +85,21 @@ Die Wand selbst (≈1400 m) blieb in der Inversion im Tagesmittel bei −0,6 bis
 trifft auf eine kalte Wand, also genau die Lage, in der der Fall wächst. SNOWGRID (1 km) zeigt in dieser Zeit keine
 SWE-Abnahme, es löst den Südhang und die Inversion nicht auf. Die gemessene Globalstrahlung in Umhausen lag an den
 klaren Tagen bei etwa 85 % der theoretischen Klarhimmel-Strahlung auf die Horizontale, ist also brauchbar.
+
+### Nachtrag 2026-12-09: Wie viel davon wird Eis? (`04_eisaufbau.py`)
+
+Tagesbilanz an der Wand (1405 m, Temperatur aus dem Höhenprofil) mit den Koeffizienten des IcePulse-Modells
+(0,50 mm Eis je Kältegradstunde, 0,60 mm Abschmelzen je Wärmegradstunde, ohne Wind-/Trockenheitsfaktor und ohne
+Strahlungsschmelze an der Wand). Gefroren wird je Tag höchstens das angebotene Wasser.
+
+22.11.–9.12.2026, Wasserangebot 1 114 m³:
+
+| angenommene Eisfläche | gefroren | Anteil | Eis am 9.12. | Dicke |
+|---|---|---|---|---|
+| 300 m² | 50 m³ Wasser | 4 % | 33 m³ | 11 cm |
+| 750 m² | 113 m³ | 10 % | 71 m³ | 9 cm |
+| 1 500 m² | 207 m³ | 19 % | 121 m³ | 8 cm |
+
+Ohne Wasserlimit (Annahme der Webseite: Wasser immer da) wären es 33 cm. In den Inversionstagen war viel Wasser da,
+aber es war an der Wand nur knapp unter 0 °C, also gefriert nur ein kleiner Teil. In den kalten Tagen 26.–28.11.
+hätte die Wand viel gefrieren können, aber da kam kein Wasser.
