@@ -1,570 +1,570 @@
-uid;name;latitude;longitude;elevation_m;klasse;bachgespeist;abstand_bach_m;bach;bach_quelle;abstand_ggn_m;ggn_gewaesser;ggn_kategorie;abstand_osm_bach_m;notiz
-1;Mannerschnitte;47.18785309;10.91448647;967.0;nein;False;374.9;Holderbach;OSM;376.5;Holderbach;< 10 km² Gewässer;374.9;
-2;Baselayer;47.18157945;10.92174323;1357.0;nein;False;411.2;Acherbach;OSM;418.2;Acherbach;< 10 km² Gewässer;411.2;
-3;Zapfenstreich;47.1814644;10.90196581;983.0;nein;False;180.1;Habicher Seebach;GGN;180.1;Habicher Seebach;< 10 km² Gewässer;180.6;
-6;Kalte Dusche;47.17457496;10.91958106;1206.0;nein;False;259.9;Braunrinne;GGN;259.9;Braunrinne;< 10 km² Gewässer;292.3;
-9;Golden Shower;47.15611614;10.9050394;1107.0;nein;False;179.5;Klammbach;OSM;180.2;Klammbach;< 10 km² Gewässer;179.5;
-10;Reichalm Fall;47.16324699;10.94194281;1614.0;nein;False;90.2;Bach2;GGN;90.2;Bach2;< 10 km² Gewässer;122.5;
-11;Dripping Elegance;47.12597744;10.90943499;1773.0;nein;False;1262.1;Fundusbach;OSM;1022.0;Ötztaler Ache;500 km² Gewässer;1262.1;
-12;Nachtfalter;47.10893708;10.95374477;1255.0;nein;False;280.5;Espaner Bach;OSM;257.4;Ötztaler Ache;500 km² Gewässer;280.5;
-13;Spongebob;47.10119125;10.96701683;1746.0;wahrscheinlich;True;53.9;Auerbach;OSM;54.0;Auerbach;< 10 km² Gewässer;53.9;
-15;Triple Direkt;47.0869413;10.94041113;1280.0;nein;False;234.1;Dunkelrinne;OSM;234.9;Dunkelrinne;< 10 km² Gewässer;234.1;
-16;Guillotine;47.08371193;10.944314;1196.0;wahrscheinlich;True;41.3;Lehnbach;OSM;41.6;Lehnbach;< 10 km² Gewässer;41.3;
-17;Mixed Klettergarten Liftspur;47.08286448;10.96371174;1193.0;nein;False;304.4;namenloser Bach;OSM;372.9;k.A.;< 10 km² Gewässer;304.4;
-18;Esso Mixed;47.07002952;10.97153602;1205.0;nein;False;139.0;Fuchsrinne;OSM;139.7;Fuchsrinne;< 10 km² Gewässer;139.0;
-20;Burgsteiner Mixed;47.06117835;10.96930442;1340.0;nein;False;212.7;Klammlasbach;GGN;212.7;Klammlasbach;10 km² Gewässer;424.4;
-21;Mixed Klettergebiet;47.05883952;10.96612868;1280.0;wahrscheinlich;True;33.8;Klammlasbach;GGN;33.8;Klammlasbach;10 km² Gewässer;72.1;
-25;Via Ali;47.06047859;10.94324338;2009.0;wahrscheinlich;True;47.4;Innerer Astlehnbach;OSM;47.7;Innerer Astlehnbach;< 10 km² Gewässer;47.4;
-26;Lucky Strike;47.01162268;10.96634326;1773.0;wahrscheinlich;True;46.1;Pollesbach;GGN;46.1;Pollesbach;10 km² Gewässer;46.6;
-27;Fritz Phantom;47.00661867;10.9737247;2487.0;nein;False;642.1;Winkelbach;OSM;644.4;Winkelbach;< 10 km² Gewässer;642.1;
-28;Waldesruh Ralley - Bichlfall;47.02797391;10.99501338;1285.0;sicher;True;7.3;Bichlbach;GGN;7.3;Bichlbach;< 10 km² Gewässer;8.0;
-29;Taufenbachfall (ohne Vorhang);47.02183284;10.99564764;1240.0;nein;False;546.2;Pollesbach;OSM;188.3;Ötztaler Ache;500 km² Gewässer;546.2;
-32;Rätselburg;47.0081575;10.99938127;1502.0;nein;False;176.4;Winkelbach;OSM;177.0;Winkelbach;< 10 km² Gewässer;176.4;
-34;Namenlos;46.97334271;11.01845886;1698.0;nein;False;445.9;Rauhlehnbach;OSM;447.6;Rauhlehnbach;< 10 km² Gewässer;445.9;
-35;Hohe Brücke;46.90466547;10.96714096;1698.0;wahrscheinlich;True;63.6;namenloser Bach;OSM;35.8;Ötztaler Ache;500 km² Gewässer;63.6;
-36;Testgolla;47.09844413;10.95780488;1205.0;wahrscheinlich;True;30.0;Auerbach;OSM;45.5;Auerbach;< 10 km² Gewässer;30.0;
-37;Klettergarten Oberried - Eispark;47.07646018;10.94993127;1173.0;wahrscheinlich;True;51.4;Unterrieder Bach;OSM;51.6;Unterrieder Bach;10 km² Gewässer;51.4;
-38;Zwieselsteinfälle;46.94276424;11.0333006;1713.0;nein;False;142.2;Brunnenkogelbach;GGN;142.2;Brunnenkogelbach;< 10 km² Gewässer;216.7;
-39;Kühlenkar Wasserfall;47.05703252;11.05611148;2130.0;nein;False;470.0;Fischbach;OSM;472.0;Fischbach;10 km² Gewässer;470.0;
-40;Bachfalle;47.08530919;11.05938377;2323.0;wahrscheinlich;True;56.4;Winnebach;GGN;56.4;Winnebach;10 km² Gewässer;56.5;
-41;Wütenbach/Kaisers;46.98954212;11.0200582;1506.0;wahrscheinlich;True;52.0;Wütenbach;OSM;52.1;Wütenbach;< 10 km² Gewässer;52.0;
-45;Herbstgold;46.9564;10.96579;2235.0;nein;False;180.0;Rettenbach;OSM;180.6;Rettenbach;10 km² Gewässer;180.0;
-46;Forsttechnik;47.01761;10.99537;1286.0;nein;False;473.2;Aschbach;OSM;79.6;Ötztaler Ache;500 km² Gewässer;473.2;
-48;Venter Eisfall;46.8562;10.912953;1926.0;wahrscheinlich;True;38.0;Niedertalbach;GGN;38.0;Niedertalbach;10 km² Gewässer;620.8;
-49;24 hours of freedom - Sagwand;47.028754;11.628868;2450.0;nein;False;786.0;Alpeiner Bach;OSM;789.2;Alpeinerbach;10 km² Gewässer;786.0;
-50;3. Zwerg;47.01676544;11.1960125;1485.0;fluss_daneben;False;272.0;namenloser Bach;OSM;60.3;Ruetz;100 km² Gewässer;272.0;
-52;Adieu Konni - Geierkopf-Nordwand;47.522008;10.8802915;1629.0;nein;False;468.6;namenloser Bach;OSM;1291.5;;;468.6;
-53;Amore Fragile;46.9288;10.495;1187.0;sicher;True;15.9;Kirchtalbach;OSM;16.6;Kirchtalbach;< 10 km² Gewässer;15.9;
-54;Amphitrite;47.014;11.5028;1435.0;nein;False;238.5;Sill;OSM;233.5;Sill;500 km² Gewässer;238.5;
-55;Aria 51 - Laserz Nordwand;46.776166;12.81022;1884.0;nein;False;504.0;Dorfbach - Lavant, Auerlingbach;OSM;505.5;;;504.0;
-56;Art of Freedom - Serles;47.1305388;11.3843588;1918.0;nein;False;1049.3;Griesbach;OSM;1196.8;;;1049.3;
-57;Asylzapfen in St. Gertraudi;47.4039;11.8442;697.0;nein;False;709.2;Holzriese;OSM;558.6;Ziller;1000 km² Gewässer;709.2;
-58;Auf alten Spuren;47.0794;11.6799;2445.0;nein;False;197.6;Kleiner Kunerbach;OSM;198.2;Kleiner Kunerbach;< 10 km² Gewässer;197.6;
-59;Aufnahmeprüfung - Tauerntal;47.083;12.5253;1398.0;nein;False;174.0;Stallkogelgräben;OSM;169.0;Tauernbach;100 km² Gewässer;174.0;
-61;Badlands - Sagwandspitze;47.03044;11.61888;2513.0;nein;False;568.1;Alpeiner Bach;OSM;570.2;Alpeinerbach;10 km² Gewässer;568.1;
-63;Bananenecke - Großglockner;47.070089;12.69519;3219.0;nein;False;1331.9;Ködnitzbach;GGN;1331.9;Ködnitzbach;10 km² Gewässer;1492.0;
-64;Bayerisch Schottische Wintergames - Westlicher Geierkopf;47.518127;10.863208;1769.0;nein;False;621.2;Teufelstal;OSM;1548.6;;;621.2;
-65;Beilfall Beilfälle - Fernautal;47.0015136;11.1491723;2111.0;nein;False;219.0;Fernaubach;GGN;219.0;Fernaubach;10 km² Gewässer;219.1;
-66;Berufsschule - Treffauer;47.55863386;12.28288876;1796.0;nein;False;551.0;namenloser Bach;OSM;1055.6;;;551.0;
-68;Besinnungsweg;47.0718;11.3267;1586.0;sicher;True;20.8;Pinnisbach;GGN;20.8;Pinnisbach;10 km² Gewässer;21.0;
-69;Bichelerstal Eisfall;47.078;11.2775;1341.0;sicher;True;7.8;Steinbichelersbach;GGN;7.8;Steinbichelersbach;< 10 km² Gewässer;7.9;
-70;Bierfahrerbeifahrer - Kuhkopf;47.4413578;11.4543422;1313.0;nein;False;235.5;Torbach;GGN;235.5;Torbach;< 10 km² Gewässer;415.6;
-71;Big Brother is watching you - Freiwandspitze;47.037022;12.686294;2275.0;nein;False;236.2;Ködnitzbach;OSM;236.7;Ködnitzbach;10 km² Gewässer;236.2;
-72;Black Denim - Ochsengarten;47.22065;10.89899;1278.0;nein;False;133.1;Nederbach;OSM;133.6;Stuibenbach;10 km² Gewässer;133.1;
-73;Boandlkramer;47.364;12.2751;1713.0;nein;False;198.5;Steichergraben;OSM;199.1;Steichergraben;< 10 km² Gewässer;198.5;
-74;Bruad Henn;47.47237279;12.07189322;762.0;nein;False;249.8;Wörgler Bach;GGN;249.8;Wörgler Bach;10 km² Gewässer;259.0;
-75;CapiTalismuskritik - Burgschrofen Kraspestal;47.191304;11.064919;1999.0;wahrscheinlich;True;54.2;Kraspesbach r.;GGN;54.2;Kraspesbach r.;10 km² Gewässer;56.5;
-76;Catwalk - Hohe Warte;47.035614;11.612;2084.0;nein;False;406.7;Alpeiner Bach;OSM;408.2;Alpeinerbach;10 km² Gewässer;406.7;
-77;Clean isch tot;47.5182;10.6226;2053.0;nein;False;140.9;namenloser Bach;OSM;1340.3;;;140.9;
-78;Daily Dose of Luck - Pinnistal;47.07649;11.347103;2157.0;nein;False;944.8;Nennesbach;OSM;946.7;;;944.8;
-79;Das 3. Leben - Großglockner;47.0717;12.6921;3338.0;nein;False;1427.0;Ködnitzbach;GGN;1427.0;Ködnitzbach;10 km² Gewässer;1488.1;
-80;Das fünfte Element;47.3727;11.3587;1199.0;nein;False;484.0;Breitgrieskarbach;OSM;482.2;Isar;4000 km² Gewässer;484.0;
-81;Das letzte Einhorn;47.09244868;10.81863642;1583.0;nein;False;355.3;Hairlachbach;OSM;344.2;Pitze;100 km² Gewässer;355.3;
-84;Der weiße Hai - Innergschlöß;47.1276686;12.4607334;1759.0;nein;False;172.4;Gschlössbach;GGN;172.4;Gschlössbach;10 km² Gewässer;426.2;
-85;Die Kohlebagger von Lützerath - Maningkogel;47.19245827;10.96333822;2571.0;nein;False;208.9;namenloser Bach;OSM;1107.7;;;208.9;
-86;Die Linken Zwerge;47.0163;11.199;1583.0;wahrscheinlich;True;44.8;Pfniggenbachl;GGN;44.8;Pfniggenbachl;< 10 km² Gewässer;70.9;
-87;Die Uralte;47.45578459;11.98940992;576.0;sicher;True;23.5;Wildschönauer Ache;GGN;23.5;Wildschönauer Ache;10 km² Gewässer;31.9;
-89;Domenicus;47.1147;11.1405;1865.0;wahrscheinlich;True;57.9;namenloser Bach;OSM;62.9;Großer Horntalbach;< 10 km² Gewässer;57.9;
-92;Drecksau - Defreggental;46.9177334;12.4287316;1319.0;nein;False;248.0;Gsaritzer Almbach;OSM;249.2;Gsaritzer Almbach;< 10 km² Gewässer;248.0;
-95;Eibergfall;47.54338492;12.18181293;742.0;nein;False;297.8;Steinerne Stiegenbach;OSM;299.4;Steinerne Stiegenbach;< 10 km² Gewässer;297.8;
-96;Eintagsfliege;47.10936;10.80075;1379.0;nein;False;453.2;Grünbach;OSM;306.9;Pitze;100 km² Gewässer;453.2;
-97;Eisarena Brunnalm;46.885;12.3509;2042.0;wahrscheinlich;True;33.6;namenloser Bach;OSM;269.3;Bruggeralmbach;10 km² Gewässer;33.6;
-98;Eisarena Umbaltal - Sektor Flying Dutchman;47.011;12.2867;1740.0;nein;False;250.9;Zopatnitzenbach;OSM;115.8;Isel;1000 km² Gewässer;250.9;
-102;Eiswelt Taschachschlucht Pitztal;46.9576729;10.869486;1712.0;sicher;True;1.0;Taschachbach;GGN;1.0;Taschachbach;10 km² Gewässer;1.2;
-103;Eremit - Amphitheater Pinnisalm;47.070523;11.327456;1710.0;nein;False;163.0;Pinnisbach;GGN;163.0;Pinnisbach;10 km² Gewässer;163.0;
-105;Fear Control - Schwarze Wand;46.9966175;11.3679942;1921.0;nein;False;1440.9;Kogbach - Rio Covolo;OSM;1347.2;;;1440.9;
-106;Fear of the dark - Zwölferkogel Nordwand;47.192544;11.002741;2357.0;nein;False;498.5;Längentalbach;OSM;500.4;Längentalbach;< 10 km² Gewässer;498.5;
-109;First Base;47.1253;12.0079;1354.0;nein;False;387.8;namenloser Bach;OSM;175.1;Ziller;1000 km² Gewässer;387.8;
-111;Friends of moss - Zwölferkogel Nordwand;47.192898;11.009772;2614.0;nein;False;876.6;Längentalbach;GGN;876.6;Längentalbach;< 10 km² Gewässer;912.8;
-112;Frosnitzfall;47.04673;12.49409;1361.0;sicher;True;7.0;namenloser Bach;OSM;12.5;Fritschnitzbach;< 10 km² Gewässer;7.0;
-114;Gaia - Seebenwände;47.3745;10.9419;1443.0;wahrscheinlich;True;32.4;Seebenbach;GGN;32.4;Seebenbach;< 10 km² Gewässer;32.6;
-115;Gaisalmfall - Achensee;47.4779;11.7008;975.0;nein;False;239.5;Gaisalmgraben;OSM;601.2;;;239.5;
-116;Gamsleichfall;47.2226;10.9883;1864.0;nein;False;164.0;Nederbach;OSM;164.7;Stuibenbach;10 km² Gewässer;164.0;
-117;Ganot Nordwandrinne;46.962523;12.707483;2504.0;nein;False;558.1;namenloser Bach;OSM;1097.9;;;558.1;
-118;Gelber Fluss - Kaunertal;46.9684276;10.7435852;1694.0;nein;False;349.2;Rostizbach;OSM;324.3;Fagge;100 km² Gewässer;349.2;
-119;Gernkopf Eisfälle;47.59382102;12.47591972;684.0;wahrscheinlich;True;30.4;namenloser Bach;OSM;159.5;Großache, Tiroler Achen;1000 km² Gewässer;30.4;
-120;Gorillas im Nebel - Patsch Süd;46.9235225;12.2490558;1959.0;nein;False;116.5;Himmelgräben;OSM;116.7;Himmelgräben;< 10 km² Gewässer;116.5;
-121;Grawa Eisfall Stubaital;47.013238;11.189137;1515.0;sicher;True;2.9;Sulzenaubach;OSM;5.6;Sulzenaubach;10 km² Gewässer;2.9;
-126;Grünkar Eisfall;47.1045;11.9963;1572.0;nein;False;159.8;Sunderbach;GGN;159.8;Sunderbach;10 km² Gewässer;451.7;
-127;Gruß in den Himmel - Schwarze Wand Nordostwand;47.104918;12.372436;3213.0;nein;False;1087.1;namenloser Bach;OSM;2956.9;Gschlössbach;10 km² Gewässer;1087.1;
-132;Hallensteinfall;47.0527;11.4858;1143.0;fluss_daneben;False;387.1;Grabentalbach;OSM;8.7;Sill;500 km² Gewässer;387.1;
-133;Harvest & Phreak;47.1125211;10.80486059;1215.0;fluss_daneben;False;155.4;Grünbach;OSM;25.1;Pitze;100 km² Gewässer;155.4;
-141;Hohe Kirche Nordverschneidung;47.034775;11.609877;2206.0;nein;False;584.0;Alpeiner Bach;OSM;585.9;Alpeinerbach;10 km² Gewässer;584.0;
-143;Homozack;47.083;12.5253;1398.0;nein;False;174.0;Stallkogelgräben;OSM;169.0;Tauernbach;100 km² Gewässer;174.0;
-145;Ice patrol - Stinkerfälle;47.451874;10.899612;1329.0;wahrscheinlich;True;74.0;Weißnehnbach;OSM;624.3;;;74.0;
-148;Institutionalized 2023 - Axamer Lizum;47.1824321;11.2931482;1962.0;nein;False;155.4;namenloser Bach;OSM;160.3;Grubenbach;< 10 km² Gewässer;155.4;
-150;King Kong;47.1189;10.4713;1147.0;nein;False;570.1;Geigerbach;OSM;277.1;Rosanna;100 km² Gewässer;570.1;
-151;Kitzmörderfall;47.09875929;10.8103323;1569.0;sicher;True;2.9;namenloser Bach;OSM;104.6;Karbach;< 10 km² Gewässer;2.9;
-154;Kraftwerksfall;47.10711385;11.13799095;1957.0;sicher;True;4.6;Unterer Lüsener Bach;OSM;23.0;Unterer Lisenser Bach;< 10 km² Gewässer;4.6;
-156;Kühtaibacherl - Eisfall;47.2213;10.9276;1524.0;nein;False;323.7;Nederbach;OSM;324.4;Stuibenbach;10 km² Gewässer;323.7;
-158;Last Exit 4146 - Muttenkopf;47.01886327;11.36547232;2237.0;nein;False;;;;1238.3;;;;
-159;Lasur d`amour - Pinnistal;47.0705;11.3271;1681.0;nein;False;140.0;Pinnisbach;OSM;140.2;Pinnisbach;10 km² Gewässer;140.0;
-160;Lavantner Kolmfall;46.778059;12.847744;1522.0;nein;False;113.1;Tiefenbach;OSM;113.5;Tiefenbach;< 10 km² Gewässer;113.1;
-161;Lawinenexpress - Pitztal;47.023063;10.861877;1590.0;nein;False;224.1;Hirschpillbach;OSM;229.7;Hirschpillbach;< 10 km² Gewässer;224.1;
-163;Linker Köpflalmfall;47.1368;11.9943;1192.0;sicher;True;5.4;Hechenbergbach;GGN;5.4;Hechenbergbach;< 10 km² Gewässer;5.5;
-164;Linker Kraftwerksfall;47.1078733;11.13876343;2032.0;wahrscheinlich;True;34.6;namenloser Bach;OSM;125.8;Unterer Lisenser Bach;< 10 km² Gewässer;34.6;
-165;Linker Westwandfall - Kleiner Magner;47.11124;12.03935;1801.0;nein;False;101.0;namenloser Bach;OSM;306.7;Hundskehlbach;10 km² Gewässer;101.0;
-166;Linker Zwingenfall;47.1045;11.1364;2053.0;fluss_daneben;False;172.0;Unterer Lüsener Bach;OSM;172.6;Unterer Lisenser Bach;< 10 km² Gewässer;172.0;
-167;Little Joys For Bigger Happiness;47.04916;11.65013;3047.0;nein;False;977.8;namenloser Bach;OSM;1312.6;;;977.8;
-168;Lost in Pollywood - Ralfkopf;46.961264;12.711184;2514.0;nein;False;715.7;namenloser Bach;OSM;1249.3;;;715.7;
-169;Lüsener Fernerkogel Nordwand;47.1002;11.1135;2846.0;nein;False;979.9;Längentaler Bach;OSM;982.8;Längentaler Bach;10 km² Gewässer;979.9;
-170;Luibisbodenfall - Eisprinzessinen Pitztal;47.048409;10.864032;1438.0;sicher;True;19.8;Stillebach;GGN;19.8;Stillebach;< 10 km² Gewässer;19.8;
-171;Mac Mapi - Krinnenspitze;47.47563613;10.58586359;1808.0;nein;False;754.9;Weißenbach;OSM;1267.7;;;754.9;
-173;Männer mit Moral - Pinnisalm;47.07412;11.33196;1663.0;nein;False;231.9;Pinnisbach;OSM;232.5;Pinnisbach;10 km² Gewässer;231.9;
-174;Marchlehnfall;46.97691444;10.87543488;1851.0;sicher;True;4.0;Marchlehnbach;GGN;4.0;Marchlehnbach;< 10 km² Gewässer;4.2;
-175;Mariafall - Achensee;47.4558;11.698;1067.0;sicher;True;0.2;namenloser Bach;OSM;847.1;;;0.2;
-176;Mc Drive Eisfall;47.3781;11.8305;727.0;nein;False;472.3;Öxlbach;OSM;474.3;Öxlbach;10 km² Gewässer;472.3;
-177;Mitterndorfer Eisfall Kufstein;47.5765;12.1801;606.0;sicher;True;7.7;Mitterndorfer Bach;OSM;9.0;Kreuzbach;< 10 km² Gewässer;7.7;
-178;Moonwalk - Hohe Warte;47.0362;11.616;1970.0;nein;False;207.7;Alpeiner Bach;OSM;208.0;Alpeinerbach;10 km² Gewässer;207.7;
-181;Nameless - Neurur;47.0260029;10.8609432;1637.0;nein;False;417.2;namenloser Bach;OSM;417.6;Innerer Pirchelbach;< 10 km² Gewässer;417.2;
-182;Irzweg - Irzwände;47.2322424;11.0146259;2530.0;nein;False;555.8;Nederbach;OSM;558.6;Stuibenbach;10 km² Gewässer;555.8;
-183;Notwegfall;46.93893885;10.8984375;2160.0;nein;False;273.5;Pitze;OSM;273.8;Pitze;100 km² Gewässer;273.5;
-184;Oberer Grawa Eisfall Stubaital;47.010992;11.186804;1621.0;nein;False;280.3;Sulzenaubach;OSM;280.9;Sulzenaubach;10 km² Gewässer;280.3;
-185;Obstanser Wasserfall - Obstanser Eisfall;46.6981105;12.4920904;1611.0;sicher;True;9.7;Zubringer;GGN;9.7;Zubringer;< 10 km² Gewässer;27.7;
-186;Eispark Osttirol;47.1262;12.4787;1540.0;fluss_daneben;False;128.6;Tauernbach;OSM;35.5;Tauernbach;100 km² Gewässer;128.6;
-189;Pechtl Arena & Zapfen;47.61082877;12.46471882;684.0;nein;False;165.8;namenloser Bach;OSM;166.2;Entwässerungsgerinne;< 10 km² Gewässer;165.8;
-190;Pechtl Gully - Erpfendorf;47.61173312;12.46364594;669.0;nein;False;203.9;namenloser Bach;OSM;204.5;Entwässerungsgerinne;< 10 km² Gewässer;203.9;
-191;Pendling Eisfall;47.5695;12.1116;1292.0;nein;False;150.5;namenloser Bach;OSM;809.0;;;150.5;
-193;Pick`n Weed - Maningkogl Nordwand;47.1929;10.9606;2580.0;nein;False;356.5;namenloser Bach;OSM;1311.9;;;356.5;
-194;Pinzgeralm Eisfall;47.6431;12.4469;641.0;wahrscheinlich;True;61.0;namenloser Bach;OSM;227.3;Großache, Tiroler Achen;1000 km² Gewässer;61.0;
-196;Gallyer - Pitztaler Eisrinne;46.98364866;10.8772587;1929.0;sicher;True;11.0;Reiselebach;OSM;11.6;Reiselebach;< 10 km² Gewässer;11.0;
-197;Plan B, Zwölferkogel Nordwand;47.1925;11.008;2571.0;nein;False;790.9;Längentalbach;GGN;790.9;Längentalbach;< 10 km² Gewässer;815.1;
-198;Plattkogel Eisfall;47.17873858;10.99179983;2348.0;nein;False;94.0;namenloser Bach;OSM;170.8;Längentalbach;< 10 km² Gewässer;94.0;
-199;Point 2598 Diagonale;47.186796;11.034211;2389.0;nein;False;317.4;namenloser Bach;OSM;424.1;Finstertalbach;< 10 km² Gewässer;317.4;
-200;Rabenwand Eisfall;47.0555;11.7575;1535.0;nein;False;116.4;namenloser Bach;OSM;407.0;Zemmbach;100 km² Gewässer;116.4;
-202;Rechte Nordwestwand - Schrammacher;47.04014;11.57676;1343.0;nein;False;265.1;Alpeiner Bach;OSM;265.9;Alpeinerbach;10 km² Gewässer;265.1;
-203;Rechter Flittneralm Eisfall;47.0456;11.5917;1486.0;wahrscheinlich;True;58.7;Alpeiner Bach;OSM;100.7;Alpeinerbach;10 km² Gewässer;58.7;
-205;Rechter Westwandfall - Kleiner Magner;47.1102;12.03933;1852.0;nein;False;183.7;namenloser Bach;OSM;290.0;Hundskehlbach;10 km² Gewässer;183.7;
-206;Reislehn Eisfall;46.98357591;10.87882519;2046.0;wahrscheinlich;True;34.4;Reiselebach;GGN;34.4;Reiselebach;< 10 km² Gewässer;35.0;
-207;Rocket Rustical - Teischnitztal;47.055932;12.6796681;2795.0;nein;False;233.8;namenloser Bach;OSM;694.6;;;233.8;
-209;Rofelewand Nordwand - Nordwandballett;47.034852;10.823735;2835.0;nein;False;;;;1660.1;;;;
-210;Rolle Eisfall - Zillertal;47.1118;11.8057;990.0;nein;False;116.2;namenloser Bach;OSM;103.0;Zemmbach;100 km² Gewässer;116.2;
-212;Rumpelstilzchen - Burgschrofen Kraspestal;47.19127272;11.06475592;2005.0;wahrscheinlich;True;46.6;Kraspesbach r.;GGN;46.6;Kraspesbach r.;10 km² Gewässer;48.0;
-213;Russisches Roulette - Kristallwand Nordostwand;47.09641;12.3989;2781.0;sicher;True;15.8;namenloser Bach;OSM;1586.3;;;15.8;
-214;Sägebach Eisfälle;46.72005884;12.42527125;1676.0;wahrscheinlich;True;43.3;Sägebach;OSM;44.0;Sägebach;10 km² Gewässer;43.3;
-215;Sagfälle;47.2537;11.6168;1057.0;wahrscheinlich;True;32.1;Eggenbach;GGN;32.1;Eggenbach;< 10 km² Gewässer;32.4;
-216;Sagwandspitze - Mittelpfeiler-Couloir;47.0309208;11.6265771;2336.0;nein;False;490.3;Alpeiner Bach;OSM;492.4;Alpeinerbach;10 km² Gewässer;490.3;
-217;Sagzahnverschneidung - Sagwand;47.027997;11.631448;2552.0;nein;False;971.2;Alpeiner Bach;OSM;974.7;Alpeinerbach;10 km² Gewässer;971.2;
-219;Schattseitfall;47.1246;11.9991;1446.0;sicher;True;17.0;namenloser Bach;OSM;376.4;Ziller;1000 km² Gewässer;17.0;
-220;Scheisskluppenfall;47.1976;11.1273;1602.0;nein;False;443.1;Zirmbach;OSM;445.3;Zirmbach;10 km² Gewässer;443.1;
-221;Schildalm Eisfall;47.10192186;12.50621796;1506.0;sicher;True;0.4;Schildbach;OSM;7.8;Schildbach;< 10 km² Gewässer;0.4;
-222;Schitter Eisfall - Neustift Stubaital;47.10213389;11.30815029;1187.0;sicher;True;1.7;Schuttertalbach;OSM;1.8;Schuttertalbach;< 10 km² Gewässer;1.7;
-224;Schneelehnfall;46.95400485;10.88491917;1888.0;nein;False;203.7;namenloser Bach;OSM;220.1;Pitze;100 km² Gewässer;203.7;
-227;Schrammacher Diagonale;47.02895;11.63195;2479.0;nein;False;921.0;Alpeiner Bach;OSM;924.1;Alpeinerbach;10 km² Gewässer;921.0;
-228;Schrammacher Nordwand Direttissima;47.03742457;11.64965208;2964.0;nein;False;330.6;Unterschrammachbach;OSM;332.3;Unterschrammabach;< 10 km² Gewässer;330.6;
-231;Schwarze Witwe;47.04742;11.61647;2023.0;nein;False;166.8;namenloser Bach;OSM;723.2;Alpeinerbach;10 km² Gewässer;166.8;
-232;Schwerer als ein lockerer Arch - Beilfall Großen Trögler;47.0006227;11.1519643;2210.0;nein;False;316.1;namenloser Bach;OSM;396.8;Fernaubach;10 km² Gewässer;316.1;
-234;Seirlöcherkogel Eisfall - Pitztal;47.0319389;10.8629323;1491.0;nein;False;89.4;namenloser Bach;OSM;93.9;Innerer Pirchelbach;< 10 km² Gewässer;89.4;
-235;Seirlöcherkogelfall;47.03880402;10.85972786;1618.0;nein;False;186.8;namenloser Bach;OSM;328.3;Pitze;100 km² Gewässer;186.8;
-236;Serfauserfeld Eisfall;47.047;10.6316;1093.0;sicher;True;10.0;Beutelbach;GGN;10.0;Beutelbach;10 km² Gewässer;14.6;
-239;Sintflut - Niederer Prijakt Nordwand;46.91594;12.70626;2572.0;nein;False;324.7;namenloser Bach;OSM;1160.8;;;324.7;
-240;Sonnenkönig - Patsch Süd;46.92355;12.250045;2018.0;nein;False;191.4;Himmelgräben;OSM;191.5;Himmelgräben;< 10 km² Gewässer;191.4;
-241;Spannagel Gully;47.07597;11.6631759;2613.0;nein;False;93.9;namenloser Bach;OSM;699.1;;;93.9;
-242;Spinnenbein;47.010683;10.69719672;2141.0;nein;False;119.7;namenloser Bach;OSM;189.8;Stalanzer Bach;10 km² Gewässer;119.7;
-243;Stalingrad - Grubenkarspitze;47.382133;11.529989;1657.0;nein;False;371.1;Enger Grundbach;OSM;624.4;;;371.1;
-244;Stalingrad - Haidachstellwand NO-Wand;47.44474248;11.78511143;1824.0;nein;False;750.5;namenloser Bach;OSM;1897.0;;;750.5;
-248;Bachfalle;47.0236;10.8712;1636.0;sicher;True;5.9;Sturpenrinnerbach;GGN;5.9;Sturpenrinnerbach;< 10 km² Gewässer;6.1;
-250;Sulzenauer Eisfall;46.99876105;11.18416786;1906.0;sicher;True;1.5;Sulzenaubach;OSM;2.0;Sulzenaubach;10 km² Gewässer;1.5;
-251;Sunblocker 2;47.0453;11.5904;1474.0;wahrscheinlich;True;30.1;Alpeiner Bach;OSM;114.2;Alpeinerbach;10 km² Gewässer;30.1;
-252;Sunblocker;47.0453;11.5895;1472.0;wahrscheinlich;True;37.1;Alpeiner Bach;OSM;142.6;Alpeinerbach;10 km² Gewässer;37.1;
-253;Sunday Explorer;46.957971;10.882287;1993.0;nein;False;370.8;Pitze;OSM;363.8;Pitze;100 km² Gewässer;370.8;
-254;Sundays for future - Glödis;46.962661;12.723854;2897.0;nein;False;775.7;Lesachbach;OSM;779.6;;;775.7;
-258;Teufelskralle;47.009;10.6956;2152.0;wahrscheinlich;True;25.8;Stalanzer Bach;OSM;26.4;Stalanzer Bach;10 km² Gewässer;25.8;
-259;The Big Corner - Sulzkogel Westschulter;47.182479;11.00152;2562.0;nein;False;370.8;namenloser Bach;OSM;758.0;Längentalbach;< 10 km² Gewässer;370.8;
-261;The Icefactor - Westlicher Geierkopf Nordwand;47.5189;10.8657;1723.0;nein;False;728.2;Teufelstal;OSM;1682.8;;;728.2;
-262;The Wind Corner;47.00838964;10.69394588;2158.0;sicher;True;1.6;namenloser Bach;OSM;164.6;Stalanzer Bach;10 km² Gewässer;1.6;
-263;Thriller - Hohe Warte;47.033896;11.617838;2174.0;nein;False;321.0;Alpeiner Bach;OSM;322.8;Alpeinerbach;10 km² Gewässer;321.0;
-264;Tränen der Sehnsucht;46.983;10.8795;2068.0;sicher;True;9.6;Reiselebach;GGN;9.6;Reiselebach;< 10 km² Gewässer;10.2;
-265;Tristenkopf - Nordrinne;47.3306701;11.9578378;2178.0;nein;False;164.4;namenloser Bach;OSM;857.2;;;164.4;
-266;"Urfall direct ""Eierpecker""";47.0049;11.2253;1813.0;nein;False;85.1;Langentalbach;OSM;85.3;Langentalbach;10 km² Gewässer;85.1;
-270;Vordere Reiselehn Eisfall;46.98398579;10.87792397;1991.0;wahrscheinlich;True;29.9;namenloser Bach;OSM;66.7;Reiselebach;< 10 km² Gewässer;29.9;
-271;Vorderer Brunnenkogel Nordwand;47.08481647;11.0951272;2539.0;sicher;True;13.6;Längentaler Bach;OSM;14.3;Längentaler Bach;10 km² Gewässer;13.6;
-272;Vorderer Brunnenkogel Nordwestpfeiler;47.0843;11.1024;2863.0;nein;False;502.6;Längentaler Bach;OSM;503.5;Längentaler Bach;10 km² Gewässer;502.6;
-273;Vorhang Pinnistal;47.0717;11.3288;1720.0;nein;False;155.3;Pinnisbach;GGN;155.3;Pinnisbach;10 km² Gewässer;155.7;
-274;Walk the Line - Zwölferkogel Nordwestwand;47.19017909;11.00117683;2497.0;nein;False;657.0;Längentalbach;OSM;659.2;Längentalbach;< 10 km² Gewässer;657.0;
-275;Warnschuss;47.45677142;10.51410913;1476.0;nein;False;195.3;namenloser Bach;OSM;284.0;Traualpbach;< 10 km² Gewässer;195.3;
-276;Wasserfall - Nasse Wand;47.454348;11.987379;575.0;sicher;True;13.2;Wildschönauer Ache;OSM;14.4;Wildschönauer Ache;10 km² Gewässer;13.2;
-277;Wechnerwand Nordwand - Plan W;47.1874;10.97087;2476.0;nein;False;443.7;namenloser Bach;OSM;778.1;Längentalbach;< 10 km² Gewässer;443.7;
-278;Weißbachgraben Eisfälle;47.57720654;12.62947083;823.0;sicher;True;8.4;namenloser Bach;OSM;410.9;Metzgergraben;< 10 km² Gewässer;8.4;
-290;Winter-Variante am Fußstein;47.0472224;11.6421466;2726.0;nein;False;590.8;namenloser Bach;OSM;1183.8;;;590.8;
-291;Wüde Henn;47.47192315;12.06401825;848.0;nein;False;148.2;Latreinbach;GGN;148.2;Latreinbach;< 10 km² Gewässer;150.6;
-292;Wunschkonzert - Rosshag Eisfall;47.0841;11.7645;1186.0;sicher;True;8.8;Himmerlrinnenbach;GGN;8.8;Himmerlrinnenbach;< 10 km² Gewässer;9.2;
-293;Xice - Niederer Prijakt Westwand;46.91358;12.70585;2729.0;nein;False;562.1;namenloser Bach;OSM;1343.0;;;562.1;
-294;Zedlacher Eisfall - Tauerntal;47.02621;12.51287;1349.0;sicher;True;10.7;Weissenbach;GGN;10.7;Weissenbach;< 10 km² Gewässer;10.7;
-295;Zemmschlucht Eisfall;47.1405;11.8232;801.0;fluss_daneben;False;228.8;namenloser Bach;OSM;45.8;Zemmbach;100 km² Gewässer;228.8;
-296;Zemmschlucht Eisschild;47.1429;11.8299;766.0;fluss_daneben;False;796.8;namenloser Bach;OSM;35.8;Zemmbach;100 km² Gewässer;796.8;
-299;Nordwandprinzessin - Zwölferkogel Nordwand;47.19047073;11.00349426;2645.0;fluss_daneben;False;717.0;Längentalbach;OSM;720.1;Längentalbach;< 10 km² Gewässer;717.0;
-300;30 Jahre Frieden - Kessel Eisarena;47.7324;13.696;809.0;sicher;True;23.8;Kesselbach;GGN;23.8;Kesselbach;< 10 km² Gewässer;26.9;
-301;50m Zapfen;47.77311196;13.19682777;701.0;fluss_daneben;False;369.2;namenloser Bach;OSM;45.2;Oberalm;100 km² Gewässer;369.2;
-302;747 Variante - Jumbo Jet - Langental;46.57109;11.81658;;ausserhalb_at;False;;;;;;;;
-303;A-Vitamin - Altenberg;47.703;15.6649;1355.0;nein;False;237.4;namenloser Bach;OSM;284.7;Unbenanntes Gerinne;< 10 km² Gewässer;237.4;
-304;Ad Astra - Mittagsspitze;47.308155;10.189742;1487.0;wahrscheinlich;True;37.2;namenloser Bach;OSM;52.7;k.A.;< 10 km² Gewässer;37.2;
-305;Adrenalin;47.0838;13.0917;1356.0;nein;False;197.3;namenloser Bach;OSM;197.7;Nassfelder Ache;10 km² Gewässer;197.3;
-306;Affogato - Reintal;46.912223;11.990054;;ausserhalb_at;False;;;;;;;;
-309;Akarfall;47.1026;13.2114;1324.0;sicher;True;22.1;Rettbach;OSM;23.0;Rettbach;< 10 km² Gewässer;22.1;
-310;Al Dente - Rosengarten;46.445692;11.61579;;ausserhalb_at;False;;;;;;;;
-311;Aldischlauch;47.6572;13.0368;;ausserhalb_at;False;;;;;;;;
-312;Alice im Wunderland;47.3671;15.4622;898.0;sicher;True;7.8;namenloser Bach;OSM;11.1;Unbenanntes Gerinne;< 10 km² Gewässer;7.8;
-314;Alles in Buddha - Hinteres Seebachtal;47.01617;13.25555;1498.0;fluss_daneben;False;102.8;Winkelbach;OSM;59.3;MALLNITZBACH;100 km² Gewässer;102.8;
-315;Altenberg Nr. 6;47.6964;15.6699;1285.0;nein;False;148.1;namenloser Bach;OSM;317.8;Grabner-Grabenbach;< 10 km² Gewässer;148.1;
-316;Aluhol - Maltatal;47.0104;13.4317;958.0;fluss_daneben;False;350.3;Reutnerbach;OSM;41.5;MALTA;100 km² Gewässer;350.3;
-317;Amersee Eisfall;47.1446;12.5439;2034.0;wahrscheinlich;True;41.5;Amerbach;OSM;53.9;Amerbach;10 km² Gewässer;41.5;
-318;Amertaler Eisfall - Felbertauern;47.1548566;12.5356571;1836.0;sicher;True;8.6;namenloser Bach;OSM;198.0;Amerbach (Ay);< 10 km² Gewässer;8.6;
-319;Anderl-Lindner-Gedenkweg - Aggenstein Ostgipfel Nordwand;47.53732544;10.56064478;1792.0;ausserhalb_at;False;;;;;;;330.1;
-320;Angerer Eisklettergarten - Reintal / Taufers;46.944;12.08182;;ausserhalb_at;False;;;;;;;;
-321;Antrisch und Urig - Reintal / Taufers;46.9327816;12.120279;2277.0;ausserhalb_at;False;;;;;;;874.7;
-322;Aquädukt - Wasserkopf Nordwand;46.896235;12.050235;;ausserhalb_at;False;;;;;;;;
-323;Aramis Eisfall;47.6443;13.1182;565.0;sicher;True;13.2;namenloser Bach;OSM;33.3;Schrambach Kuchl;< 10 km² Gewässer;13.2;
-324;Argos - Reintal;46.921396;12.016372;;ausserhalb_at;False;;;;;;;;
-325;Astner - Troi - Monte Cristallo Nordwand;46.5758149;12.2048031;;ausserhalb_at;False;;;;;;;;
-327;Aug um Aug - Maltatal;46.993236;13.450032;1082.0;nein;False;1186.3;Mirzbach;OSM;271.3;MALTA;100 km² Gewässer;1186.3;
-328;Aug um Aug - Grünseefälle;47.157214;12.616682;1864.0;nein;False;418.5;Weißenbach;OSM;423.4;Weissbach-Stubache;100 km² Gewässer;418.5;
-329;Aurona - Zehner;46.622794;11.959408;;ausserhalb_at;False;;;;;;;;
-330;Außerstein Eisfall;46.9705;11.3312;1469.0;ausserhalb_at;False;;;;;;;547.7;
-331;AV - Eisschlauch;47.729;15.7555;1069.0;nein;False;131.3;Großes Höllental;GGN;131.3;Großes Höllental;< 10 km² Gewässer;505.7;
-332;Avatar- Pordoi Nordwestwand;46.505141;11.805432;;ausserhalb_at;False;;;;;;;;
-333;B-Vitamin - Altenberg;47.703;15.6649;1355.0;nein;False;237.4;namenloser Bach;OSM;284.7;Unbenanntes Gerinne;< 10 km² Gewässer;237.4;
-334;Back to the roots;47.2039;12.2469;1291.0;sicher;True;20.1;Hopffeldbach;GGN;20.1;Hopffeldbach;< 10 km² Gewässer;33.6;
-335;Backline - Hochgall Nordwand;46.917701;12.147701;2994.0;ausserhalb_at;False;;;;;;;;
-336;Bärenköpfe Ostrinne;47.1448;12.5255;2608.0;nein;False;309.3;Amerbach (A1b);GGN;309.3;Amerbach (A1b);< 10 km² Gewässer;614.8;
-338;Barba Bianca - Val Travenanzes;46.578384;12.066997;;ausserhalb_at;False;;;;;;;;
-339;Bauarbeiterdekolleté - Koflachgraben;46.665186;13.620508;822.0;sicher;True;1.9;Stadelbach;OSM;15.0;Stadlgraben;< 10 km² Gewässer;1.9;
-340;Baubau - Traunik;46.451021;13.648479;;ausserhalb_at;False;;;;;;;;
-341;Beauty of Aurina - Rauchkofel Nordwand Rücken;46.964235;11.992546;;ausserhalb_at;False;;;;;;;;
-344;Berserker;46.882;9.58214;;ausserhalb_at;False;;;;;;;;
-346;Black Pearl - Anlauftal;47.0656678;13.1358814;1691.0;wahrscheinlich;True;29.8;Langewandbach;GGN;29.8;Langewandbach;< 10 km² Gewässer;30.8;
-347;Blue Steel;47.8658;15.2655;653.0;sicher;True;23.2;UG. [Erlauf (Große Erlauf)];GGN;23.2;UG. [Erlauf (Große Erlauf)];< 10 km² Gewässer;126.0;
-348;Bonanza - Thiersee;47.584595;12.1215531;638.0;sicher;True;6.3;Untererbach;GGN;6.3;Untererbach;< 10 km² Gewässer;6.9;
-349;Bow man - Glemmtal;47.36111;12.76655;1161.0;nein;False;384.4;Schrambachgraben;OSM;385.6;Schrambachgraben;< 10 km² Gewässer;384.4;
-350;Braune Spur;47.1638;12.6222;1658.0;sicher;True;21.4;Weißenbach;OSM;10.5;Weissbach-Stubache;100 km² Gewässer;21.4;
-351;Brause;47.5495;13.6155;672.0;sicher;True;6.3;Lauterbach;GGN;6.3;Lauterbach;< 10 km² Gewässer;7.7;
-354;Buchwald Eisfall;46.468523;11.21324;;ausserhalb_at;False;;;;;;;;
-356;Bumiller Pfeiler;46.3856;9.95499;;ausserhalb_at;False;;;;;;;;
-357;Bussardwaldfall - Mallnitzer Tauerntal;46.995259;13.124862;1481.0;nein;False;486.9;Mallnitzbach;OSM;497.2;TAUERNBACH (Gem. Mallnitz);100 km² Gewässer;486.9;
-359;Cascata della Madonnina;46.183;10.4752;;ausserhalb_at;False;;;;;;;;
-361;Cassiopeo - Val Lasties;46.51566;11.80817;;ausserhalb_at;False;;;;;;;;
-363;Chimichanga;47.7003;12.7978;708.0;ausserhalb_at;False;;;;;;;;
-364;Chohiba;47.0868;13.1006;1257.0;nein;False;201.8;Nassfelder Ache;GGN;201.8;Nassfelder Ache;10 km² Gewässer;682.5;
-365;Christ - Baum Rauristal - Kolm Saigurn;47.0665;12.9827;1710.0;nein;False;89.8;namenloser Bach;OSM;109.5;Barbarafallgraben;< 10 km² Gewässer;89.8;
-366;Christmas Present;47.2064;12.731;1444.0;wahrscheinlich;True;36.1;namenloser Bach;OSM;519.9;Kaprunerache;10 km² Gewässer;36.1;
-371;Columbus - Maltatal;47.0149;13.4251;1026.0;sicher;True;22.6;Malta;OSM;26.5;MALTA;100 km² Gewässer;22.6;
-372;Comelle - Val di Gares;46.306749;11.882662;;ausserhalb_at;False;;;;;;;;
-374;Couloir Holzknecht - Langkofel;46.51788;11.73699;;ausserhalb_at;False;;;;;;;;
-375;Couloir Mistica - Innerkoflerturm;46.511;11.7271;;ausserhalb_at;False;;;;;;;;
-376;Countless hours - Hintersee;47.191394;12.471352;1316.0;wahrscheinlich;True;73.4;namenloser Bach;OSM;110.6;Felberache (Ft);< 10 km² Gewässer;73.4;
-377;Crazy Diamond - Reintal;46.9354;12.0512;;ausserhalb_at;False;;;;;;;;
-378;Creag Dhubh na Caillich Dry Tooling Crag;56.842331;-5.026777;;ausserhalb_at;False;;;;;;;;
-379;Culo sporgente - Kolfuschg;46.538525;11.830087;;ausserhalb_at;False;;;;;;;;
-380;Damokles - Mölltal Kaltenbrunnerwald;46.881593;12.891214;1115.0;nein;False;221.9;KLAMPFWIESENBACH (Gem. Winklern);GGN;221.9;KLAMPFWIESENBACH (Gem. Winklern);< 10 km² Gewässer;724.9;
-383;Das Schwert des Damokles - Colfuschg;46.54301;11.85402;;ausserhalb_at;False;;;;;;;;
-384;Deep Blue;47.8653;15.2671;636.0;wahrscheinlich;True;61.4;UG. [Erlauf (Große Erlauf)];GGN;61.4;UG. [Erlauf (Große Erlauf)];< 10 km² Gewässer;149.5;
-385;Defensive Zone - Vorderes Seebachtal;47.016116;13.202077;1501.0;nein;False;401.0;namenloser Bach;OSM;346.1;MALLNITZBACH;100 km² Gewässer;401.0;
-386;Der blaue Engel - Tourmäuer;47.8654;15.266;645.0;sicher;True;1.6;Kraftwerk Erlaufboden;GGN;1.6;Kraftwerk Erlaufboden;< 10 km² Gewässer;155.6;
-387;Der gespaltene König - Pflerscher Tribulaun Südwand;46.98350595;11.33628379;2642.0;ausserhalb_at;False;;;;;;;202.9;
-390;Der seltene Heinrich - Wildgall Nordostwand;46.903364;12.138297;2854.0;ausserhalb_at;False;;;;;;;;
-391;Der weiße Pinguin - Außergschlöß;47.1252526;12.4609621;1685.0;nein;False;75.1;Gschlössbach;GGN;75.1;Gschlössbach;10 km² Gewässer;449.5;
-392;Desni Slap - Prisank;46.432066;13.761646;;ausserhalb_at;False;;;;;;;;
-395;Die 3 Musketiere - Maltal;46.988337;13.373505;1326.0;nein;False;496.4;GÖßBACH;GGN;496.4;GÖßBACH;10 km² Gewässer;499.9;
-396;Die Abenteuer des Augie March;47.10426;12.6481;2703.0;nein;False;839.4;namenloser Bach;OSM;1678.9;;;839.4;
-397;Die Brücke von Khazad -Dûm;47.6032;15.1138;1717.0;nein;False;289.1;namenloser Bach;OSM;1217.7;Trawiesbach;< 10 km² Gewässer;289.1;
-398;Die linke Hand des Teufels - Pirschschneid;47.55104;11.4732;957.0;ausserhalb_at;False;;;;;;;;
-399;Diesbachfall;47.4987;12.8041;715.0;sicher;True;7.7;Dießbach;OSM;9.8;Diessbach;10 km² Gewässer;7.7;
-400;Direkt Nord - Mittlerer Maurerkeeskopf;47.07629;12.26722;3292.0;nein;False;915.6;namenloser Bach;OSM;1687.1;;;915.6;
-401;Direkte Nordwand - Zugspitze;47.456045;10.994282;1011.0;ausserhalb_at;False;;;;;;;;
-402;Dogma - Reintal;46.9252982;12.0147726;;ausserhalb_at;False;;;;;;;;
-403;Doubleshot - Rauchkofel Westgipfel Nordwand;46.9606643;11.9939012;;ausserhalb_at;False;;;;;;;;
-404;Dreikönigsfall;47.0789;13.1382;1261.0;nein;False;130.8;Anlaufbach;GGN;130.8;Anlaufbach;10 km² Gewässer;184.0;
-407;Du Trottel - Spragna/Saisera;46.43133;13.47351;;ausserhalb_at;False;;;;;;;;
-408;Dünner Schauder - Kolfuschg;46.54339;11.85239;;ausserhalb_at;False;;;;;;;;
-410;Ein Tag zum Träumen - Langental;46.583044;11.822226;;ausserhalb_at;False;;;;;;;;
-412;Eiserne Jungfrau;46.6704;12.1502;;ausserhalb_at;False;;;;;;;;
-413;Eisfall Mur de Pisciadù;46.542387;11.823542;;ausserhalb_at;False;;;;;;;;
-414;Eisfall - Passo del Tonale;46.24456;10.56873;;ausserhalb_at;False;;;;;;;;
-415;Eisfreundschaft - Grünseefälle;47.1571;12.6157;1926.0;nein;False;486.4;Weißenbach;OSM;494.9;Weissbach-Stubache;100 km² Gewässer;486.4;
-416;Eisiger Eder - Untersberg;47.71193;13.00224;1515.0;ausserhalb_at;False;;;;;;;1237.4;
-417;Eisiges Klassenzimmer - Felbertauern;47.23690087;12.48925567;1007.0;nein;False;111.8;Felber Ache;GGN;111.8;Felber Ache;10 km² Gewässer;174.1;
-418;Eiskanal - Grünseefälle;47.1572;12.6165;1874.0;nein;False;430.7;Weißenbach;OSM;436.3;Weissbach-Stubache;100 km² Gewässer;430.7;
-420;Eisklettergarten Villacher Alpen Arena;46.6024;13.8112;590.0;nein;False;1145.7;namenloser Bach;OSM;1081.0;;;1145.7;
-425;Eiskrampus;47.203;12.7149;1758.0;nein;False;425.7;Kapruner Ache;OSM;431.3;Kaprunerache;10 km² Gewässer;425.7;
-427;Eistänzer - Bletterbachschlucht Gorz;46.3575;11.4362;;ausserhalb_at;False;;;;;;;;
-428;Eisträumer;47.1313;12.629;2232.0;nein;False;93.6;namenloser Bach;OSM;339.7;Tauernmoosbach;10 km² Gewässer;93.6;
-429;Eiswalzer - Grünseefälle;47.1551;12.6182;1951.0;nein;False;398.2;Weißenbach;OSM;405.4;Weissbach-Stubache;100 km² Gewässer;398.2;
-430;Eiswelt Murau;47.11044363;14.16330814;801.0;fluss_daneben;False;461.5;Schlattingbach;OSM;29.8;Mur;10000 km² Gewässer;461.5;
-431;El Aspirante - Felbertauern Nord;47.1641;12.5339;1672.0;sicher;True;0.2;Amerbach (At);GGN;0.2;Amerbach (At);< 10 km² Gewässer;274.5;
-433;Erlkönig;47.2266;12.5858;1027.0;nein;False;223.4;namenloser Bach;OSM;117.7;Stubache;100 km² Gewässer;223.4;
-434;Evolution - Langental;46.57032;11.80343;;ausserhalb_at;False;;;;;;;;
-436;Eywa - Pordoi Westwand;46.504045;11.801744;;ausserhalb_at;False;;;;;;;;
-437;Facilides Direkt - Großglockner;47.0755;12.7514;2370.0;nein;False;1048.8;Pfandlbach;OSM;627.6;MÖLL;1000 km² Gewässer;1048.8;
-439;Fallbachwand;47.1257;9.96286;836.0;sicher;True;12.7;Fallbach;OSM;14.1;Fallbach;< 10 km² Gewässer;12.7;
-440;Falleralmfall - Matlatal;47.007878;13.43648;920.0;fluss_daneben;False;671.9;Reutnerbach;OSM;58.4;MALTA;100 km² Gewässer;671.9;
-441;Farchtenseefall;46.679195;13.474661;1048.0;nein;False;286.7;Farchtener Seebach;OSM;323.1;FARCHTENER SEEBACH (Gem. Paternion);< 10 km² Gewässer;286.7;
-442;Federweissfall - Anlauftal;47.0669;13.1285;1583.0;sicher;True;5.0;namenloser Bach;OSM;13.3;Laabach;< 10 km² Gewässer;5.0;
-443;Felber Mixed - Felbertal;47.1639;12.5343;1628.0;wahrscheinlich;True;25.5;Amerbach (At);GGN;25.5;Amerbach (At);< 10 km² Gewässer;256.4;
-446;Feuertaufe - Hochflachkofel Westwand;46.8977819;12.1170858;;ausserhalb_at;False;;;;;;;;
-449;Fragments of Light - M&N;47.01498;13.31596;3022.0;nein;False;948.1;namenloser Bach;OSM;1012.9;MALLNITZBACH;100 km² Gewässer;948.1;
-450;French Style - Hochstaufen;47.75696;12.85271;;ausserhalb_at;False;;;;;;;;
-451;Friendly Fire - Felbertauern Nord;47.154378;12.544189;1941.0;nein;False;136.7;namenloser Bach;OSM;173.1;Amerbach (A1c);< 10 km² Gewässer;136.7;
-452;Frohes Alles;47.2586;12.738;806.0;sicher;True;4.4;Kaprunerache;GGN;4.4;Kaprunerache;10 km² Gewässer;5.3;
-453;Fronau Eisfall;47.6803;12.8364;607.0;ausserhalb_at;False;;;;;;;;
-454;Froschmaul;47.2168;13.1163;940.0;wahrscheinlich;True;60.2;Harbach Bad Hofgastein;GGN;60.2;Harbach Bad Hofgastein;< 10 km² Gewässer;64.3;
-455;Fuchsfarm - Napplach;46.876889;13.283901;671.0;sicher;True;7.7;Bernitzgraben;OSM;8.3;BERNITZGRABEN (Gem. Reißeck);< 10 km² Gewässer;7.7;
-456;Fuck the system - Felbertauern Nord;47.1668;12.5334;1575.0;nein;False;106.1;Amerbach;GGN;106.1;Amerbach;10 km² Gewässer;200.4;
-457;Full contact - Murfreit Turm;46.539831;11.802365;;ausserhalb_at;False;;;;;;;;
-460;Futura West - Sappada;46.579332;12.639156;;ausserhalb_at;False;;;;;;;;
-461;Futurewall - Gastein;47.07136;13.06948;1452.0;sicher;True;13.3;Nassfelder Ache;GGN;13.3;Nassfelder Ache;10 km² Gewässer;442.7;
-462;Gaisloch - Rax;47.7258;15.7495;1335.0;nein;False;84.6;Großes Höllental;GGN;84.6;Großes Höllental;< 10 km² Gewässer;95.2;
-463;Gamseckfall - Maltatal;47.0163;13.4062;1421.0;nein;False;368.4;namenloser Bach;OSM;435.0;MALTA;100 km² Gewässer;368.4;
-465;Glaspalast;47.285;13.0774;799.0;sicher;True;4.6;namenloser Bach;OSM;24.6;Gasteinerache;100 km² Gewässer;4.6;
-466;Glaucom Eisfall - Luttach;46.9742963;11.8875455;;ausserhalb_at;False;;;;;;;;
-467;Glockner NW - Aschenbrenner;47.0776;12.6971;3200.0;nein;False;766.1;namenloser Bach;OSM;2092.7;;;766.1;
-468;Gnadenlos;46.5176;10.5309;;ausserhalb_at;False;;;;;;;;
-469;Godzilla - Langental;46.5796;11.7996;;ausserhalb_at;False;;;;;;;;
-472;Grabenwaldfall - Mallnitzer Tauerntal;46.995156;13.115241;1647.0;nein;False;213.9;namenloser Bach;OSM;475.4;TAUERNBACH (Gem. Mallnitz);100 km² Gewässer;213.9;
-473;Gran Paradiso - Nordwestwand;45.5212;7.26441;3649.0;ausserhalb_at;False;;;;;;;;
-474;Grandes Jorasses - direktes Leichentuch;45.8729;6.98651;3357.0;ausserhalb_at;False;;;;;;;;
-477;Großer Knallstein - Urquell (N-Wand);47.3202992;13.9757721;2597.0;nein;False;211.8;Stierkarbach;GGN;211.8;Stierkarbach;< 10 km² Gewässer;597.5;
-478;Grosser und Kleiner Prissianer Eisfall;46.505942;11.19084;;ausserhalb_at;False;;;;;;;;
-479;Großlaabfall - Mallnitzer Tauerntal;46.994404;13.111184;1786.0;nein;False;224.1;namenloser Bach;OSM;564.7;TAUERNBACH (Gem. Mallnitz);100 km² Gewässer;224.1;
-480;Grotte Gampenpass;46.5314;11.1382;;ausserhalb_at;False;;;;;;;;
-481;Grundeis - Maltatal;46.99917837;13.44812393;869.0;fluss_daneben;False;515.3;Mirzbach;OSM;10.0;MALTA;100 km² Gewässer;515.3;
-483;Gullyvers Reisen - Val Lasties;46.511067;11.795537;;ausserhalb_at;False;;;;;;;;
-485;Gusswerkfall;47.6854;15.163;747.0;nein;False;143.6;Radmerbach;GGN;143.6;Radmerbach;10 km² Gewässer;145.4;
-486;Hadrian’s Wall Direct - Ben Newis;56.7988315;-5.0017168;1136.0;ausserhalb_at;False;;;;;;;;
-487;Hakenschreck - Hörndlwand;47.7078755;12.5878108;;ausserhalb_at;False;;;;;;;;
-488;Hakuna Matata, Wasserkopf Nordwand;46.8959;12.0544;;ausserhalb_at;False;;;;;;;;
-489;Happy New Year - Langental;46.571879;11.800952;;ausserhalb_at;False;;;;;;;;
-490;Hausfreund - Goldeck;46.781153;13.478096;685.0;sicher;True;10.8;SCHWAIGERBACH (Gem. Baldramsdorf);GGN;10.8;SCHWAIGERBACH (Gem. Baldramsdorf);< 10 km² Gewässer;21.4;
-491;Heckmair-Route Eiger Nordwand;46.582;7.99445;2295.0;ausserhalb_at;False;;;;;;;;
-492;Hello woman of my dreams + Diva's line;46.1597;10.5108;;ausserhalb_at;False;;;;;;;;
-494;Herzbeben - Rauchkofel Nordwand;46.960613;11.9975812;;ausserhalb_at;False;;;;;;;;
-495;Hexentango - Hochflachkofel Westwand;46.89632145;12.11582399;;ausserhalb_at;False;;;;;;;;
-496;Himmel und Hölle Zugspitze Nordwand;47.434;10.9864;1645.0;ausserhalb_at;False;;;;;;;;
-498;Himmelsleiter - Val Travenanzes;46.57686;12.06119;;ausserhalb_at;False;;;;;;;;
-499;Hintersee Eisfall;47.19444061;12.46700406;1505.0;sicher;True;16.2;namenloser Bach;OSM;29.6;Felberache (Ft);< 10 km² Gewässer;16.2;
-500;Eisschild - Felbertal - Felbertauern Nord;47.194097;12.4699102;1389.0;sicher;True;11.6;Felberache (Ft);GGN;11.6;Felberache (Ft);< 10 km² Gewässer;29.8;
-501;Hochalmfall;47.0248;13.4011;1185.0;sicher;True;0.9;Malta;OSM;4.7;MALTA;100 km² Gewässer;0.9;
-506;Hochtstubofen Nordwand;47.2689;14.1136;2230.0;nein;False;282.0;Eselsbergbach;OSM;388.0;Eselsbergbach;100 km² Gewässer;282.0;
-507;Hochzeitsmarsch - Maltatal;46.996944;13.446389;989.0;nein;False;740.4;Mirzbach;OSM;291.0;MALTA;100 km² Gewässer;740.4;
-508;Höhkarfall - Anlauftal;47.0666;13.1323;1524.0;nein;False;80.6;Höhkarbach;OSM;84.7;Höhkarbach;10 km² Gewässer;80.6;
-510;Hohe Kammer - Nordwand Couloir;47.20743;12.70022;2154.0;nein;False;200.6;namenloser Bach;OSM;205.1;Zeferetgraben;< 10 km² Gewässer;200.6;
-512;Holzknechtfall;47.59445073;14.19266224;892.0;nein;False;88.9;Winkelbach;OSM;89.5;Winkelbach [Weißenbach, bei Liezen];10 km² Gewässer;88.9;
-513;Hot Dogs;47.2827;13.0775;794.0;fluss_daneben;False;250.4;namenloser Bach;OSM;15.8;Gasteinerache;100 km² Gewässer;250.4;
-514;Hruschka - Val Mesdi Colfuschg;46.5367178;11.832939;;ausserhalb_at;False;;;;;;;;
-515;Hundsschupfengraben - Seetal;47.5879204;15.2962323;909.0;wahrscheinlich;True;73.3;Seebach [Stübmingbach];GGN;73.3;Seebach [Stübmingbach];10 km² Gewässer;88.1;
-518;Icelands on the Rocks (Hochalm);47.4452;11.0618;1695.0;ausserhalb_at;False;;;;;;;;
-519;Illuminati;46.577;11.7894;;ausserhalb_at;False;;;;;;;;
-522;Jabbawocky;47.9181;15.145;706.0;wahrscheinlich;True;46.7;UG. [Erlauf (Große Erlauf)];GGN;46.7;UG. [Erlauf (Große Erlauf)];< 10 km² Gewässer;288.0;
-526;Jolly Joker - Gindlhorn;47.542265;14.055848;994.0;wahrscheinlich;True;41.2;namenloser Bach;OSM;715.4;;;41.2;
-527;Jung stirbt, wen die Götter lieben - Aggenstein;47.5649;10.5753;841.0;ausserhalb_at;False;;;;;;;309.7;
-529;Kaisersäule - Loser;47.67128;13.7872;1682.0;nein;False;277.0;namenloser Bach;OSM;553.9;;;277.0;
-530;Kalipe - Peitlerkofel Nordwand;46.66199;11.81621;;ausserhalb_at;False;;;;;;;;
-531;Kami n Kaze - Mur del Pisciadu;46.54075;11.820653;;ausserhalb_at;False;;;;;;;;
-532;Kammerlander-Beikircher, Wasserkopf Nordwand;46.8963;12.0552;;ausserhalb_at;False;;;;;;;;
-533;Kammerwandgrotte - Reichenau;47.71055;15.85388;809.0;nein;False;431.7;Thalhofbach;GGN;431.7;Thalhofbach;< 10 km² Gewässer;;
-534;Karwendeleisfall - Karwendelbahn Mittenwald;47.4304;11.2951;2208.0;ausserhalb_at;False;;;;;;;576.0;
-535;Kasmarie;47.6976;12.7986;623.0;ausserhalb_at;False;;;;;;;;
-536;Kerschhacklfall - Maltatal;47.002901;13.443284;903.0;nein;False;80.6;Mirzbach;OSM;80.0;MALTA;100 km² Gewässer;80.6;
-538;Kessel über Lindenbrunner Wasserfall;47.9942;15.6009;603.0;sicher;True;2.5;Fallbach;OSM;5.1;Fallbach;< 10 km² Gewässer;2.5;
-539;Kesselfall;47.21872282;12.73004293;1075.0;nein;False;233.8;Kaprunerache;GGN;233.8;Kaprunerache;10 km² Gewässer;335.6;
-540;Kesselwände;46.731236;13.010049;682.0;sicher;True;0.7;namenloser Bach;OSM;748.4;;;0.7;
-542;Kitzeck Eisfall;47.15247191;13.29066753;1192.0;sicher;True;10.5;namenloser Bach;OSM;12.6;Theisengraben;< 10 km² Gewässer;10.5;
-543;Klagenfurter Spitze Nordwand Verschneidungsreihe;46.4399;14.1808;1748.0;nein;False;543.6;namenloser Bach;OSM;1239.1;;;543.6;
-545;Kloppbachfälle;50.18552726;7.47233391;213.0;ausserhalb_at;False;;;;;;;;
-546;Knecht Ruprecht - Reintal / Taufers;46.927915;12.044741;;ausserhalb_at;False;;;;;;;;
-547;Kobold - Maltatal;46.997574;13.445777;1005.0;nein;False;662.1;Mirzbach;OSM;258.1;MALTA;100 km² Gewässer;662.1;
-552;Ursprung Eisfall - Reintal / Taufers;46.9310826;12.1159974;2165.0;ausserhalb_at;False;;;;;;;826.1;
-553;Ursprung Couloir - Reintal / Taufers;46.9297176;12.1140834;;ausserhalb_at;False;;;;;;;;
-554;Birthday Crack - Langental;46.5778687;11.7998067;;ausserhalb_at;False;;;;;;;;
-555;Krampen Eisgully;47.6714;15.5326;797.0;wahrscheinlich;True;32.2;Mühlgraben;OSM;32.8;Mühlgraben;< 10 km² Gewässer;32.2;
-556;Kreiselfall;47.5868;12.9801;;ausserhalb_at;False;;;;;;;;
-557;Kreiskogel Ostwand;47.087615;14.555715;2103.0;nein;False;325.8;Unbenanntes Gerinne;GGN;325.8;Unbenanntes Gerinne;< 10 km² Gewässer;326.3;
-558;Kreuzbandfall - Zefretgraben;47.21558226;12.72145987;1193.0;nein;False;112.9;namenloser Bach;OSM;126.0;Zeferetgraben;< 10 km² Gewässer;112.9;
-559;Kruch Zapfen;47.5019;12.7902;723.0;nein;False;199.3;namenloser Bach;OSM;366.0;Saalach;1000 km² Gewässer;199.3;
-560;Kuckucksnest - Nesthorn Nordwestpfeiler;46.4202153;7.9208307;2922.0;ausserhalb_at;False;;;;;;;;
-561;Kulmhammer Eisfälle;47.14399;14.11588;1085.0;nein;False;134.6;Unbenanntes Gerinne;GGN;134.6;Unbenanntes Gerinne;< 10 km² Gewässer;134.7;
-564;La Piera - Langental;46.582477;11.796314;;ausserhalb_at;False;;;;;;;;
-567;Le Tre Grazie - Sappada;46.57545795;12.64664769;;ausserhalb_at;False;;;;;;;;
-568;Lee - Großer Rauchkofel;46.895685;12.040558;;ausserhalb_at;False;;;;;;;;
-571;Let it go - Bletterbachschlucht - Butterloch;46.3625;11.4166;;ausserhalb_at;False;;;;;;;;
-572;Lifeline - Madrisa Nordwand;46.9475;9.887222;2209.0;sicher;True;17.7;namenloser Bach;OSM;579.4;;;17.7;
-574;Linker Breiteneben Fall;47.26582742;13.20827007;932.0;sicher;True;2.3;Forsthausgraben;GGN;2.3;Forsthausgraben;< 10 km² Gewässer;7.3;
-575;Linker Doppellutscher;47.0775;13.0941;1377.0;nein;False;427.5;Nassfelder Ache;GGN;427.5;Nassfelder Ache;10 km² Gewässer;439.3;
-576;Linker Gamseckfall;47.7049;15.6688;1338.0;wahrscheinlich;True;26.3;namenloser Bach;OSM;113.0;Unbenanntes Gerinne;< 10 km² Gewässer;26.3;
-577;Linker Kraftwerksfall;47.76181595;13.18573952;591.0;wahrscheinlich;True;46.7;namenloser Bach;OSM;46.8;Hinterseer Almbach Zubringer hm 1,56;< 10 km² Gewässer;46.7;
-578;Linker Nordportalfall;47.1642;12.5341;1613.0;sicher;True;9.5;Amerbach (At);GGN;9.5;Amerbach (At);< 10 km² Gewässer;287.1;
-579;Linker Schanigbachfall - Mallnitzer Tauerntal;46.995688;13.108487;1778.0;sicher;True;3.2;namenloser Bach;OSM;538.0;TAUERNBACH (Gem. Mallnitz);100 km² Gewässer;3.2;
-580;Linker Schergenwieser Eisfall;47.60109926;11.57641411;767.0;ausserhalb_at;False;;;;;;;;
-581;Linker und Rechter Hochgolling Fall;47.272393;13.767406;2016.0;nein;False;441.2;Steinriesenbach;OSM;449.4;Steinriesenbach;100 km² Gewässer;441.2;
-582;Linker und Rechter Kuanzen Tschatter Eisfall;46.4747454;10.6751054;;ausserhalb_at;False;;;;;;;;
-584;Little Hulk;47.59507;15.13477;1435.0;nein;False;287.4;Trawiesbach;OSM;291.1;Trawiesbach;< 10 km² Gewässer;287.4;
-585;Lo Specchio di Biancaneve - Sappada;46.552921;12.693455;;ausserhalb_at;False;;;;;;;;
-586;Löxalmfall;47.08621793;13.56418848;1200.0;wahrscheinlich;True;34.0;namenloser Bach;OSM;100.4;Mur;10000 km² Gewässer;34.0;
-587;L’onda di Hokusai – Hokusai’s Wave;46.4888;11.649;;ausserhalb_at;False;;;;;;;;
-593;Lujanta - Sella;46.54546;11.8276;;ausserhalb_at;False;;;;;;;;
-595;Lumina - Wildgall Nordostpfeiler;46.9045;12.1369;2923.0;ausserhalb_at;False;;;;;;;;
-596;Lung Eisfall;47.2078786;12.5138998;1286.0;sicher;True;7.0;Amerbach (Af) Lunggraben;GGN;7.0;Amerbach (Af) Lunggraben;< 10 km² Gewässer;7.6;
-597;Lyskamm Nordwand;45.927533;7.838099;3825.0;ausserhalb_at;False;;;;;;;;
-598;Malaga;47.59641121;15.1381731;1480.0;nein;False;387.7;Trawiesbach;OSM;395.1;Trawiesbach;< 10 km² Gewässer;387.7;
-599;Mario - Dösner Tal;46.981804;13.223505;1573.0;nein;False;124.8;Dösenbach;OSM;133.0;DÖSENBACH (Gem. Mallnitz);10 km² Gewässer;124.8;
-601;Matrix;47.59507;15.13477;1435.0;nein;False;287.4;Trawiesbach;OSM;291.1;Trawiesbach;< 10 km² Gewässer;287.4;
-602;Matterhorn Nordwand - Schmid Route;45.98331;7.668894;3195.0;ausserhalb_at;False;;;;;;;;
-603;Mauerblümchen - Sektor Bahnwärter - Hochstegtunnel Gesäuse;47.591667;14.696667;588.0;nein;False;119.8;Handhabenriegelgraben;GGN;119.8;Handhabenriegelgraben;< 10 km² Gewässer;618.5;
-604;Mayerlrampe - Großglockner;47.0784;12.6927;3248.0;nein;False;1019.6;namenloser Bach;OSM;2166.6;Ködnitzbach;10 km² Gewässer;1019.6;
-605;Mein Schatz - Hinteres Seebachtal;47.015751;13.257131;1519.0;nein;False;107.5;Winkelbach;OSM;94.5;MALLNITZBACH;100 km² Gewässer;107.5;
-607;Michltal - Geünter - Eisfall;47.033808;12.305818;1819.0;sicher;True;11.1;namenloser Bach;OSM;343.3;Maurerbach;10 km² Gewässer;11.1;
-608;Milchtrinker Eisfall - Reintal / Taufers;46.9362766;12.0430541;;ausserhalb_at;False;;;;;;;;
-609;Mission Impossible - Langental;46.57563;11.78717;;ausserhalb_at;False;;;;;;;;
-610;Mittlerer Maralmfall - Maltatal;47.03156;13.39284;1350.0;nein;False;131.4;Malta;OSM;132.6;MALTA;100 km² Gewässer;131.4;
-613;Monozack;47.47069;12.84473;744.0;sicher;True;2.9;Buchweissbach;GGN;2.9;Buchweissbach;10 km² Gewässer;3.2;
-616;Morbus Brexit - Aggenstein Nordostwand;47.53762;10.55979;1768.0;ausserhalb_at;False;;;;;;;269.4;
-617;Mordor - Anlauftal;47.0677;13.1259;1823.0;sicher;True;6.5;Mallnitzgrubenbach;GGN;6.5;Mallnitzgrubenbach;< 10 km² Gewässer;106.3;
-618;Mürzstegerfall;47.6802;15.489;788.0;wahrscheinlich;True;26.4;Frostengraben;OSM;22.3;Mürz;1000 km² Gewässer;26.4;
-619;Namenlos - Bletterbachschlucht - Butterloch;46.359213;11.433034;;ausserhalb_at;False;;;;;;;;
-622;No country for old men - Reintal;46.92039;12.00341;;ausserhalb_at;False;;;;;;;;
-626;Nosferatu - Mixedvariante;46.5044;11.1948;;ausserhalb_at;False;;;;;;;;
-627;Now or Never - Göll Ostwand;47.597051;13.0805;1473.0;nein;False;1389.3;Weissenbach;OSM;1384.3;;;1389.3;
-630;Oberer Teil / Thun-Klamm;47.25708298;12.7368021;837.0;sicher;True;10.5;Kaprunerache;GGN;10.5;Kaprunerache;10 km² Gewässer;11.3;
-631;Ötscher Nordwand Mixed;47.8654;15.2096;1549.0;nein;False;297.1;namenloser Bach;OSM;1054.9;;;297.1;
-632;Omikron - Tischbühel Nordwestwand;47.236677;13.431559;1554.0;nein;False;681.6;Abendweidebach;OSM;635.9;;;681.6;
-633;Once in a lifetime - Langental;46.5729;11.8192;;ausserhalb_at;False;;;;;;;;
-634;Ortler Nordostwand - Im Wandel der Zeit;46.50901;10.55737;;ausserhalb_at;False;;;;;;;;
-636;Pallavicinirinne - Großglockner;47.0775;12.6991;3155.0;nein;False;657.4;namenloser Bach;OSM;2047.9;;;657.4;
-638;Para arriba, nach unten e bevilo - Val Mesdi;46.519531;11.826182;;ausserhalb_at;False;;;;;;;;
-639;Phoenix - Hochbrunnerschneide Nordwand;46.63211;12.39096;;ausserhalb_at;False;;;;;;;;
-641;Pisciadu Eisfall - Sella;46.54303;11.83195;;ausserhalb_at;False;;;;;;;;
-644;Pleishornwasserfall;46.5173;10.5282;;ausserhalb_at;False;;;;;;;;
-646;Poolboy - Koflachgraben;46.664095;13.616696;856.0;sicher;True;10.6;Beilbach;OSM;11.6;Beilgraben;< 10 km² Gewässer;10.6;
-648;Präludium Göll Ostwand;47.60055;13.06918;1661.0;nein;False;;;;1571.9;;;;
-650;Psycho Eisfall;47.6446;13.1183;535.0;sicher;True;0.7;Schrambach Kuchl;GGN;0.7;Schrambach Kuchl;< 10 km² Gewässer;2.1;
-652;Punkheitserreger - Aggenstein;47.5379428;10.5606776;1650.0;ausserhalb_at;False;;;;;;;337.4;
-655;Rapunzel - Heiligkreuzkofel;46.623725;11.94862;;ausserhalb_at;False;;;;;;;;
-656;Rauschenburgfall;50.18390598;7.48027325;199.0;ausserhalb_at;False;;;;;;;;
-659;Rechter Doppellutscher;47.0772;13.0947;1429.0;nein;False;451.9;Knappenkarbach;OSM;455.8;Knappenbach;< 10 km² Gewässer;451.9;
-660;Rechter Dreifaltigkeitsfall;47.0097;13.4307;1038.0;nein;False;448.3;Reutnerbach;OSM;146.4;MALTA;100 km² Gewässer;448.3;
-661;Rechter Gamseckfall (Nr.1);47.7043;15.6682;1326.0;wahrscheinlich;True;27.2;namenloser Bach;OSM;101.7;Unbenanntes Gerinne;< 10 km² Gewässer;27.2;
-662;Rechter Nordportalfall;47.1648;12.5345;1583.0;wahrscheinlich;True;71.9;Amerbach (At);GGN;71.9;Amerbach (At);< 10 km² Gewässer;248.8;
-663;Rechter Ödalmfall;47.1552;12.5357;1767.0;sicher;True;13.6;namenloser Bach;OSM;178.4;Amerbach (Ay);< 10 km² Gewässer;13.6;
-664;Rechts von Stella Cadente Sella Campolongopass;46.52862;11.84259;;ausserhalb_at;False;;;;;;;;
-665;Redmixed - Hörndlwand;47.707502;12.586285;;ausserhalb_at;False;;;;;;;;
-666;Reiteralm Eisfall;47.22368154;12.48559713;1054.0;sicher;True;8.8;namenloser Bach;OSM;251.3;Felber Ache;10 km² Gewässer;8.8;
-667;Remember to R.M;47.2189;13.1193;932.0;sicher;True;1.7;Harbach Bad Hofgastein;GGN;1.7;Harbach Bad Hofgastein;< 10 km² Gewässer;1.7;
-671;Rosengartenspitze Ostwand - Dim-Ice;46.452268;11.623963;;ausserhalb_at;False;;;;;;;;
-673;Rotpalfen Schlucht;47.57859648;12.86545383;;ausserhalb_at;False;;;;;;;;
-674;Roundabout - Geierwand-Stubachtal;47.22890208;12.58059025;994.0;sicher;True;4.4;namenloser Bach;OSM;224.4;Stubache;100 km² Gewässer;4.4;
-675;Rubi Love - Rubihorn Nordwand;47.4277;10.3138;;ausserhalb_at;False;;;;;;;;
-677;Ruinenorgel;47.2789;13.0719;957.0;nein;False;295.1;namenloser Bach;OSM;270.3;Gasteinerache;100 km² Gewässer;295.1;
-678;Ruppertsklamm;50.3169;7.62703;96.0;ausserhalb_at;False;;;;;;;;
-680;Säule Karlgraben;47.5799;15.1524;984.0;wahrscheinlich;True;25.9;namenloser Bach;OSM;196.5;Ilgnerbach;10 km² Gewässer;25.9;
-681;Sau hladno! - Cima Tosa;46.1549;10.86504;;ausserhalb_at;False;;;;;;;;
-682;Saukenrinne;47.494;12.8107;710.0;nein;False;132.0;namenloser Bach;OSM;333.9;Labeckbrunnbach;< 10 km² Gewässer;132.0;
-683;Sausender Graben Eisfall;47.5398031;11.33780479;;ausserhalb_at;False;;;;;;;;
-685;Schach Matt - Königspitze Nordwand;46.4855;10.5791;;ausserhalb_at;False;;;;;;;;
-686;Schareck - Grace Line - Rechte Eisrinne;47.048;13.0136;2473.0;nein;False;574.9;Siglitzbach;GGN;574.9;Siglitzbach;< 10 km² Gewässer;779.9;
-689;Schattenspiel - Königspitze Nordostwand;46.4827;10.5831;;ausserhalb_at;False;;;;;;;;
-692;Schauu..;47.25749404;12.73719907;840.0;sicher;True;4.7;Kapruner Ache;OSM;12.3;Kaprunerache;10 km² Gewässer;4.7;
-693;Scheibenauerbrücke - Hieflau Gesäuse;47.599039;14.725674;516.0;fluss_daneben;False;225.1;namenloser Bach;OSM;63.3;Enns;4000 km² Gewässer;225.1;
-694;Schleier Wasserfall - Hallstatt;47.5511;13.6236;668.0;sicher;True;2.8;namenloser Bach;OSM;3.2;Spraterbach;< 10 km² Gewässer;2.8;
-695;Schleierfall;47.8422;15.2207;760.0;sicher;True;12.7;Ötscherbach;OSM;14.8;Ötscherbach;10 km² Gewässer;12.7;
-696;Schlems Doba - Madrisa Nordwand;46.945;9.88555;2494.0;nein;False;147.1;namenloser Bach;OSM;848.4;;;147.1;
-697;Schlund Mixedbereich;47.8155;15.5063;894.0;sicher;True;13.1;Keerbach;OSM;16.5;Schindergraben;< 10 km² Gewässer;13.1;
-698;Schnapp Dir die ....;47.2588;12.7379;803.0;sicher;True;16.2;Kapruner Ache;OSM;16.9;Kaprunerache;10 km² Gewässer;16.2;
-702;Schöntalfall - Feistringgraben;47.5687;15.2609;817.0;sicher;True;6.3;Feistringbach;GGN;6.3;Feistringbach;< 10 km² Gewässer;6.8;
-703;Schöttlkarspitze Westwand;47.4934335;11.3274893;;ausserhalb_at;False;;;;;;;;
-704;Schoßrinn Eisfall;47.7424;12.2978;874.0;ausserhalb_at;False;;;;;;;308.0;
-705;Schottenfeldgasse - Grünseefälle;47.1569;12.6166;1932.0;nein;False;443.7;Weißenbach;OSM;445.2;Weissbach-Stubache;100 km² Gewässer;443.7;
-707;Seebachfall - Tauerntal;47.076405;12.52767;1287.0;fluss_daneben;False;75.2;Hocheckgraben;OSM;25.1;Tauernbach;100 km² Gewässer;75.2;
-708;Seeblick Eisfall - Sparber bei Strobl;47.70093931;13.46224308;763.0;nein;False;263.7;Moosbach-Wolfgangsee;GGN;263.7;Moosbach-Wolfgangsee;< 10 km² Gewässer;496.5;
-709;Seezapfen - Hintersee;47.19427469;12.4691391;1445.0;sicher;True;9.9;Felberache (Ft);GGN;9.9;Felberache (Ft);< 10 km² Gewässer;19.4;
-714;Silmarill;47.8598;15.2766;668.0;nein;False;216.6;namenloser Bach;OSM;93.4;Erlauf (Große Erlauf);500 km² Gewässer;216.6;
-715;Simplbach;47.60925195;13.62804651;536.0;sicher;True;1.5;namenloser Bach;OSM;5.4;Tümpflbach;< 10 km² Gewässer;1.5;
-716;Singing in the Rain;47.2064;12.7316;1449.0;sicher;True;20.4;namenloser Bach;OSM;563.9;Kaprunerache;10 km² Gewässer;20.4;
-717;Sisi`s Alptraum - Loser;47.67136;13.78724;1681.0;nein;False;277.6;namenloser Bach;OSM;551.3;;;277.6;
-720;Solo für zwei;47.04471608;13.0444622;1959.0;nein;False;219.7;Schlapperebenbach;OSM;225.1;Schlapperebenbach;< 10 km² Gewässer;219.7;
-721;solo per un altro hashtag inkl. extension - Val Lasties;46.514304;11.803376;;ausserhalb_at;False;;;;;;;;
-725;Sorejina - Sennesspitze;46.662658;12.012503;;ausserhalb_at;False;;;;;;;;
-726;sot saslonch - Langkofel NO- Wand;46.523688;11.742833;;ausserhalb_at;False;;;;;;;;
-727;Space Shuttle - Kleine Rodelheilspitze;46.542376;11.8109652;;ausserhalb_at;False;;;;;;;;
-729;Speikarena Eisfälle;47.695184;12.912658;1199.0;ausserhalb_at;False;;;;;;;820.1;
-730;Spiegel der Steinernen Jungfrau;47.55753;14.78416;632.0;wahrscheinlich;True;27.1;Radmer Bach;GGN;27.1;Radmer Bach;10 km² Gewässer;28.9;
-732;Spieglein an der Wand;47.05880164;13.02817583;1866.0;nein;False;152.1;Siglitzbach;GGN;152.1;Siglitzbach;< 10 km² Gewässer;152.8;
-733;Spindrift - Murfreit Turm;46.538709;11.801063;;ausserhalb_at;False;;;;;;;;
-735;Spitzmauer Ostwand;47.694052;14.068894;1698.0;nein;False;180.5;namenloser Bach;OSM;920.0;;;180.5;
-738;Stangenwand Ostschlucht;47.60655;15.121951;1898.0;nein;False;789.7;namenloser Bach;OSM;1230.5;Trawiesbach;< 10 km² Gewässer;789.7;
-739;Stangnock Nordwand G1;46.935732;13.774472;1923.0;nein;False;279.7;Karlbach;OSM;284.2;Karlbach (Leobengraben);< 10 km² Gewässer;279.7;
-740;Starkstrom - Enzingerboden;47.16637336;12.62691417;1604.0;nein;False;253.5;Weißenbach;OSM;254.4;Weissbach-Stubache;100 km² Gewässer;253.5;
-742;Steinerne Jungfrau;47.553;14.7914;787.0;sicher;True;18.3;Weissenbach;OSM;19.9;Weißenbach;< 10 km² Gewässer;18.3;
-743;Steinerne Rinne - Mauthner Klamm;46.643235;12.972965;904.0;sicher;True;3.4;namenloser Bach;OSM;143.8;VALENTINBACH (Gem. Kötschach Mauthen);10 km² Gewässer;3.4;
-744;Steinkar Galerie - Felbertauern Nord;47.15030936;12.54388265;1838.0;nein;False;145.2;namenloser Bach;OSM;157.6;Amerbach;10 km² Gewässer;145.2;
-746;Stierkopf - Eibergfall;47.540445;12.179335;574.0;sicher;True;0.2;Steinerne Stiegenbach;OSM;5.5;Steinerne Stiegenbach;< 10 km² Gewässer;0.2;
-747;Streifschuss;46.682835;13.627355;788.0;nein;False;599.4;Kroißenbach;OSM;596.8;;;599.4;
-748;Südwandwächter - Großglockner;47.074606;12.69545325;3659.0;nein;False;1079.5;namenloser Bach;OSM;1807.1;Ködnitzbach;10 km² Gewässer;1079.5;
-749;Sunblocker - Gindlhorn;47.542787;14.055676;959.0;sicher;True;17.8;namenloser Bach;OSM;660.7;;;17.8;
-750;Superdirekte Nordwand - Zugspitze;47.430111;10.986628;1850.0;ausserhalb_at;False;;;;;;;;
-751;Superfeucht - Maltatal;47.0193;13.4057;1285.0;nein;False;362.3;Malta;OSM;363.4;MALTA;100 km² Gewässer;362.3;
-755;Tee mit Rum - Schriesheim;49.46892744;8.67829613;365.0;ausserhalb_at;False;;;;;;;;
-760;The sweet taste oft he unexpected - Koflachgraben;46.668582;13.610253;890.0;nein;False;103.1;Kreuzenbach;OSM;104.2;KREUZENBACH (Gem. Paternion);10 km² Gewässer;103.1;
-761;The Wall;47.29204904;13.50717545;1124.0;sicher;True;8.7;Tauernkarbach;GGN;8.7;Tauernkarbach;< 10 km² Gewässer;24.2;
-762;The White Edition - Gfölaner Bruch;46.5762;10.732241;;ausserhalb_at;False;;;;;;;;
-766;Tigermaul - Langental;46.57136;11.81302;;ausserhalb_at;False;;;;;;;;
-767;Time - Untersberg;47.72367;13.01039;1504.0;nein;False;232.7;Rosittenbach;OSM;650.4;;;232.7;
-768;Titanus Nove - Matlatal;47.02018;13.407126;1222.0;nein;False;220.8;Malta;OSM;223.4;MALTA;100 km² Gewässer;220.8;
-769;Toolf(l)ight - Felbertauern Nord;47.172;12.533;1501.0;sicher;True;8.7;Amerbach;GGN;8.7;Amerbach;10 km² Gewässer;93.2;
-771;Totes Weib - Frein;47.731973;15.48572;857.0;fluss_daneben;False;175.3;namenloser Bach;OSM;8.9;Mürz;1000 km² Gewässer;175.3;
-777;Traunstein Nordwandkessel;47.881307;13.84064;1014.0;nein;False;497.2;Gschliefgraben;GGN;497.2;Gschliefgraben;< 10 km² Gewässer;900.1;
-781;Tristenbach Eisfall - Reintal / Taufers;46.9359022;12.0944238;1792.0;ausserhalb_at;False;;;;;;;;
-782;Tunnel - Perla Azurra - Langental;46.5819753;11.8314164;;ausserhalb_at;False;;;;;;;;
-785;Übungsfälle Grüner See - Seetal;47.5853226;15.3009262;845.0;wahrscheinlich;True;29.3;Seebach;OSM;36.8;Seebach [Stübmingbach];10 km² Gewässer;29.3;
-787;Unterer Teil / Thun-Klamm;47.25882305;12.73826122;794.0;sicher;True;2.8;Kaprunerache;GGN;2.8;Kaprunerache;10 km² Gewässer;4.0;
-790;Vergissmeinnicht;47.11186067;12.98064709;1359.0;sicher;True;16.2;namenloser Bach;OSM;553.5;Huettwinklache;100 km² Gewässer;16.2;
-794;Vorderer Maralmfall - Maltal;47.033216;13.39167;1356.0;nein;False;146.0;Malta;OSM;147.5;MALTA;100 km² Gewässer;146.0;
-795;Vzhodna Smer - Mala Rinka Nordwand;46.3663;14.5723;1881.0;ausserhalb_at;False;;;;;;;;
-796;Wageralm Gully;47.19856303;12.51061678;1409.0;nein;False;205.7;Amerbach (Ah);GGN;205.7;Amerbach (Ah);< 10 km² Gewässer;710.7;
-797;Wageralmfall;47.20144243;12.50946879;1332.0;sicher;True;2.0;Amerbach (Ah);GGN;2.0;Amerbach (Ah);< 10 km² Gewässer;725.7;
-801;Wartepflicht - Felbertauern Nord;47.194;12.511;1671.0;nein;False;346.8;Amerbach;GGN;346.8;Amerbach;10 km² Gewässer;511.4;
-802;Wasserfallweg;47.5785;14.6595;958.0;wahrscheinlich;True;64.2;Ebersangerbach;OSM;73.4;Ebersangerbach;< 10 km² Gewässer;64.2;
-804;Wasserofen - Schneeberg;47.74290039;15.80405028;819.0;sicher;True;13.8;namenloser Bach;OSM;677.8;;;13.8;
-805;Weg der Balkone;47.28736975;12.97399521;714.0;sicher;True;18.4;namenloser Bach;OSM;25.7;Rauriser Ache;100 km² Gewässer;18.4;
-806;Weisse Versuchung - Pflerscher Tribulaun Südwand;46.9798;11.3391;2243.0;ausserhalb_at;False;;;;;;;119.7;
-807;Weisser Hagenfall;47.03639463;13.08707714;2028.0;nein;False;340.5;Weißenbach;OSM;347.3;Nassfelder Ache;10 km² Gewässer;340.5;
-808;Weisser Hai;47.0915;13.1128;1182.0;wahrscheinlich;True;61.0;Hirschkarkogelrunse 2;GGN;61.0;Hirschkarkogelrunse 2;< 10 km² Gewässer;1183.8;
-811;Wer suchet der findet - Torre Vitty;46.5366703;11.8088407;;ausserhalb_at;False;;;;;;;;
-812;White Magic (Direct);47.1389587;11.8209036;827.0;sicher;True;15.8;namenloser Bach;OSM;1.9;Zemmbach;100 km² Gewässer;15.8;
-813;Who let the dogs out - Rosengarten;46.443482;11.613554;;ausserhalb_at;False;;;;;;;;
-816;Wintasun - Maltatal;47.016843;13.406477;1340.0;nein;False;380.2;Malta;OSM;381.5;MALTA;100 km² Gewässer;380.2;
-817;Wurmaul-Eisfall;46.91340568;11.62584192;;ausserhalb_at;False;;;;;;;;
-818;Yaba;47.8579;15.2753;684.0;wahrscheinlich;True;32.7;Kraftwerk Erlaufboden;GGN;32.7;Kraftwerk Erlaufboden;< 10 km² Gewässer;139.4;
-819;Zauber der Vergänglichkeit - Hochbrett;47.50603;13.30892;1651.0;nein;False;1580.4;Lammer;OSM;1517.9;;;1580.4;
-822;Zeit zum Warten - Matlatal;47.0163;13.4062;1421.0;nein;False;368.4;namenloser Bach;OSM;435.0;MALTA;100 km² Gewässer;368.4;
-824;Zimska Smer - Prednja Glava;46.441198;13.771323;;ausserhalb_at;False;;;;;;;;
-825;Zirbeneck Eisfall im Stubachtal;47.1991;12.6326;1735.0;nein;False;90.4;Schrabach Zubringer E;GGN;90.4;Schrabach Zubringer E;< 10 km² Gewässer;93.5;
-826;Zirmol - Reintal;46.93967969;12.06095409;;ausserhalb_at;False;;;;;;;;
-828;Zsigmondycouloir - Zsigmondykopf am Elfer;46.630379;12.375499;;ausserhalb_at;False;;;;;;;;
-829;"Zugspitze Nordwand, ""Gazert/Völcker"", ""1.Mai""";47.43027;10.9921509;2079.0;ausserhalb_at;False;;;;;;;;
-831;Zylinder;47.1589;12.534;1728.0;wahrscheinlich;True;26.1;Amerbach (Aw);GGN;26.1;Amerbach (Aw);< 10 km² Gewässer;26.9;
-832;Karlesfall;46.93018;10.90365;2476.0;sicher;True;12.4;namenloser Bach;OSM;320.9;Pitze;100 km² Gewässer;12.4;
-833;Mikrakulix - Stubaital;47.018569;11.205707;1548.0;nein;False;392.8;Schellergrüblbach;OSM;235.2;Ruetz;100 km² Gewässer;392.8;
-834;Utopia - Reintal / Taufers;46.93201;12.04487;1769.0;ausserhalb_at;False;;;;;;;;
-835;Tomb Raider - Ochsengarten;47.220537;10.924584;1557.0;nein;False;304.2;Nederbach;OSM;304.9;Stuibenbach;10 km² Gewässer;304.2;
-839;Bafflfall Sellrain;47.197003;11.138227;1440.0;sicher;True;0.0;Baflbach;GGN;0.0;Baflbach;< 10 km² Gewässer;17.7;
-840;Rinne und Ghostbusters Ochsengarten;47.223299;10.922524;1405.0;nein;False;5.9;Stuibenbach;GGN;5.9;Stuibenbach;10 km² Gewässer;6.3;"Koordinate am Stuibenbach (Talbach), Eis an Felsstufe im Südhang; siehe Schmelzwasser-Rechnung"
-841;Sir Max - Ochsengarten;47.220712;10.922288;1499.0;nein;False;206.8;Nederbach;OSM;207.2;Stuibenbach;10 km² Gewässer;206.8;
-843;Eis am Stiel - Ochsengarten;47.219804;10.894159;1183.0;sicher;True;7.1;Stuibenbach;GGN;7.1;Stuibenbach;10 km² Gewässer;7.2;
-844;Mischbachfall - Neustift Stubaital;47.068606;11.260456;1180.0;sicher;True;2.7;Mischbach;GGN;2.7;Mischbach;< 10 km² Gewässer;2.7;
-845;Falbesuner Eisfall - Stubaital;47.058638;11.24035;1228.0;sicher;True;7.7;Reisentalbach;GGN;7.7;Reisentalbach;< 10 km² Gewässer;7.9;
-846;Schau mal Mama, Ich bin ein Kletterer!;47.1490902;12.5401533;1849.0;nein;False;143.3;Amerbach;OSM;152.0;Amerbach;10 km² Gewässer;143.3;
-849;Harte Schale, weicher Kern - Kundler Klamm;47.445183;11.98931;618.0;sicher;True;6.6;Wildschönauer Ache;GGN;6.6;Wildschönauer Ache;10 km² Gewässer;7.0;
-850;Wasserstufe - Kundler Klamm;47.46134;11.98948;539.0;sicher;True;20.6;Wildschönauer Ache;GGN;20.6;Wildschönauer Ache;10 km² Gewässer;22.3;
-851;Pfeilerzwiefacher - Hochstaufen;47.75614;12.85531;1362.0;ausserhalb_at;False;;;;;;;;
-852;Laktose Frei - Weißzint Nordwand;46.970572;11.746629;3045.0;nein;False;1412.1;Schlegeisbach;OSM;1419.0;;;1412.1;
-855;Seigesbachfall - Sellrain;47.20969;11.205368;1027.0;sicher;True;20.4;Seigesbach;GGN;20.4;Seigesbach;< 10 km² Gewässer;23.0;
-856;Zehentfall - Sellrain;47.201741;11.191238;1152.0;sicher;True;1.2;Urfalltal;GGN;1.2;Urfalltal;< 10 km² Gewässer;3.5;
-857;Linke Zehentfälle - Sellrain;47.202787;11.192408;1145.0;wahrscheinlich;True;41.9;Zehent-Runsen;GGN;41.9;Zehent-Runsen;< 10 km² Gewässer;46.4;
-858;Stuppen Eisfall - Sellrain;47.197499;11.177816;1350.0;sicher;True;9.6;Stockerbach;GGN;9.6;Stockerbach;< 10 km² Gewässer;20.5;
-860;Gasthausfall Sellrain;47.133863;11.144117;1755.0;sicher;True;2.1;Schönlisensbach;GGN;2.1;Schönlisensbach;< 10 km² Gewässer;2.1;
-861;Soul Reaver - Ochsengarten;47.220341;10.925968;1594.0;nein;False;361.1;Nederbach;OSM;362.6;Stuibenbach;10 km² Gewässer;361.1;
-863;Serles Kaskade - Serles;47.13423;11.379177;2064.0;nein;False;502.9;Griesbach;OSM;634.8;;;502.9;
-865;7ter Himmel - Am Himmel;47.97851;15.532564;667.0;sicher;True;3.5;namenloser Bach;OSM;8.2;UG. [Zubringer Engleitengraben];< 10 km² Gewässer;3.5;
-866;Krumau Eisfall;47.572538;14.521775;881.0;sicher;True;10.9;Schüttgraben;GGN;10.9;Schüttgraben;< 10 km² Gewässer;14.5;
-867;Himmelspforte - Am Himmel;47.9818;15.541369;689.0;nein;False;144.6;UG. [Engleitengraben];GGN;144.6;UG. [Engleitengraben];< 10 km² Gewässer;185.6;
-868;Mirafall - Am Himmel;47.980371;15.539896;654.0;sicher;True;1.2;namenloser Bach;OSM;44.2;UG. [Engleitengraben];< 10 km² Gewässer;1.2;
-869;Bahnarena - Hieflau Gesäuse;47.597842;14.726962;543.0;nein;False;382.2;namenloser Bach;OSM;78.6;Enns;4000 km² Gewässer;382.2;
+uid;name;latitude;longitude;elevation_m;klasse;bachgespeist;abstand_bach_m;bach;bach_quelle;abstand_ggn_m;ggn_gewaesser;ggn_kategorie;abstand_osm_bach_m;notiz;dgm_a0_km2;dgm_a15_km2;dgm_gefaelle15_grad;dgm_neigung30_grad;klasse_karte
+1;Mannerschnitte;47.18785309;10.91448647;967.0;nein;False;374.9;Holderbach;OSM;376.5;Holderbach;< 10 km² Gewässer;374.9;;0.03377;0.0338;36.8;41.8;nein
+2;Baselayer;47.18157945;10.92174323;1357.0;nein;False;411.2;Acherbach;OSM;418.2;Acherbach;< 10 km² Gewässer;411.2;;0.0048;0.00483;38.4;40.0;nein
+3;Zapfenstreich;47.1814644;10.90196581;983.0;nein;False;180.1;Habicher Seebach;GGN;180.1;Habicher Seebach;< 10 km² Gewässer;180.6;;0.009;0.00903;28.5;29.6;nein
+6;Kalte Dusche;47.17457496;10.91958106;1206.0;nein;False;259.9;Braunrinne;GGN;259.9;Braunrinne;< 10 km² Gewässer;292.3;;0.0001;0.0036;59.2;56.4;nein
+9;Golden Shower;47.15611614;10.9050394;1107.0;nein;False;179.5;Klammbach;OSM;180.2;Klammbach;< 10 km² Gewässer;179.5;;0.0051;0.00583;40.3;53.3;nein
+10;Reichalm Fall;47.16324699;10.94194281;1614.0;nein;False;90.2;Bach2;GGN;90.2;Bach2;< 10 km² Gewässer;122.5;;0.00193;0.04038;62.6;59.0;nein
+11;Dripping Elegance;47.12597744;10.90943499;1773.0;nein;False;1262.1;Fundusbach;OSM;1022.0;Ötztaler Ache;500 km² Gewässer;1262.1;;0.00575;0.01432;38.3;42.5;nein
+12;Nachtfalter;47.10893708;10.95374477;1255.0;nein;False;280.5;Espaner Bach;OSM;257.4;Ötztaler Ache;500 km² Gewässer;280.5;;0.00115;0.01358;66.3;47.8;nein
+13;Spongebob;47.10119125;10.96701683;1746.0;seitenwand;False;53.9;Auerbach;OSM;54.0;Auerbach;< 10 km² Gewässer;53.9;;0.00015;0.00032;44.2;47.4;wahrscheinlich
+15;Triple Direkt;47.0869413;10.94041113;1280.0;nein;False;234.1;Dunkelrinne;OSM;234.9;Dunkelrinne;< 10 km² Gewässer;234.1;;0.00178;0.00215;2.7;40.2;nein
+16;Guillotine;47.08371193;10.944314;1196.0;seitenwand;False;41.3;Lehnbach;OSM;41.6;Lehnbach;< 10 km² Gewässer;41.3;;0.00105;0.00108;18.3;20.7;wahrscheinlich
+17;Mixed Klettergarten Liftspur;47.08286448;10.96371174;1193.0;nein;False;304.4;namenloser Bach;OSM;372.9;k.A.;< 10 km² Gewässer;304.4;;0.00097;0.00143;32.3;38.1;nein
+18;Esso Mixed;47.07002952;10.97153602;1205.0;nein;False;139.0;Fuchsrinne;OSM;139.7;Fuchsrinne;< 10 km² Gewässer;139.0;;0.003;0.00302;40.4;50.4;nein
+20;Burgsteiner Mixed;47.06117835;10.96930442;1340.0;nein;False;212.7;Klammlasbach;GGN;212.7;Klammlasbach;10 km² Gewässer;424.4;;0.04902;0.04945;42.1;51.9;nein
+21;Mixed Klettergebiet;47.05883952;10.96612868;1280.0;seitenwand;False;33.8;Klammlasbach;GGN;33.8;Klammlasbach;10 km² Gewässer;72.1;;0.00052;0.0006;70.1;70.9;wahrscheinlich
+25;Via Ali;47.06047859;10.94324338;2009.0;durch_eisfall;True;47.4;Innerer Astlehnbach;OSM;47.7;Innerer Astlehnbach;< 10 km² Gewässer;47.4;;0.12823;0.12825;41.6;57.5;wahrscheinlich
+26;Lucky Strike;47.01162268;10.96634326;1773.0;seitenwand;False;46.1;Pollesbach;GGN;46.1;Pollesbach;10 km² Gewässer;46.6;;0.0071;0.18475;1.4;19.0;wahrscheinlich
+27;Fritz Phantom;47.00661867;10.9737247;2487.0;nein;False;642.1;Winkelbach;OSM;644.4;Winkelbach;< 10 km² Gewässer;642.1;;0.00038;0.0204;32.0;63.9;nein
+28;Waldesruh Ralley - Bichlfall;47.02797391;10.99501338;1285.0;durch_eisfall;True;7.3;Bichlbach;GGN;7.3;Bichlbach;< 10 km² Gewässer;8.0;;0.78685;0.7871;9.3;18.3;sicher
+29;Taufenbachfall (ohne Vorhang);47.02183284;10.99564764;1240.0;nein;False;546.2;Pollesbach;OSM;188.3;Ötztaler Ache;500 km² Gewässer;546.2;;0.0021;0.00337;0.4;1.5;nein
+32;Rätselburg;47.0081575;10.99938127;1502.0;nein;False;176.4;Winkelbach;OSM;177.0;Winkelbach;< 10 km² Gewässer;176.4;;5e-05;0.00063;66.8;50.9;nein
+34;Namenlos;46.97334271;11.01845886;1698.0;nein;False;445.9;Rauhlehnbach;OSM;447.6;Rauhlehnbach;< 10 km² Gewässer;445.9;;0.00958;0.01615;39.9;55.3;nein
+35;Hohe Brücke;46.90466547;10.96714096;1698.0;durch_eisfall;True;63.6;namenloser Bach;OSM;35.8;Ötztaler Ache;500 km² Gewässer;63.6;;0.08223;0.08225;53.6;32.6;wahrscheinlich
+36;Testgolla;47.09844413;10.95780488;1205.0;seitenwand;False;30.0;Auerbach;OSM;45.5;Auerbach;< 10 km² Gewässer;30.0;;0.00717;0.00722;7.8;28.5;wahrscheinlich
+37;Klettergarten Oberried - Eispark;47.07646018;10.94993127;1173.0;seitenwand;False;51.4;Unterrieder Bach;OSM;51.6;Unterrieder Bach;10 km² Gewässer;51.4;;0.00035;0.04902;0.9;35.0;wahrscheinlich
+38;Zwieselsteinfälle;46.94276424;11.0333006;1713.0;nein;False;142.2;Brunnenkogelbach;GGN;142.2;Brunnenkogelbach;< 10 km² Gewässer;216.7;;0.0005;0.00057;44.7;61.9;nein
+39;Kühlenkar Wasserfall;47.05703252;11.05611148;2130.0;nur_dgm;True;470.0;Fischbach;OSM;472.0;Fischbach;10 km² Gewässer;470.0;;0.35378;0.35413;36.8;54.7;nein
+40;Bachfalle;47.08530919;11.05938377;2323.0;seitenwand;False;56.4;Winnebach;GGN;56.4;Winnebach;10 km² Gewässer;56.5;;0.00097;0.00402;33.4;39.8;wahrscheinlich
+41;Wütenbach/Kaisers;46.98954212;11.0200582;1506.0;seitenwand;False;52.0;Wütenbach;OSM;52.1;Wütenbach;< 10 km² Gewässer;52.0;;0.0004;0.25267;30.5;53.3;wahrscheinlich
+45;Herbstgold;46.9564;10.96579;2235.0;nein;False;180.0;Rettenbach;OSM;180.6;Rettenbach;10 km² Gewässer;180.0;;0.00045;0.00118;59.8;48.0;nein
+46;Forsttechnik;47.01761;10.99537;1286.0;nur_dgm;True;473.2;Aschbach;OSM;79.6;Ötztaler Ache;500 km² Gewässer;473.2;;0.08155;0.08157;32.8;42.8;nein
+48;Venter Eisfall;46.8562;10.912953;1926.0;seitenwand;False;38.0;Niedertalbach;GGN;38.0;Niedertalbach;10 km² Gewässer;620.8;;0.00022;0.00052;9.1;37.8;wahrscheinlich
+49;24 hours of freedom - Sagwand;47.028754;11.628868;2450.0;nein;False;786.0;Alpeiner Bach;OSM;789.2;Alpeinerbach;10 km² Gewässer;786.0;;0.00133;0.0405;37.5;40.1;nein
+50;3. Zwerg;47.01676544;11.1960125;1485.0;fluss_daneben;False;272.0;namenloser Bach;OSM;60.3;Ruetz;100 km² Gewässer;272.0;;0.00068;0.00202;20.1;16.0;fluss_daneben
+52;Adieu Konni - Geierkopf-Nordwand;47.522008;10.8802915;1629.0;nein;False;468.6;namenloser Bach;OSM;1291.5;;;468.6;;0.00825;0.00827;30.8;30.0;nein
+53;Amore Fragile;46.9288;10.495;1187.0;seitenwand;False;15.9;Kirchtalbach;OSM;16.6;Kirchtalbach;< 10 km² Gewässer;15.9;;0.00047;0.00085;37.5;47.4;sicher
+54;Amphitrite;47.014;11.5028;1435.0;nein;False;238.5;Sill;OSM;233.5;Sill;500 km² Gewässer;238.5;;0.00235;0.00237;31.7;43.9;nein
+55;Aria 51 - Laserz Nordwand;46.776166;12.81022;1884.0;nein;False;504.0;Dorfbach - Lavant, Auerlingbach;OSM;505.5;;;504.0;;0.00085;0.00088;76.7;65.6;nein
+56;Art of Freedom - Serles;47.1305388;11.3843588;1918.0;nein;False;1049.3;Griesbach;OSM;1196.8;;;1049.3;;0.0021;0.00213;30.2;28.9;nein
+57;Asylzapfen in St. Gertraudi;47.4039;11.8442;697.0;nein;False;709.2;Holzriese;OSM;558.6;Ziller;1000 km² Gewässer;709.2;;0.00038;0.0004;38.1;39.3;nein
+58;Auf alten Spuren;47.0794;11.6799;2445.0;nein;False;197.6;Kleiner Kunerbach;OSM;198.2;Kleiner Kunerbach;< 10 km² Gewässer;197.6;;0.03315;0.03318;32.1;40.3;nein
+59;Aufnahmeprüfung - Tauerntal;47.083;12.5253;1398.0;nein;False;174.0;Stallkogelgräben;OSM;169.0;Tauernbach;100 km² Gewässer;174.0;;0.0002;0.00032;40.1;44.6;nein
+61;Badlands - Sagwandspitze;47.03044;11.61888;2513.0;nein;False;568.1;Alpeiner Bach;OSM;570.2;Alpeinerbach;10 km² Gewässer;568.1;;0.00072;0.00075;41.8;54.1;nein
+63;Bananenecke - Großglockner;47.070089;12.69519;3219.0;nein;False;1331.9;Ködnitzbach;GGN;1331.9;Ködnitzbach;10 km² Gewässer;1492.0;;0.01367;0.0137;36.6;52.4;nein
+64;Bayerisch Schottische Wintergames - Westlicher Geierkopf;47.518127;10.863208;1769.0;nein;False;621.2;Teufelstal;OSM;1548.6;;;621.2;;0.01915;0.03603;31.0;41.2;nein
+65;Beilfall Beilfälle - Fernautal;47.0015136;11.1491723;2111.0;nein;False;219.0;Fernaubach;GGN;219.0;Fernaubach;10 km² Gewässer;219.1;;0.00135;0.00137;38.8;46.3;nein
+66;Berufsschule - Treffauer;47.55863386;12.28288876;1796.0;nein;False;551.0;namenloser Bach;OSM;1055.6;;;551.0;;0.0002;0.03302;29.9;33.4;nein
+68;Besinnungsweg;47.0718;11.3267;1586.0;durch_eisfall;True;20.8;Pinnisbach;GGN;20.8;Pinnisbach;10 km² Gewässer;21.0;;0.01277;0.0128;13.1;12.1;sicher
+69;Bichelerstal Eisfall;47.078;11.2775;1341.0;durch_eisfall;True;7.8;Steinbichelersbach;GGN;7.8;Steinbichelersbach;< 10 km² Gewässer;7.9;;0.41392;0.47205;25.8;41.7;sicher
+70;Bierfahrerbeifahrer - Kuhkopf;47.4413578;11.4543422;1313.0;nein;False;235.5;Torbach;GGN;235.5;Torbach;< 10 km² Gewässer;415.6;;0.00137;0.00143;25.7;42.8;nein
+71;Big Brother is watching you - Freiwandspitze;47.037022;12.686294;2275.0;nein;False;236.2;Ködnitzbach;OSM;236.7;Ködnitzbach;10 km² Gewässer;236.2;;0.00063;0.00065;42.9;50.7;nein
+72;Black Denim - Ochsengarten;47.22065;10.89899;1278.0;nein;False;133.1;Nederbach;OSM;133.6;Stuibenbach;10 km² Gewässer;133.1;;0.0268;0.02707;28.2;37.0;nein
+73;Boandlkramer;47.364;12.2751;1713.0;nein;False;198.5;Steichergraben;OSM;199.1;Steichergraben;< 10 km² Gewässer;198.5;;0.0014;0.00252;11.1;18.4;nein
+74;Bruad Henn;47.47237279;12.07189322;762.0;nein;False;249.8;Wörgler Bach;GGN;249.8;Wörgler Bach;10 km² Gewässer;259.0;;0.0046;0.00545;18.4;25.7;nein
+75;CapiTalismuskritik - Burgschrofen Kraspestal;47.191304;11.064919;1999.0;seitenwand;False;54.2;Kraspesbach r.;GGN;54.2;Kraspesbach r.;10 km² Gewässer;56.5;;0.00075;0.00217;59.5;59.1;wahrscheinlich
+76;Catwalk - Hohe Warte;47.035614;11.612;2084.0;nein;False;406.7;Alpeiner Bach;OSM;408.2;Alpeinerbach;10 km² Gewässer;406.7;;0.00172;0.01675;31.4;40.3;nein
+77;Clean isch tot;47.5182;10.6226;2053.0;nein;False;140.9;namenloser Bach;OSM;1340.3;;;140.9;;5e-05;0.0001;34.4;40.0;nein
+78;Daily Dose of Luck - Pinnistal;47.07649;11.347103;2157.0;nur_dgm;True;944.8;Nennesbach;OSM;946.7;;;944.8;;0.07425;0.0749;33.1;49.6;nein
+79;Das 3. Leben - Großglockner;47.0717;12.6921;3338.0;nein;False;1427.0;Ködnitzbach;GGN;1427.0;Ködnitzbach;10 km² Gewässer;1488.1;;0.00355;0.01348;41.8;53.7;nein
+80;Das fünfte Element;47.3727;11.3587;1199.0;nur_dgm;True;484.0;Breitgrieskarbach;OSM;482.2;Isar;4000 km² Gewässer;484.0;;0.55875;0.55922;23.7;42.9;nein
+81;Das letzte Einhorn;47.09244868;10.81863642;1583.0;nein;False;355.3;Hairlachbach;OSM;344.2;Pitze;100 km² Gewässer;355.3;;0.00045;0.02035;64.1;60.8;nein
+84;Der weiße Hai - Innergschlöß;47.1276686;12.4607334;1759.0;nein;False;172.4;Gschlössbach;GGN;172.4;Gschlössbach;10 km² Gewässer;426.2;;0.01225;0.01227;40.8;40.1;nein
+85;Die Kohlebagger von Lützerath - Maningkogel;47.19245827;10.96333822;2571.0;nein;False;208.9;namenloser Bach;OSM;1107.7;;;208.9;;0.00017;0.0004;53.6;51.8;nein
+86;Die Linken Zwerge;47.0163;11.199;1583.0;seitenwand;False;44.8;Pfniggenbachl;GGN;44.8;Pfniggenbachl;< 10 km² Gewässer;70.9;;0.00057;0.00108;19.1;42.3;wahrscheinlich
+87;Die Uralte;47.45578459;11.98940992;576.0;durch_eisfall;True;23.5;Wildschönauer Ache;GGN;23.5;Wildschönauer Ache;10 km² Gewässer;31.9;;0.02102;0.02185;0.1;38.9;sicher
+89;Domenicus;47.1147;11.1405;1865.0;seitenwand;False;57.9;namenloser Bach;OSM;62.9;Großer Horntalbach;< 10 km² Gewässer;57.9;;0.00055;0.00057;34.8;49.0;wahrscheinlich
+92;Drecksau - Defreggental;46.9177334;12.4287316;1319.0;nein;False;248.0;Gsaritzer Almbach;OSM;249.2;Gsaritzer Almbach;< 10 km² Gewässer;248.0;;0.00187;0.0019;36.3;42.5;nein
+95;Eibergfall;47.54338492;12.18181293;742.0;nein;False;297.8;Steinerne Stiegenbach;OSM;299.4;Steinerne Stiegenbach;< 10 km² Gewässer;297.8;;0.00047;0.00955;46.8;41.5;nein
+96;Eintagsfliege;47.10936;10.80075;1379.0;nein;False;453.2;Grünbach;OSM;306.9;Pitze;100 km² Gewässer;453.2;;0.0004;0.00047;36.6;50.8;nein
+97;Eisarena Brunnalm;46.885;12.3509;2042.0;seitenwand;False;33.6;namenloser Bach;OSM;269.3;Bruggeralmbach;10 km² Gewässer;33.6;;0.00022;0.00422;40.2;40.5;wahrscheinlich
+98;Eisarena Umbaltal - Sektor Flying Dutchman;47.011;12.2867;1740.0;nein;False;250.9;Zopatnitzenbach;OSM;115.8;Isel;1000 km² Gewässer;250.9;;0.0065;0.00653;27.9;27.9;nein
+102;Eiswelt Taschachschlucht Pitztal;46.9576729;10.869486;1712.0;seitenwand;False;1.0;Taschachbach;GGN;1.0;Taschachbach;10 km² Gewässer;1.2;;0.00095;0.01188;0.0;43.3;sicher
+103;Eremit - Amphitheater Pinnisalm;47.070523;11.327456;1710.0;nein;False;163.0;Pinnisbach;GGN;163.0;Pinnisbach;10 km² Gewässer;163.0;;0.00095;0.00263;48.7;50.5;nein
+105;Fear Control - Schwarze Wand;46.9966175;11.3679942;1921.0;nein;False;1440.9;Kogbach - Rio Covolo;OSM;1347.2;;;1440.9;;0.0008;0.39877;12.7;17.0;nein
+106;Fear of the dark - Zwölferkogel Nordwand;47.192544;11.002741;2357.0;nein;False;498.5;Längentalbach;OSM;500.4;Längentalbach;< 10 km² Gewässer;498.5;;0.03467;0.0352;30.2;34.7;nein
+109;First Base;47.1253;12.0079;1354.0;nur_dgm;True;387.8;namenloser Bach;OSM;175.1;Ziller;1000 km² Gewässer;387.8;;0.14017;0.14022;21.9;34.7;nein
+111;Friends of moss - Zwölferkogel Nordwand;47.192898;11.009772;2614.0;nein;False;876.6;Längentalbach;GGN;876.6;Längentalbach;< 10 km² Gewässer;912.8;;0.00068;0.0007;51.7;53.4;nein
+112;Frosnitzfall;47.04673;12.49409;1361.0;durch_eisfall;True;7.0;namenloser Bach;OSM;12.5;Fritschnitzbach;< 10 km² Gewässer;7.0;;0.14228;1.47723;27.5;28.3;sicher
+114;Gaia - Seebenwände;47.3745;10.9419;1443.0;durch_eisfall;True;32.4;Seebenbach;GGN;32.4;Seebenbach;< 10 km² Gewässer;32.6;;0.0429;0.04292;36.7;37.5;wahrscheinlich
+115;Gaisalmfall - Achensee;47.4779;11.7008;975.0;nur_dgm;True;239.5;Gaisalmgraben;OSM;601.2;;;239.5;;0.11142;0.11145;66.8;54.4;nein
+116;Gamsleichfall;47.2226;10.9883;1864.0;nein;False;164.0;Nederbach;OSM;164.7;Stuibenbach;10 km² Gewässer;164.0;;0.00013;0.11768;32.2;47.4;nein
+117;Ganot Nordwandrinne;46.962523;12.707483;2504.0;nein;False;558.1;namenloser Bach;OSM;1097.9;;;558.1;;0.00135;0.08297;37.0;46.9;nein
+118;Gelber Fluss - Kaunertal;46.9684276;10.7435852;1694.0;nein;False;349.2;Rostizbach;OSM;324.3;Fagge;100 km² Gewässer;349.2;;0.0005;0.00125;53.8;57.2;nein
+119;Gernkopf Eisfälle;47.59382102;12.47591972;684.0;seitenwand;False;30.4;namenloser Bach;OSM;159.5;Großache, Tiroler Achen;1000 km² Gewässer;30.4;;0.00028;0.00235;34.3;40.3;wahrscheinlich
+120;Gorillas im Nebel - Patsch Süd;46.9235225;12.2490558;1959.0;nur_dgm;True;116.5;Himmelgräben;OSM;116.7;Himmelgräben;< 10 km² Gewässer;116.5;;0.07998;0.08017;35.7;53.3;nein
+121;Grawa Eisfall Stubaital;47.013238;11.189137;1515.0;durch_eisfall;True;2.9;Sulzenaubach;OSM;5.6;Sulzenaubach;10 km² Gewässer;2.9;;0.14633;0.14695;8.7;18.1;sicher
+126;Grünkar Eisfall;47.1045;11.9963;1572.0;nein;False;159.8;Sunderbach;GGN;159.8;Sunderbach;10 km² Gewässer;451.7;;0.00565;0.2546;29.5;31.5;nein
+127;Gruß in den Himmel - Schwarze Wand Nordostwand;47.104918;12.372436;3213.0;nein;False;1087.1;namenloser Bach;OSM;2956.9;Gschlössbach;10 km² Gewässer;1087.1;;0.00063;0.00077;38.1;54.5;nein
+132;Hallensteinfall;47.0527;11.4858;1143.0;fluss_daneben;False;387.1;Grabentalbach;OSM;8.7;Sill;500 km² Gewässer;387.1;;0.0402;0.0402;0.0;28.0;fluss_daneben
+133;Harvest & Phreak;47.1125211;10.80486059;1215.0;fluss_daneben;False;155.4;Grünbach;OSM;25.1;Pitze;100 km² Gewässer;155.4;;0.00135;0.0042;4.7;39.9;fluss_daneben
+141;Hohe Kirche Nordverschneidung;47.034775;11.609877;2206.0;nein;False;584.0;Alpeiner Bach;OSM;585.9;Alpeinerbach;10 km² Gewässer;584.0;;0.0006;0.0316;32.5;46.4;nein
+143;Homozack;47.083;12.5253;1398.0;nein;False;174.0;Stallkogelgräben;OSM;169.0;Tauernbach;100 km² Gewässer;174.0;;0.0002;0.00032;40.1;44.6;nein
+145;Ice patrol - Stinkerfälle;47.451874;10.899612;1329.0;seitenwand;False;74.0;Weißnehnbach;OSM;624.3;;;74.0;;0.00047;0.0009;37.2;50.1;wahrscheinlich
+148;Institutionalized 2023 - Axamer Lizum;47.1824321;11.2931482;1962.0;nein;False;155.4;namenloser Bach;OSM;160.3;Grubenbach;< 10 km² Gewässer;155.4;;0.0018;0.04735;21.5;25.9;nein
+150;King Kong;47.1189;10.4713;1147.0;nein;False;570.1;Geigerbach;OSM;277.1;Rosanna;100 km² Gewässer;570.1;;0.0111;0.01843;41.2;39.1;nein
+151;Kitzmörderfall;47.09875929;10.8103323;1569.0;durch_eisfall;True;2.9;namenloser Bach;OSM;104.6;Karbach;< 10 km² Gewässer;2.9;;0.01082;0.0115;46.8;40.9;sicher
+154;Kraftwerksfall;47.10711385;11.13799095;1957.0;durch_eisfall;True;4.6;Unterer Lüsener Bach;OSM;23.0;Unterer Lisenser Bach;< 10 km² Gewässer;4.6;;0.91482;0.91485;68.8;56.0;sicher
+156;Kühtaibacherl - Eisfall;47.2213;10.9276;1524.0;nein;False;323.7;Nederbach;OSM;324.4;Stuibenbach;10 km² Gewässer;323.7;;0.00013;0.01027;29.5;38.7;nein
+158;Last Exit 4146 - Muttenkopf;47.01886327;11.36547232;2237.0;nein;False;;;;1238.3;;;;;0.00143;0.00145;32.0;41.1;nein
+159;Lasur d`amour - Pinnistal;47.0705;11.3271;1681.0;nein;False;140.0;Pinnisbach;OSM;140.2;Pinnisbach;10 km² Gewässer;140.0;;0.03097;0.0322;28.6;49.6;nein
+160;Lavantner Kolmfall;46.778059;12.847744;1522.0;nein;False;113.1;Tiefenbach;OSM;113.5;Tiefenbach;< 10 km² Gewässer;113.1;;0.0068;0.00705;47.0;61.3;nein
+161;Lawinenexpress - Pitztal;47.023063;10.861877;1590.0;nein;False;224.1;Hirschpillbach;OSM;229.7;Hirschpillbach;< 10 km² Gewässer;224.1;;0.00013;0.04292;37.8;54.8;nein
+163;Linker Köpflalmfall;47.1368;11.9943;1192.0;durch_eisfall;True;5.4;Hechenbergbach;GGN;5.4;Hechenbergbach;< 10 km² Gewässer;5.5;;0.86513;1.06655;20.5;33.3;sicher
+164;Linker Kraftwerksfall;47.1078733;11.13876343;2032.0;seitenwand;False;34.6;namenloser Bach;OSM;125.8;Unterer Lisenser Bach;< 10 km² Gewässer;34.6;;0.00057;0.00068;55.9;59.1;wahrscheinlich
+165;Linker Westwandfall - Kleiner Magner;47.11124;12.03935;1801.0;nur_dgm;True;101.0;namenloser Bach;OSM;306.7;Hundskehlbach;10 km² Gewässer;101.0;;0.1531;0.1533;30.1;50.9;nein
+166;Linker Zwingenfall;47.1045;11.1364;2053.0;nein;False;172.0;Unterer Lüsener Bach;OSM;172.6;Unterer Lisenser Bach;< 10 km² Gewässer;172.0;von Carlos bewertet: nein;0.01795;0.05747;21.4;57.9;fluss_daneben
+167;Little Joys For Bigger Happiness;47.04916;11.65013;3047.0;nein;False;977.8;namenloser Bach;OSM;1312.6;;;977.8;;0.00103;0.00147;25.7;38.1;nein
+168;Lost in Pollywood - Ralfkopf;46.961264;12.711184;2514.0;nein;False;715.7;namenloser Bach;OSM;1249.3;;;715.7;von Carlos bewertet: nein;0.00985;0.00988;40.4;51.1;nein
+169;Lüsener Fernerkogel Nordwand;47.1002;11.1135;2846.0;nein;False;979.9;Längentaler Bach;OSM;982.8;Längentaler Bach;10 km² Gewässer;979.9;;0.0005;0.0042;47.1;58.2;nein
+170;Luibisbodenfall - Eisprinzessinen Pitztal;47.048409;10.864032;1438.0;seitenwand;False;19.8;Stillebach;GGN;19.8;Stillebach;< 10 km² Gewässer;19.8;;0.00075;0.0008;35.5;40.7;sicher
+171;Mac Mapi - Krinnenspitze;47.47563613;10.58586359;1808.0;nein;False;754.9;Weißenbach;OSM;1267.7;;;754.9;;0.00015;0.00017;42.9;48.6;nein
+173;Männer mit Moral - Pinnisalm;47.07412;11.33196;1663.0;nein;False;231.9;Pinnisbach;OSM;232.5;Pinnisbach;10 km² Gewässer;231.9;;0.0002;0.02067;21.0;54.7;nein
+174;Marchlehnfall;46.97691444;10.87543488;1851.0;durch_eisfall;True;4.0;Marchlehnbach;GGN;4.0;Marchlehnbach;< 10 km² Gewässer;4.2;;0.36205;0.3623;30.5;43.2;sicher
+175;Mariafall - Achensee;47.4558;11.698;1067.0;durch_eisfall;True;0.2;namenloser Bach;OSM;847.1;;;0.2;;0.21125;0.21275;20.5;50.2;sicher
+176;Mc Drive Eisfall;47.3781;11.8305;727.0;nur_dgm;True;472.3;Öxlbach;OSM;474.3;Öxlbach;10 km² Gewässer;472.3;;0.10622;0.10625;38.4;47.9;nein
+177;Mitterndorfer Eisfall Kufstein;47.5765;12.1801;606.0;seitenwand;False;7.7;Mitterndorfer Bach;OSM;9.0;Kreuzbach;< 10 km² Gewässer;7.7;;0.00178;0.0026;0.0;27.5;sicher
+178;Moonwalk - Hohe Warte;47.0362;11.616;1970.0;nein;False;207.7;Alpeiner Bach;OSM;208.0;Alpeinerbach;10 km² Gewässer;207.7;;0.0004;0.10147;30.6;42.0;nein
+181;Nameless - Neurur;47.0260029;10.8609432;1637.0;nein;False;417.2;namenloser Bach;OSM;417.6;Innerer Pirchelbach;< 10 km² Gewässer;417.2;;0.00042;0.10387;35.6;39.6;nein
+182;Irzweg - Irzwände;47.2322424;11.0146259;2530.0;nein;False;555.8;Nederbach;OSM;558.6;Stuibenbach;10 km² Gewässer;555.8;von Carlos bewertet: nein;0.00013;0.0024;34.1;37.4;nein
+183;Notwegfall;46.93893885;10.8984375;2160.0;nur_dgm;True;273.5;Pitze;OSM;273.8;Pitze;100 km² Gewässer;273.5;;0.1502;0.15022;38.1;44.7;nein
+184;Oberer Grawa Eisfall Stubaital;47.010992;11.186804;1621.0;nein;False;280.3;Sulzenaubach;OSM;280.9;Sulzenaubach;10 km² Gewässer;280.3;;0.00022;0.06653;28.0;30.1;nein
+185;Obstanser Wasserfall - Obstanser Eisfall;46.6981105;12.4920904;1611.0;durch_eisfall;True;9.7;Zubringer;GGN;9.7;Zubringer;< 10 km² Gewässer;27.7;;0.0198;0.01982;29.4;37.1;sicher
+186;Eispark Osttirol;47.1262;12.4787;1540.0;fluss_daneben;False;128.6;Tauernbach;OSM;35.5;Tauernbach;100 km² Gewässer;128.6;;0.01642;0.02123;1.9;20.7;fluss_daneben
+189;Pechtl Arena & Zapfen;47.61082877;12.46471882;684.0;nein;False;165.8;namenloser Bach;OSM;166.2;Entwässerungsgerinne;< 10 km² Gewässer;165.8;;0.0004;0.00093;36.3;44.3;nein
+190;Pechtl Gully - Erpfendorf;47.61173312;12.46364594;669.0;nein;False;203.9;namenloser Bach;OSM;204.5;Entwässerungsgerinne;< 10 km² Gewässer;203.9;;0.0014;0.00143;36.1;36.2;nein
+191;Pendling Eisfall;47.5695;12.1116;1292.0;nein;False;150.5;namenloser Bach;OSM;809.0;;;150.5;;0.00077;0.00095;37.9;51.4;nein
+193;Pick`n Weed - Maningkogl Nordwand;47.1929;10.9606;2580.0;nein;False;356.5;namenloser Bach;OSM;1311.9;;;356.5;;0.00063;0.01342;35.2;46.0;nein
+194;Pinzgeralm Eisfall;47.6431;12.4469;641.0;seitenwand;False;61.0;namenloser Bach;OSM;227.3;Großache, Tiroler Achen;1000 km² Gewässer;61.0;;0.0028;0.00282;27.9;33.0;wahrscheinlich
+196;Gallyer - Pitztaler Eisrinne;46.98364866;10.8772587;1929.0;durch_eisfall;True;11.0;Reiselebach;OSM;11.6;Reiselebach;< 10 km² Gewässer;11.0;;0.5571;0.55812;37.3;46.4;sicher
+197;Plan B, Zwölferkogel Nordwand;47.1925;11.008;2571.0;nein;False;790.9;Längentalbach;GGN;790.9;Längentalbach;< 10 km² Gewässer;815.1;;0.00013;0.00032;49.7;52.4;nein
+198;Plattkogel Eisfall;47.17873858;10.99179983;2348.0;nein;False;94.0;namenloser Bach;OSM;170.8;Längentalbach;< 10 km² Gewässer;94.0;;0.00022;0.00025;59.7;55.8;nein
+199;Point 2598 Diagonale;47.186796;11.034211;2389.0;nein;False;317.4;namenloser Bach;OSM;424.1;Finstertalbach;< 10 km² Gewässer;317.4;;0.0008;0.00093;34.4;38.4;nein
+200;Rabenwand Eisfall;47.0555;11.7575;1535.0;nur_dgm;True;116.4;namenloser Bach;OSM;407.0;Zemmbach;100 km² Gewässer;116.4;;0.09093;0.0917;25.4;59.3;nein
+202;Rechte Nordwestwand - Schrammacher;47.04014;11.57676;1343.0;nein;False;265.1;Alpeiner Bach;OSM;265.9;Alpeinerbach;10 km² Gewässer;265.1;;0.00068;0.00082;4.8;5.2;nein
+203;Rechter Flittneralm Eisfall;47.0456;11.5917;1486.0;durch_eisfall;True;58.7;Alpeiner Bach;OSM;100.7;Alpeinerbach;10 km² Gewässer;58.7;;0.03855;0.06132;4.3;15.1;wahrscheinlich
+205;Rechter Westwandfall - Kleiner Magner;47.1102;12.03933;1852.0;nein;False;183.7;namenloser Bach;OSM;290.0;Hundskehlbach;10 km² Gewässer;183.7;;7e-05;0.0008;56.2;50.5;nein
+206;Reislehn Eisfall;46.98357591;10.87882519;2046.0;seitenwand;False;34.4;Reiselebach;GGN;34.4;Reiselebach;< 10 km² Gewässer;35.0;;0.00032;0.0004;52.5;54.9;wahrscheinlich
+207;Rocket Rustical - Teischnitztal;47.055932;12.6796681;2795.0;nein;False;233.8;namenloser Bach;OSM;694.6;;;233.8;;0.0086;0.00895;37.7;32.3;nein
+209;Rofelewand Nordwand - Nordwandballett;47.034852;10.823735;2835.0;nein;False;;;;1660.1;;;;;0.02538;0.04408;37.2;38.8;nein
+210;Rolle Eisfall - Zillertal;47.1118;11.8057;990.0;durch_eisfall;True;116.2;namenloser Bach;OSM;103.0;Zemmbach;100 km² Gewässer;116.2;von Carlos bewertet: ja, kleiner Bach;0.09108;0.09133;27.2;46.5;nein
+212;Rumpelstilzchen - Burgschrofen Kraspestal;47.19127272;11.06475592;2005.0;seitenwand;False;46.6;Kraspesbach r.;GGN;46.6;Kraspesbach r.;10 km² Gewässer;48.0;;0.00035;0.00068;61.0;60.2;wahrscheinlich
+213;Russisches Roulette - Kristallwand Nordostwand;47.09641;12.3989;2781.0;seitenwand;False;15.8;namenloser Bach;OSM;1586.3;;;15.8;;0.00975;0.01455;41.1;52.4;sicher
+214;Sägebach Eisfälle;46.72005884;12.42527125;1676.0;seitenwand;False;43.3;Sägebach;OSM;44.0;Sägebach;10 km² Gewässer;43.3;;0.00225;0.00585;25.1;28.4;wahrscheinlich
+215;Sagfälle;47.2537;11.6168;1057.0;seitenwand;False;32.1;Eggenbach;GGN;32.1;Eggenbach;< 10 km² Gewässer;32.4;;0.00165;0.00168;36.5;36.2;wahrscheinlich
+216;Sagwandspitze - Mittelpfeiler-Couloir;47.0309208;11.6265771;2336.0;nein;False;490.3;Alpeiner Bach;OSM;492.4;Alpeinerbach;10 km² Gewässer;490.3;;0.0313;0.03168;11.0;15.2;nein
+217;Sagzahnverschneidung - Sagwand;47.027997;11.631448;2552.0;nein;False;971.2;Alpeiner Bach;OSM;974.7;Alpeinerbach;10 km² Gewässer;971.2;;0.01027;0.01035;43.9;50.6;nein
+219;Schattseitfall;47.1246;11.9991;1446.0;seitenwand;False;17.0;namenloser Bach;OSM;376.4;Ziller;1000 km² Gewässer;17.0;;0.00052;0.00075;34.4;45.6;sicher
+220;Scheisskluppenfall;47.1976;11.1273;1602.0;nein;False;443.1;Zirmbach;OSM;445.3;Zirmbach;10 km² Gewässer;443.1;;0.001;0.00108;34.1;45.3;nein
+221;Schildalm Eisfall;47.10192186;12.50621796;1506.0;durch_eisfall;True;0.4;Schildbach;OSM;7.8;Schildbach;< 10 km² Gewässer;0.4;;0.87033;0.8706;13.4;29.7;sicher
+222;Schitter Eisfall - Neustift Stubaital;47.10213389;11.30815029;1187.0;durch_eisfall;True;1.7;Schuttertalbach;OSM;1.8;Schuttertalbach;< 10 km² Gewässer;1.7;;0.72015;0.72027;48.0;52.3;sicher
+224;Schneelehnfall;46.95400485;10.88491917;1888.0;nur_dgm;True;203.7;namenloser Bach;OSM;220.1;Pitze;100 km² Gewässer;203.7;;0.2073;0.2077;26.3;47.4;nein
+227;Schrammacher Diagonale;47.02895;11.63195;2479.0;nein;False;921.0;Alpeiner Bach;OSM;924.1;Alpeinerbach;10 km² Gewässer;921.0;;0.0001;0.0097;36.0;38.6;nein
+228;Schrammacher Nordwand Direttissima;47.03742457;11.64965208;2964.0;nein;False;330.6;Unterschrammachbach;OSM;332.3;Unterschrammabach;< 10 km² Gewässer;330.6;;0.00025;0.00028;41.3;38.2;nein
+231;Schwarze Witwe;47.04742;11.61647;2023.0;nein;False;166.8;namenloser Bach;OSM;723.2;Alpeinerbach;10 km² Gewässer;166.8;;0.00135;0.0659;29.9;30.1;nein
+232;Schwerer als ein lockerer Arch - Beilfall Großen Trögler;47.0006227;11.1519643;2210.0;nein;False;316.1;namenloser Bach;OSM;396.8;Fernaubach;10 km² Gewässer;316.1;;0.00063;0.00065;38.2;36.2;nein
+234;Seirlöcherkogel Eisfall - Pitztal;47.0319389;10.8629323;1491.0;nein;False;89.4;namenloser Bach;OSM;93.9;Innerer Pirchelbach;< 10 km² Gewässer;89.4;;0.00063;0.04378;22.4;23.3;nein
+235;Seirlöcherkogelfall;47.03880402;10.85972786;1618.0;nur_dgm;True;186.8;namenloser Bach;OSM;328.3;Pitze;100 km² Gewässer;186.8;;0.18635;0.18638;50.2;52.7;nein
+236;Serfauserfeld Eisfall;47.047;10.6316;1093.0;seitenwand;False;10.0;Beutelbach;GGN;10.0;Beutelbach;10 km² Gewässer;14.6;;0.00243;0.00622;1.0;56.4;sicher
+239;Sintflut - Niederer Prijakt Nordwand;46.91594;12.70626;2572.0;nein;False;324.7;namenloser Bach;OSM;1160.8;;;324.7;;0.00032;0.00125;26.0;54.5;nein
+240;Sonnenkönig - Patsch Süd;46.92355;12.250045;2018.0;nein;False;191.4;Himmelgräben;OSM;191.5;Himmelgräben;< 10 km² Gewässer;191.4;;0.00047;0.00103;39.0;49.4;nein
+241;Spannagel Gully;47.07597;11.6631759;2613.0;nein;False;93.9;namenloser Bach;OSM;699.1;;;93.9;;5e-05;0.00575;0.0;15.1;nein
+242;Spinnenbein;47.010683;10.69719672;2141.0;nur_dgm;True;119.7;namenloser Bach;OSM;189.8;Stalanzer Bach;10 km² Gewässer;119.7;;0.0559;0.05593;27.8;47.2;nein
+243;Stalingrad - Grubenkarspitze;47.382133;11.529989;1657.0;nein;False;371.1;Enger Grundbach;OSM;624.4;;;371.1;;0.00122;0.00248;58.2;55.4;nein
+244;Stalingrad - Haidachstellwand NO-Wand;47.44474248;11.78511143;1824.0;nein;False;750.5;namenloser Bach;OSM;1897.0;;;750.5;;0.00358;0.0036;24.9;26.0;nein
+248;Bachfalle;47.0236;10.8712;1636.0;durch_eisfall;True;5.9;Sturpenrinnerbach;GGN;5.9;Sturpenrinnerbach;< 10 km² Gewässer;6.1;;0.3368;0.3372;55.3;52.1;sicher
+250;Sulzenauer Eisfall;46.99876105;11.18416786;1906.0;durch_eisfall;True;1.5;Sulzenaubach;OSM;2.0;Sulzenaubach;10 km² Gewässer;1.5;;0.03103;0.03107;29.9;34.9;sicher
+251;Sunblocker 2;47.0453;11.5904;1474.0;seitenwand;False;30.1;Alpeiner Bach;OSM;114.2;Alpeinerbach;10 km² Gewässer;30.1;;0.00137;0.03272;18.5;20.8;wahrscheinlich
+252;Sunblocker;47.0453;11.5895;1472.0;seitenwand;False;37.1;Alpeiner Bach;OSM;142.6;Alpeinerbach;10 km² Gewässer;37.1;;0.00108;0.00143;17.9;40.3;wahrscheinlich
+253;Sunday Explorer;46.957971;10.882287;1993.0;nein;False;370.8;Pitze;OSM;363.8;Pitze;100 km² Gewässer;370.8;;0.00017;0.00038;34.7;36.1;nein
+254;Sundays for future - Glödis;46.962661;12.723854;2897.0;nein;False;775.7;Lesachbach;OSM;779.6;;;775.7;;0.00602;0.00635;25.5;28.5;nein
+258;Teufelskralle;47.009;10.6956;2152.0;seitenwand;False;25.8;Stalanzer Bach;OSM;26.4;Stalanzer Bach;10 km² Gewässer;25.8;;0.00175;0.02835;64.5;56.7;wahrscheinlich
+259;The Big Corner - Sulzkogel Westschulter;47.182479;11.00152;2562.0;nein;False;370.8;namenloser Bach;OSM;758.0;Längentalbach;< 10 km² Gewässer;370.8;;0.0004;0.00055;35.0;39.6;nein
+261;The Icefactor - Westlicher Geierkopf Nordwand;47.5189;10.8657;1723.0;nein;False;728.2;Teufelstal;OSM;1682.8;;;728.2;;0.0312;0.03472;63.0;44.8;nein
+262;The Wind Corner;47.00838964;10.69394588;2158.0;durch_eisfall;True;1.6;namenloser Bach;OSM;164.6;Stalanzer Bach;10 km² Gewässer;1.6;;0.07408;0.07412;29.2;54.2;sicher
+263;Thriller - Hohe Warte;47.033896;11.617838;2174.0;nein;False;321.0;Alpeiner Bach;OSM;322.8;Alpeinerbach;10 km² Gewässer;321.0;;0.00097;0.001;52.7;55.8;nein
+264;Tränen der Sehnsucht;46.983;10.8795;2068.0;seitenwand;False;9.6;Reiselebach;GGN;9.6;Reiselebach;< 10 km² Gewässer;10.2;;0.00045;0.5374;29.8;57.0;sicher
+265;Tristenkopf - Nordrinne;47.3306701;11.9578378;2178.0;nein;False;164.4;namenloser Bach;OSM;857.2;;;164.4;;0.00022;0.00035;44.6;51.2;nein
+266;"Urfall direct ""Eierpecker""";47.0049;11.2253;1813.0;nur_dgm;True;85.1;Langentalbach;OSM;85.3;Langentalbach;10 km² Gewässer;85.1;;0.2386;0.23983;42.3;54.3;nein
+270;Vordere Reiselehn Eisfall;46.98398579;10.87792397;1991.0;seitenwand;False;29.9;namenloser Bach;OSM;66.7;Reiselebach;< 10 km² Gewässer;29.9;;0.00028;0.0291;38.4;40.5;wahrscheinlich
+271;Vorderer Brunnenkogel Nordwand;47.08481647;11.0951272;2539.0;seitenwand;False;13.6;Längentaler Bach;OSM;14.3;Längentaler Bach;10 km² Gewässer;13.6;;0.00095;0.01943;12.8;12.4;sicher
+272;Vorderer Brunnenkogel Nordwestpfeiler;47.0843;11.1024;2863.0;nein;False;502.6;Längentaler Bach;OSM;503.5;Längentaler Bach;10 km² Gewässer;502.6;;0.00455;0.00458;34.5;35.3;nein
+273;Vorhang Pinnistal;47.0717;11.3288;1720.0;nein;False;155.3;Pinnisbach;GGN;155.3;Pinnisbach;10 km² Gewässer;155.7;;0.00265;0.00455;49.5;49.2;nein
+274;Walk the Line - Zwölferkogel Nordwestwand;47.19017909;11.00117683;2497.0;nein;False;657.0;Längentalbach;OSM;659.2;Längentalbach;< 10 km² Gewässer;657.0;;0.00045;0.00047;40.3;46.5;nein
+275;Warnschuss;47.45677142;10.51410913;1476.0;nein;False;195.3;namenloser Bach;OSM;284.0;Traualpbach;< 10 km² Gewässer;195.3;;0.0043;0.00432;43.7;50.3;nein
+276;Wasserfall - Nasse Wand;47.454348;11.987379;575.0;durch_eisfall;True;13.2;Wildschönauer Ache;OSM;14.4;Wildschönauer Ache;10 km² Gewässer;13.2;;0.01335;0.1177;0.6;35.5;sicher
+277;Wechnerwand Nordwand - Plan W;47.1874;10.97087;2476.0;nein;False;443.7;namenloser Bach;OSM;778.1;Längentalbach;< 10 km² Gewässer;443.7;von Carlos bewertet: nein;0.0003;0.0009;37.7;51.9;nein
+278;Weißbachgraben Eisfälle;47.57720654;12.62947083;823.0;seitenwand;False;8.4;namenloser Bach;OSM;410.9;Metzgergraben;< 10 km² Gewässer;8.4;;0.0003;0.20633;22.6;42.3;sicher
+290;Winter-Variante am Fußstein;47.0472224;11.6421466;2726.0;nein;False;590.8;namenloser Bach;OSM;1183.8;;;590.8;;0.00178;0.0023;33.0;49.6;nein
+291;Wüde Henn;47.47192315;12.06401825;848.0;nein;False;148.2;Latreinbach;GGN;148.2;Latreinbach;< 10 km² Gewässer;150.6;;0.00097;0.0025;49.6;45.6;nein
+292;Wunschkonzert - Rosshag Eisfall;47.0841;11.7645;1186.0;durch_eisfall;True;8.8;Himmerlrinnenbach;GGN;8.8;Himmerlrinnenbach;< 10 km² Gewässer;9.2;;0.57283;0.57357;24.8;41.9;sicher
+293;Xice - Niederer Prijakt Westwand;46.91358;12.70585;2729.0;nein;False;562.1;namenloser Bach;OSM;1343.0;;;562.1;;0.00175;0.01767;33.2;48.8;nein
+294;Zedlacher Eisfall - Tauerntal;47.02621;12.51287;1349.0;durch_eisfall;True;10.7;Weissenbach;GGN;10.7;Weissenbach;< 10 km² Gewässer;10.7;;0.02107;0.02175;29.7;39.4;sicher
+295;Zemmschlucht Eisfall;47.1405;11.8232;801.0;fluss_daneben;False;228.8;namenloser Bach;OSM;45.8;Zemmbach;100 km² Gewässer;228.8;;0.00025;0.0004;38.5;43.6;fluss_daneben
+296;Zemmschlucht Eisschild;47.1429;11.8299;766.0;durch_eisfall;True;796.8;namenloser Bach;OSM;35.8;Zemmbach;100 km² Gewässer;796.8;von Carlos bewertet: ja, kleiner Bach (ja aber nicht der bach der aus oopen topo kommt);0.00068;0.04018;59.4;52.9;fluss_daneben
+299;Nordwandprinzessin - Zwölferkogel Nordwand;47.19047073;11.00349426;2645.0;fluss_daneben;False;717.0;Längentalbach;OSM;720.1;Längentalbach;< 10 km² Gewässer;717.0;;0.00015;0.00057;54.3;57.0;fluss_daneben
+300;30 Jahre Frieden - Kessel Eisarena;47.7324;13.696;809.0;durch_eisfall;True;23.8;Kesselbach;GGN;23.8;Kesselbach;< 10 km² Gewässer;26.9;;0.24393;0.38433;49.8;34.9;sicher
+301;50m Zapfen;47.77311196;13.19682777;701.0;fluss_daneben;False;369.2;namenloser Bach;OSM;45.2;Oberalm;100 km² Gewässer;369.2;;0.0043;0.00605;53.3;48.5;fluss_daneben
+302;747 Variante - Jumbo Jet - Langental;46.57109;11.81658;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+303;A-Vitamin - Altenberg;47.703;15.6649;1355.0;nein;False;237.4;namenloser Bach;OSM;284.7;Unbenanntes Gerinne;< 10 km² Gewässer;237.4;;0.0002;0.00025;80.2;46.7;nein
+304;Ad Astra - Mittagsspitze;47.308155;10.189742;1487.0;seitenwand;False;37.2;namenloser Bach;OSM;52.7;k.A.;< 10 km² Gewässer;37.2;;0.00015;0.00137;32.3;43.8;wahrscheinlich
+305;Adrenalin;47.0838;13.0917;1356.0;nein;False;197.3;namenloser Bach;OSM;197.7;Nassfelder Ache;10 km² Gewässer;197.3;;0.02937;0.0294;61.2;62.4;nein
+306;Affogato - Reintal;46.912223;11.990054;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+309;Akarfall;47.1026;13.2114;1324.0;seitenwand;False;22.1;Rettbach;OSM;23.0;Rettbach;< 10 km² Gewässer;22.1;;0.00057;0.0006;29.6;39.7;sicher
+310;Al Dente - Rosengarten;46.445692;11.61579;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+311;Aldischlauch;47.6572;13.0368;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+312;Alice im Wunderland;47.3671;15.4622;898.0;seitenwand;False;7.8;namenloser Bach;OSM;11.1;Unbenanntes Gerinne;< 10 km² Gewässer;7.8;;0.00047;0.00715;10.2;35.5;sicher
+314;Alles in Buddha - Hinteres Seebachtal;47.01617;13.25555;1498.0;fluss_daneben;False;102.8;Winkelbach;OSM;59.3;MALLNITZBACH;100 km² Gewässer;102.8;;0.55865;0.59485;3.7;8.7;fluss_daneben
+315;Altenberg Nr. 6;47.6964;15.6699;1285.0;nur_dgm;True;148.1;namenloser Bach;OSM;317.8;Grabner-Grabenbach;< 10 km² Gewässer;148.1;;0.43933;0.43955;28.4;42.5;nein
+316;Aluhol - Maltatal;47.0104;13.4317;958.0;nur_dgm;True;350.3;Reutnerbach;OSM;41.5;MALTA;100 km² Gewässer;350.3;;0.06135;0.06165;25.5;45.6;fluss_daneben
+317;Amersee Eisfall;47.1446;12.5439;2034.0;durch_eisfall;True;41.5;Amerbach;OSM;53.9;Amerbach;10 km² Gewässer;41.5;von Carlos bewertet: ja, grosser Bach;0.00477;0.0049;43.0;51.2;wahrscheinlich
+318;Amertaler Eisfall - Felbertauern;47.1548566;12.5356571;1836.0;durch_eisfall;True;8.6;namenloser Bach;OSM;198.0;Amerbach (Ay);< 10 km² Gewässer;8.6;;0.15645;0.15877;78.7;60.3;sicher
+319;Anderl-Lindner-Gedenkweg - Aggenstein Ostgipfel Nordwand;47.53732544;10.56064478;1792.0;ausserhalb_at;False;;;;;;;330.1;;;;;;ausserhalb_at
+320;Angerer Eisklettergarten - Reintal / Taufers;46.944;12.08182;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+321;Antrisch und Urig - Reintal / Taufers;46.9327816;12.120279;2277.0;ausserhalb_at;False;;;;;;;874.7;;;;;;ausserhalb_at
+322;Aquädukt - Wasserkopf Nordwand;46.896235;12.050235;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+323;Aramis Eisfall;47.6443;13.1182;565.0;seitenwand;False;13.2;namenloser Bach;OSM;33.3;Schrambach Kuchl;< 10 km² Gewässer;13.2;;0.0099;0.01022;33.5;45.9;sicher
+324;Argos - Reintal;46.921396;12.016372;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+325;Astner - Troi - Monte Cristallo Nordwand;46.5758149;12.2048031;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+327;Aug um Aug - Maltatal;46.993236;13.450032;1082.0;nein;False;1186.3;Mirzbach;OSM;271.3;MALTA;100 km² Gewässer;1186.3;;0.00605;0.00637;33.6;56.4;nein
+328;Aug um Aug - Grünseefälle;47.157214;12.616682;1864.0;nein;False;418.5;Weißenbach;OSM;423.4;Weissbach-Stubache;100 km² Gewässer;418.5;;0.04047;0.04055;33.2;39.7;nein
+329;Aurona - Zehner;46.622794;11.959408;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+330;Außerstein Eisfall;46.9705;11.3312;1469.0;ausserhalb_at;False;;;;;;;547.7;;;;;;ausserhalb_at
+331;AV - Eisschlauch;47.729;15.7555;1069.0;nein;False;131.3;Großes Höllental;GGN;131.3;Großes Höllental;< 10 km² Gewässer;505.7;;0.00057;0.00622;43.3;53.9;nein
+332;Avatar- Pordoi Nordwestwand;46.505141;11.805432;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+333;B-Vitamin - Altenberg;47.703;15.6649;1355.0;nein;False;237.4;namenloser Bach;OSM;284.7;Unbenanntes Gerinne;< 10 km² Gewässer;237.4;;0.0002;0.00025;80.2;46.7;nein
+334;Back to the roots;47.2039;12.2469;1291.0;durch_eisfall;True;20.1;Hopffeldbach;GGN;20.1;Hopffeldbach;< 10 km² Gewässer;33.6;;0.49817;0.4984;30.3;60.4;sicher
+335;Backline - Hochgall Nordwand;46.917701;12.147701;2994.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+336;Bärenköpfe Ostrinne;47.1448;12.5255;2608.0;nein;False;309.3;Amerbach (A1b);GGN;309.3;Amerbach (A1b);< 10 km² Gewässer;614.8;;0.00042;0.00045;54.9;56.7;nein
+338;Barba Bianca - Val Travenanzes;46.578384;12.066997;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+339;Bauarbeiterdekolleté - Koflachgraben;46.665186;13.620508;822.0;durch_eisfall;True;1.9;Stadelbach;OSM;15.0;Stadlgraben;< 10 km² Gewässer;1.9;;0.18523;0.1854;30.8;60.1;sicher
+340;Baubau - Traunik;46.451021;13.648479;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+341;Beauty of Aurina - Rauchkofel Nordwand Rücken;46.964235;11.992546;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+344;Berserker;46.882;9.58214;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+346;Black Pearl - Anlauftal;47.0656678;13.1358814;1691.0;nein;False;29.8;Langewandbach;GGN;29.8;Langewandbach;< 10 km² Gewässer;30.8;von Carlos bewertet: nein;0.19182;0.1926;38.6;53.6;wahrscheinlich
+347;Blue Steel;47.8658;15.2655;653.0;durch_eisfall;True;23.2;UG. [Erlauf (Große Erlauf)];GGN;23.2;UG. [Erlauf (Große Erlauf)];< 10 km² Gewässer;126.0;;0.02658;0.02788;38.3;56.3;sicher
+348;Bonanza - Thiersee;47.584595;12.1215531;638.0;durch_eisfall;True;6.3;Untererbach;GGN;6.3;Untererbach;< 10 km² Gewässer;6.9;;0.59423;0.59537;11.6;21.8;sicher
+349;Bow man - Glemmtal;47.36111;12.76655;1161.0;nein;False;384.4;Schrambachgraben;OSM;385.6;Schrambachgraben;< 10 km² Gewässer;384.4;;0.00477;0.00495;41.5;57.5;nein
+350;Braune Spur;47.1638;12.6222;1658.0;seitenwand;False;21.4;Weißenbach;OSM;10.5;Weissbach-Stubache;100 km² Gewässer;21.4;;0.00035;0.06545;13.2;47.1;sicher
+351;Brause;47.5495;13.6155;672.0;durch_eisfall;True;6.3;Lauterbach;GGN;6.3;Lauterbach;< 10 km² Gewässer;7.7;;0.24795;0.27427;3.9;38.5;sicher
+354;Buchwald Eisfall;46.468523;11.21324;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+356;Bumiller Pfeiler;46.3856;9.95499;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+357;Bussardwaldfall - Mallnitzer Tauerntal;46.995259;13.124862;1481.0;nein;False;486.9;Mallnitzbach;OSM;497.2;TAUERNBACH (Gem. Mallnitz);100 km² Gewässer;486.9;;0.00525;0.42362;21.8;44.5;nein
+359;Cascata della Madonnina;46.183;10.4752;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+361;Cassiopeo - Val Lasties;46.51566;11.80817;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+363;Chimichanga;47.7003;12.7978;708.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+364;Chohiba;47.0868;13.1006;1257.0;nur_dgm;True;201.8;Nassfelder Ache;GGN;201.8;Nassfelder Ache;10 km² Gewässer;682.5;;0.0693;0.06935;36.0;46.3;nein
+365;Christ - Baum Rauristal - Kolm Saigurn;47.0665;12.9827;1710.0;nein;False;89.8;namenloser Bach;OSM;109.5;Barbarafallgraben;< 10 km² Gewässer;89.8;;0.00112;0.00115;78.3;50.9;nein
+366;Christmas Present;47.2064;12.731;1444.0;seitenwand;False;36.1;namenloser Bach;OSM;519.9;Kaprunerache;10 km² Gewässer;36.1;;0.00245;0.06832;28.3;50.8;wahrscheinlich
+371;Columbus - Maltatal;47.0149;13.4251;1026.0;seitenwand;False;22.6;Malta;OSM;26.5;MALTA;100 km² Gewässer;22.6;;0.0019;0.00193;35.3;37.8;sicher
+372;Comelle - Val di Gares;46.306749;11.882662;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+374;Couloir Holzknecht - Langkofel;46.51788;11.73699;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+375;Couloir Mistica - Innerkoflerturm;46.511;11.7271;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+376;Countless hours - Hintersee;47.191394;12.471352;1316.0;seitenwand;False;73.4;namenloser Bach;OSM;110.6;Felberache (Ft);< 10 km² Gewässer;73.4;;0.00052;0.00293;36.0;36.0;wahrscheinlich
+377;Crazy Diamond - Reintal;46.9354;12.0512;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+378;Creag Dhubh na Caillich Dry Tooling Crag;56.842331;-5.026777;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+379;Culo sporgente - Kolfuschg;46.538525;11.830087;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+380;Damokles - Mölltal Kaltenbrunnerwald;46.881593;12.891214;1115.0;nein;False;221.9;KLAMPFWIESENBACH (Gem. Winklern);GGN;221.9;KLAMPFWIESENBACH (Gem. Winklern);< 10 km² Gewässer;724.9;;0.00025;0.00455;50.5;47.5;nein
+383;Das Schwert des Damokles - Colfuschg;46.54301;11.85402;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+384;Deep Blue;47.8653;15.2671;636.0;seitenwand;False;61.4;UG. [Erlauf (Große Erlauf)];GGN;61.4;UG. [Erlauf (Große Erlauf)];< 10 km² Gewässer;149.5;;0.00025;0.00055;34.9;46.2;wahrscheinlich
+385;Defensive Zone - Vorderes Seebachtal;47.016116;13.202077;1501.0;nein;False;401.0;namenloser Bach;OSM;346.1;MALLNITZBACH;100 km² Gewässer;401.0;;0.00013;0.009;48.8;53.3;nein
+386;Der blaue Engel - Tourmäuer;47.8654;15.266;645.0;seitenwand;False;1.6;Kraftwerk Erlaufboden;GGN;1.6;Kraftwerk Erlaufboden;< 10 km² Gewässer;155.6;;0.0038;0.0041;37.0;53.8;sicher
+387;Der gespaltene König - Pflerscher Tribulaun Südwand;46.98350595;11.33628379;2642.0;ausserhalb_at;False;;;;;;;202.9;;;;;;ausserhalb_at
+390;Der seltene Heinrich - Wildgall Nordostwand;46.903364;12.138297;2854.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+391;Der weiße Pinguin - Außergschlöß;47.1252526;12.4609621;1685.0;nein;False;75.1;Gschlössbach;GGN;75.1;Gschlössbach;10 km² Gewässer;449.5;;0.00065;0.00108;0.0;16.9;nein
+392;Desni Slap - Prisank;46.432066;13.761646;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+395;Die 3 Musketiere - Maltal;46.988337;13.373505;1326.0;nein;False;496.4;GÖßBACH;GGN;496.4;GÖßBACH;10 km² Gewässer;499.9;;0.0008;0.0218;30.7;37.3;nein
+396;Die Abenteuer des Augie March;47.10426;12.6481;2703.0;nein;False;839.4;namenloser Bach;OSM;1678.9;;;839.4;;0.0069;0.007;34.7;50.7;nein
+397;Die Brücke von Khazad -Dûm;47.6032;15.1138;1717.0;nur_dgm;True;289.1;namenloser Bach;OSM;1217.7;Trawiesbach;< 10 km² Gewässer;289.1;;0.2146;0.2147;40.4;55.3;nein
+398;Die linke Hand des Teufels - Pirschschneid;47.55104;11.4732;957.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+399;Diesbachfall;47.4987;12.8041;715.0;durch_eisfall;True;7.7;Dießbach;OSM;9.8;Diessbach;10 km² Gewässer;7.7;;0.3833;0.38333;19.7;35.3;sicher
+400;Direkt Nord - Mittlerer Maurerkeeskopf;47.07629;12.26722;3292.0;nein;False;915.6;namenloser Bach;OSM;1687.1;;;915.6;;0.00045;0.0006;35.0;53.7;nein
+401;Direkte Nordwand - Zugspitze;47.456045;10.994282;1011.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+402;Dogma - Reintal;46.9252982;12.0147726;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+403;Doubleshot - Rauchkofel Westgipfel Nordwand;46.9606643;11.9939012;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+404;Dreikönigsfall;47.0789;13.1382;1261.0;nur_dgm;True;130.8;Anlaufbach;GGN;130.8;Anlaufbach;10 km² Gewässer;184.0;;0.11392;0.11395;36.0;40.7;nein
+407;Du Trottel - Spragna/Saisera;46.43133;13.47351;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+408;Dünner Schauder - Kolfuschg;46.54339;11.85239;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+410;Ein Tag zum Träumen - Langental;46.583044;11.822226;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+412;Eiserne Jungfrau;46.6704;12.1502;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+413;Eisfall Mur de Pisciadù;46.542387;11.823542;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+414;Eisfall - Passo del Tonale;46.24456;10.56873;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+415;Eisfreundschaft - Grünseefälle;47.1571;12.6157;1926.0;nein;False;486.4;Weißenbach;OSM;494.9;Weissbach-Stubache;100 km² Gewässer;486.4;;0.00088;0.0009;34.5;43.7;nein
+416;Eisiger Eder - Untersberg;47.71193;13.00224;1515.0;ausserhalb_at;False;;;;;;;1237.4;;;;;;ausserhalb_at
+417;Eisiges Klassenzimmer - Felbertauern;47.23690087;12.48925567;1007.0;nein;False;111.8;Felber Ache;GGN;111.8;Felber Ache;10 km² Gewässer;174.1;;0.00305;0.00308;29.2;37.2;nein
+418;Eiskanal - Grünseefälle;47.1572;12.6165;1874.0;nein;False;430.7;Weißenbach;OSM;436.3;Weissbach-Stubache;100 km² Gewässer;430.7;;0.035;0.03508;36.1;42.5;nein
+420;Eisklettergarten Villacher Alpen Arena;46.6024;13.8112;590.0;nein;False;1145.7;namenloser Bach;OSM;1081.0;;;1145.7;;0.0001;0.00115;23.6;27.0;nein
+425;Eiskrampus;47.203;12.7149;1758.0;nur_dgm;True;425.7;Kapruner Ache;OSM;431.3;Kaprunerache;10 km² Gewässer;425.7;;0.06897;0.0693;57.0;58.7;nein
+427;Eistänzer - Bletterbachschlucht Gorz;46.3575;11.4362;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+428;Eisträumer;47.1313;12.629;2232.0;nein;False;93.6;namenloser Bach;OSM;339.7;Tauernmoosbach;10 km² Gewässer;93.6;;0.0024;0.00243;44.6;48.8;nein
+429;Eiswalzer - Grünseefälle;47.1551;12.6182;1951.0;nein;False;398.2;Weißenbach;OSM;405.4;Weissbach-Stubache;100 km² Gewässer;398.2;;0.00015;0.00128;66.2;59.1;nein
+430;Eiswelt Murau;47.11044363;14.16330814;801.0;fluss_daneben;False;461.5;Schlattingbach;OSM;29.8;Mur;10000 km² Gewässer;461.5;;5e-05;0.0013;0.0;5.7;fluss_daneben
+431;El Aspirante - Felbertauern Nord;47.1641;12.5339;1672.0;seitenwand;False;0.2;Amerbach (At);GGN;0.2;Amerbach (At);< 10 km² Gewässer;274.5;;0.00038;0.15868;49.5;58.7;sicher
+433;Erlkönig;47.2266;12.5858;1027.0;nein;False;223.4;namenloser Bach;OSM;117.7;Stubache;100 km² Gewässer;223.4;;0.00208;0.01905;39.1;56.6;nein
+434;Evolution - Langental;46.57032;11.80343;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+436;Eywa - Pordoi Westwand;46.504045;11.801744;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+437;Facilides Direkt - Großglockner;47.0755;12.7514;2370.0;nein;False;1048.8;Pfandlbach;OSM;627.6;MÖLL;1000 km² Gewässer;1048.8;;0.02138;0.02142;65.8;15.7;nein
+439;Fallbachwand;47.1257;9.96286;836.0;seitenwand;False;12.7;Fallbach;OSM;14.1;Fallbach;< 10 km² Gewässer;12.7;;0.00077;0.00213;31.8;33.5;sicher
+440;Falleralmfall - Matlatal;47.007878;13.43648;920.0;fluss_daneben;False;671.9;Reutnerbach;OSM;58.4;MALTA;100 km² Gewässer;671.9;;0.00032;0.00035;47.2;42.7;fluss_daneben
+441;Farchtenseefall;46.679195;13.474661;1048.0;nein;False;286.7;Farchtener Seebach;OSM;323.1;FARCHTENER SEEBACH (Gem. Paternion);< 10 km² Gewässer;286.7;;0.59272;0.5937;11.6;44.5;nein
+442;Federweissfall - Anlauftal;47.0669;13.1285;1583.0;durch_eisfall;True;5.0;namenloser Bach;OSM;13.3;Laabach;< 10 km² Gewässer;5.0;;0.09885;0.12058;28.8;55.5;sicher
+443;Felber Mixed - Felbertal;47.1639;12.5343;1628.0;seitenwand;False;25.5;Amerbach (At);GGN;25.5;Amerbach (At);< 10 km² Gewässer;256.4;;0.00032;0.0011;38.4;45.6;wahrscheinlich
+446;Feuertaufe - Hochflachkofel Westwand;46.8977819;12.1170858;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+449;Fragments of Light - M&N;47.01498;13.31596;3022.0;nein;False;948.1;namenloser Bach;OSM;1012.9;MALLNITZBACH;100 km² Gewässer;948.1;;0.00575;0.00577;37.4;45.2;nein
+450;French Style - Hochstaufen;47.75696;12.85271;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+451;Friendly Fire - Felbertauern Nord;47.154378;12.544189;1941.0;nein;False;136.7;namenloser Bach;OSM;173.1;Amerbach (A1c);< 10 km² Gewässer;136.7;;0.0203;0.02283;39.9;53.9;nein
+452;Frohes Alles;47.2586;12.738;806.0;seitenwand;False;4.4;Kaprunerache;GGN;4.4;Kaprunerache;10 km² Gewässer;5.3;;0.00055;0.0038;0.0;37.5;sicher
+453;Fronau Eisfall;47.6803;12.8364;607.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+454;Froschmaul;47.2168;13.1163;940.0;seitenwand;False;60.2;Harbach Bad Hofgastein;GGN;60.2;Harbach Bad Hofgastein;< 10 km² Gewässer;64.3;;0.00017;0.00045;19.0;29.6;wahrscheinlich
+455;Fuchsfarm - Napplach;46.876889;13.283901;671.0;seitenwand;False;7.7;Bernitzgraben;OSM;8.3;BERNITZGRABEN (Gem. Reißeck);< 10 km² Gewässer;7.7;;0.0039;0.0069;6.6;37.6;sicher
+456;Fuck the system - Felbertauern Nord;47.1668;12.5334;1575.0;nein;False;106.1;Amerbach;GGN;106.1;Amerbach;10 km² Gewässer;200.4;;0.00825;0.00827;29.4;27.6;nein
+457;Full contact - Murfreit Turm;46.539831;11.802365;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+460;Futura West - Sappada;46.579332;12.639156;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+461;Futurewall - Gastein;47.07136;13.06948;1452.0;seitenwand;False;13.3;Nassfelder Ache;GGN;13.3;Nassfelder Ache;10 km² Gewässer;442.7;;0.0004;0.10458;2.8;20.6;sicher
+462;Gaisloch - Rax;47.7258;15.7495;1335.0;nein;False;84.6;Großes Höllental;GGN;84.6;Großes Höllental;< 10 km² Gewässer;95.2;;0.00045;0.00047;50.6;63.5;nein
+463;Gamseckfall - Maltatal;47.0163;13.4062;1421.0;nein;False;368.4;namenloser Bach;OSM;435.0;MALTA;100 km² Gewässer;368.4;;0.0004;0.00042;49.1;63.7;nein
+465;Glaspalast;47.285;13.0774;799.0;durch_eisfall;True;4.6;namenloser Bach;OSM;24.6;Gasteinerache;100 km² Gewässer;4.6;;0.07537;0.07545;33.7;33.5;sicher
+466;Glaucom Eisfall - Luttach;46.9742963;11.8875455;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+467;Glockner NW - Aschenbrenner;47.0776;12.6971;3200.0;nein;False;766.1;namenloser Bach;OSM;2092.7;;;766.1;;0.00143;0.00143;0.0;49.1;nein
+468;Gnadenlos;46.5176;10.5309;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+469;Godzilla - Langental;46.5796;11.7996;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+472;Grabenwaldfall - Mallnitzer Tauerntal;46.995156;13.115241;1647.0;nein;False;213.9;namenloser Bach;OSM;475.4;TAUERNBACH (Gem. Mallnitz);100 km² Gewässer;213.9;;0.00017;0.33887;28.4;38.6;nein
+473;Gran Paradiso - Nordwestwand;45.5212;7.26441;3649.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+474;Grandes Jorasses - direktes Leichentuch;45.8729;6.98651;3357.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+477;Großer Knallstein - Urquell (N-Wand);47.3202992;13.9757721;2597.0;nein;False;211.8;Stierkarbach;GGN;211.8;Stierkarbach;< 10 km² Gewässer;597.5;;7e-05;0.00013;19.2;28.8;nein
+478;Grosser und Kleiner Prissianer Eisfall;46.505942;11.19084;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+479;Großlaabfall - Mallnitzer Tauerntal;46.994404;13.111184;1786.0;nein;False;224.1;namenloser Bach;OSM;564.7;TAUERNBACH (Gem. Mallnitz);100 km² Gewässer;224.1;;0.01252;0.01263;40.8;42.9;nein
+480;Grotte Gampenpass;46.5314;11.1382;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+481;Grundeis - Maltatal;46.99917837;13.44812393;869.0;nein;False;515.3;Mirzbach;OSM;10.0;MALTA;100 km² Gewässer;515.3;von Carlos bewertet: nein;0.2216;0.22162;1.4;12.6;fluss_daneben
+483;Gullyvers Reisen - Val Lasties;46.511067;11.795537;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+485;Gusswerkfall;47.6854;15.163;747.0;nein;False;143.6;Radmerbach;GGN;143.6;Radmerbach;10 km² Gewässer;145.4;;0.00025;0.0022;35.4;44.4;nein
+486;Hadrian’s Wall Direct - Ben Newis;56.7988315;-5.0017168;1136.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+487;Hakenschreck - Hörndlwand;47.7078755;12.5878108;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+488;Hakuna Matata, Wasserkopf Nordwand;46.8959;12.0544;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+489;Happy New Year - Langental;46.571879;11.800952;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+490;Hausfreund - Goldeck;46.781153;13.478096;685.0;durch_eisfall;True;10.8;SCHWAIGERBACH (Gem. Baldramsdorf);GGN;10.8;SCHWAIGERBACH (Gem. Baldramsdorf);< 10 km² Gewässer;21.4;;1.01713;1.01727;13.1;47.1;sicher
+491;Heckmair-Route Eiger Nordwand;46.582;7.99445;2295.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+492;Hello woman of my dreams + Diva's line;46.1597;10.5108;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+494;Herzbeben - Rauchkofel Nordwand;46.960613;11.9975812;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+495;Hexentango - Hochflachkofel Westwand;46.89632145;12.11582399;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+496;Himmel und Hölle Zugspitze Nordwand;47.434;10.9864;1645.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+498;Himmelsleiter - Val Travenanzes;46.57686;12.06119;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+499;Hintersee Eisfall;47.19444061;12.46700406;1505.0;seitenwand;False;16.2;namenloser Bach;OSM;29.6;Felberache (Ft);< 10 km² Gewässer;16.2;;0.00052;0.00055;49.7;48.7;sicher
+500;Eisschild - Felbertal - Felbertauern Nord;47.194097;12.4699102;1389.0;seitenwand;False;11.6;Felberache (Ft);GGN;11.6;Felberache (Ft);< 10 km² Gewässer;29.8;;0.00063;0.0008;18.8;33.1;sicher
+501;Hochalmfall;47.0248;13.4011;1185.0;seitenwand;False;0.9;Malta;OSM;4.7;MALTA;100 km² Gewässer;0.9;;0.00735;0.00745;1.2;5.5;sicher
+506;Hochtstubofen Nordwand;47.2689;14.1136;2230.0;nein;False;282.0;Eselsbergbach;OSM;388.0;Eselsbergbach;100 km² Gewässer;282.0;;0.00692;0.007;35.1;47.5;nein
+507;Hochzeitsmarsch - Maltatal;46.996944;13.446389;989.0;nur_dgm;True;740.4;Mirzbach;OSM;291.0;MALTA;100 km² Gewässer;740.4;;0.06542;0.06565;26.9;41.2;nein
+508;Höhkarfall - Anlauftal;47.0666;13.1323;1524.0;nein;False;80.6;Höhkarbach;OSM;84.7;Höhkarbach;10 km² Gewässer;80.6;;0.00035;0.0005;37.7;40.2;nein
+510;Hohe Kammer - Nordwand Couloir;47.20743;12.70022;2154.0;nein;False;200.6;namenloser Bach;OSM;205.1;Zeferetgraben;< 10 km² Gewässer;200.6;;0.02475;0.02477;57.1;57.6;nein
+512;Holzknechtfall;47.59445073;14.19266224;892.0;nein;False;88.9;Winkelbach;OSM;89.5;Winkelbach [Weißenbach, bei Liezen];10 km² Gewässer;88.9;;0.0003;0.00135;25.7;32.1;nein
+513;Hot Dogs;47.2827;13.0775;794.0;durch_eisfall;True;250.4;namenloser Bach;OSM;15.8;Gasteinerache;100 km² Gewässer;250.4;von Carlos bewertet: ja, kleiner Bach (kleiuner bach aber nciht der aus osm);0.00055;0.00085;65.4;45.0;fluss_daneben
+514;Hruschka - Val Mesdi Colfuschg;46.5367178;11.832939;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+515;Hundsschupfengraben - Seetal;47.5879204;15.2962323;909.0;seitenwand;False;73.3;Seebach [Stübmingbach];GGN;73.3;Seebach [Stübmingbach];10 km² Gewässer;88.1;;0.00015;0.00075;39.4;47.4;wahrscheinlich
+518;Icelands on the Rocks (Hochalm);47.4452;11.0618;1695.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+519;Illuminati;46.577;11.7894;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+522;Jabbawocky;47.9181;15.145;706.0;seitenwand;False;46.7;UG. [Erlauf (Große Erlauf)];GGN;46.7;UG. [Erlauf (Große Erlauf)];< 10 km² Gewässer;288.0;;0.00017;0.00028;62.6;55.6;wahrscheinlich
+526;Jolly Joker - Gindlhorn;47.542265;14.055848;994.0;seitenwand;False;41.2;namenloser Bach;OSM;715.4;;;41.2;;0.00038;0.00042;53.9;56.2;wahrscheinlich
+527;Jung stirbt, wen die Götter lieben - Aggenstein;47.5649;10.5753;841.0;ausserhalb_at;False;;;;;;;309.7;;;;;;ausserhalb_at
+529;Kaisersäule - Loser;47.67128;13.7872;1682.0;nein;False;277.0;namenloser Bach;OSM;553.9;;;277.0;;0.00032;0.002;33.1;33.9;nein
+530;Kalipe - Peitlerkofel Nordwand;46.66199;11.81621;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+531;Kami n Kaze - Mur del Pisciadu;46.54075;11.820653;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+532;Kammerlander-Beikircher, Wasserkopf Nordwand;46.8963;12.0552;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+533;Kammerwandgrotte - Reichenau;47.71055;15.85388;809.0;nein;False;431.7;Thalhofbach;GGN;431.7;Thalhofbach;< 10 km² Gewässer;;;0.00042;0.0046;30.4;33.5;nein
+534;Karwendeleisfall - Karwendelbahn Mittenwald;47.4304;11.2951;2208.0;ausserhalb_at;False;;;;;;;576.0;;;;;;ausserhalb_at
+535;Kasmarie;47.6976;12.7986;623.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+536;Kerschhacklfall - Maltatal;47.002901;13.443284;903.0;nein;False;80.6;Mirzbach;OSM;80.0;MALTA;100 km² Gewässer;80.6;;0.00065;0.03798;21.9;28.2;nein
+538;Kessel über Lindenbrunner Wasserfall;47.9942;15.6009;603.0;durch_eisfall;True;2.5;Fallbach;OSM;5.1;Fallbach;< 10 km² Gewässer;2.5;;0.72403;0.72523;23.5;49.1;sicher
+539;Kesselfall;47.21872282;12.73004293;1075.0;nur_dgm;True;233.8;Kaprunerache;GGN;233.8;Kaprunerache;10 km² Gewässer;335.6;;0.06968;0.06975;28.8;45.1;nein
+540;Kesselwände;46.731236;13.010049;682.0;durch_eisfall;True;0.7;namenloser Bach;OSM;748.4;;;0.7;;0.8355;0.83627;6.0;21.7;sicher
+542;Kitzeck Eisfall;47.15247191;13.29066753;1192.0;seitenwand;False;10.5;namenloser Bach;OSM;12.6;Theisengraben;< 10 km² Gewässer;10.5;;0.00017;0.26048;41.7;47.5;sicher
+543;Klagenfurter Spitze Nordwand Verschneidungsreihe;46.4399;14.1808;1748.0;nein;False;543.6;namenloser Bach;OSM;1239.1;;;543.6;;0.0005;0.00057;62.6;61.6;nein
+545;Kloppbachfälle;50.18552726;7.47233391;213.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+546;Knecht Ruprecht - Reintal / Taufers;46.927915;12.044741;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+547;Kobold - Maltatal;46.997574;13.445777;1005.0;nein;False;662.1;Mirzbach;OSM;258.1;MALTA;100 km² Gewässer;662.1;;0.03247;0.0325;29.9;53.8;nein
+552;Ursprung Eisfall - Reintal / Taufers;46.9310826;12.1159974;2165.0;ausserhalb_at;False;;;;;;;826.1;;;;;;ausserhalb_at
+553;Ursprung Couloir - Reintal / Taufers;46.9297176;12.1140834;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+554;Birthday Crack - Langental;46.5778687;11.7998067;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+555;Krampen Eisgully;47.6714;15.5326;797.0;seitenwand;False;32.2;Mühlgraben;OSM;32.8;Mühlgraben;< 10 km² Gewässer;32.2;;0.00022;0.00042;41.8;37.3;wahrscheinlich
+556;Kreiselfall;47.5868;12.9801;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+557;Kreiskogel Ostwand;47.087615;14.555715;2103.0;nein;False;325.8;Unbenanntes Gerinne;GGN;325.8;Unbenanntes Gerinne;< 10 km² Gewässer;326.3;;0.00873;0.00875;51.6;46.0;nein
+558;Kreuzbandfall - Zefretgraben;47.21558226;12.72145987;1193.0;nein;False;112.9;namenloser Bach;OSM;126.0;Zeferetgraben;< 10 km² Gewässer;112.9;;0.00032;0.00852;36.2;39.1;nein
+559;Kruch Zapfen;47.5019;12.7902;723.0;nein;False;199.3;namenloser Bach;OSM;366.0;Saalach;1000 km² Gewässer;199.3;;0.0066;0.01287;25.8;48.7;nein
+560;Kuckucksnest - Nesthorn Nordwestpfeiler;46.4202153;7.9208307;2922.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+561;Kulmhammer Eisfälle;47.14399;14.11588;1085.0;nein;False;134.6;Unbenanntes Gerinne;GGN;134.6;Unbenanntes Gerinne;< 10 km² Gewässer;134.7;;0.00208;0.0021;31.6;48.5;nein
+564;La Piera - Langental;46.582477;11.796314;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+567;Le Tre Grazie - Sappada;46.57545795;12.64664769;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+568;Lee - Großer Rauchkofel;46.895685;12.040558;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+571;Let it go - Bletterbachschlucht - Butterloch;46.3625;11.4166;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+572;Lifeline - Madrisa Nordwand;46.9475;9.887222;2209.0;durch_eisfall;True;17.7;namenloser Bach;OSM;579.4;;;17.7;;0.0745;0.0746;24.6;43.2;sicher
+574;Linker Breiteneben Fall;47.26582742;13.20827007;932.0;durch_eisfall;True;2.3;Forsthausgraben;GGN;2.3;Forsthausgraben;< 10 km² Gewässer;7.3;;0.15795;0.15887;12.5;33.3;sicher
+575;Linker Doppellutscher;47.0775;13.0941;1377.0;nur_dgm;True;427.5;Nassfelder Ache;GGN;427.5;Nassfelder Ache;10 km² Gewässer;439.3;;0.22553;0.2259;29.6;49.5;nein
+576;Linker Gamseckfall;47.7049;15.6688;1338.0;seitenwand;False;26.3;namenloser Bach;OSM;113.0;Unbenanntes Gerinne;< 10 km² Gewässer;26.3;;5e-05;0.0001;11.2;48.4;wahrscheinlich
+577;Linker Kraftwerksfall;47.76181595;13.18573952;591.0;seitenwand;False;46.7;namenloser Bach;OSM;46.8;Hinterseer Almbach Zubringer hm 1,56;< 10 km² Gewässer;46.7;;0.0001;0.04165;9.6;38.0;wahrscheinlich
+578;Linker Nordportalfall;47.1642;12.5341;1613.0;durch_eisfall;True;9.5;Amerbach (At);GGN;9.5;Amerbach (At);< 10 km² Gewässer;287.1;;0.10172;0.10175;29.5;48.6;sicher
+579;Linker Schanigbachfall - Mallnitzer Tauerntal;46.995688;13.108487;1778.0;durch_eisfall;True;3.2;namenloser Bach;OSM;538.0;TAUERNBACH (Gem. Mallnitz);100 km² Gewässer;3.2;von Carlos bewertet: ja, grosser Bach;0.51797;0.5197;20.3;46.0;sicher
+580;Linker Schergenwieser Eisfall;47.60109926;11.57641411;767.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+581;Linker und Rechter Hochgolling Fall;47.272393;13.767406;2016.0;nein;False;441.2;Steinriesenbach;OSM;449.4;Steinriesenbach;100 km² Gewässer;441.2;;0.02955;0.03027;39.9;58.8;nein
+582;Linker und Rechter Kuanzen Tschatter Eisfall;46.4747454;10.6751054;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+584;Little Hulk;47.59507;15.13477;1435.0;nein;False;287.4;Trawiesbach;OSM;291.1;Trawiesbach;< 10 km² Gewässer;287.4;;0.0009;0.00147;39.2;58.8;nein
+585;Lo Specchio di Biancaneve - Sappada;46.552921;12.693455;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+586;Löxalmfall;47.08621793;13.56418848;1200.0;seitenwand;False;34.0;namenloser Bach;OSM;100.4;Mur;10000 km² Gewässer;34.0;;0.00145;0.00147;32.4;40.9;wahrscheinlich
+587;L’onda di Hokusai – Hokusai’s Wave;46.4888;11.649;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+593;Lujanta - Sella;46.54546;11.8276;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+595;Lumina - Wildgall Nordostpfeiler;46.9045;12.1369;2923.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+596;Lung Eisfall;47.2078786;12.5138998;1286.0;seitenwand;False;7.0;Amerbach (Af) Lunggraben;GGN;7.0;Amerbach (Af) Lunggraben;< 10 km² Gewässer;7.6;;0.00022;0.31407;28.6;42.6;sicher
+597;Lyskamm Nordwand;45.927533;7.838099;3825.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+598;Malaga;47.59641121;15.1381731;1480.0;nein;False;387.7;Trawiesbach;OSM;395.1;Trawiesbach;< 10 km² Gewässer;387.7;;0.0013;0.00133;41.7;52.8;nein
+599;Mario - Dösner Tal;46.981804;13.223505;1573.0;nein;False;124.8;Dösenbach;OSM;133.0;DÖSENBACH (Gem. Mallnitz);10 km² Gewässer;124.8;;0.0003;0.07917;31.1;50.6;nein
+601;Matrix;47.59507;15.13477;1435.0;nein;False;287.4;Trawiesbach;OSM;291.1;Trawiesbach;< 10 km² Gewässer;287.4;;0.0009;0.00147;39.2;58.8;nein
+602;Matterhorn Nordwand - Schmid Route;45.98331;7.668894;3195.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+603;Mauerblümchen - Sektor Bahnwärter - Hochstegtunnel Gesäuse;47.591667;14.696667;588.0;nein;False;119.8;Handhabenriegelgraben;GGN;119.8;Handhabenriegelgraben;< 10 km² Gewässer;618.5;;0.00232;0.00237;25.0;42.3;nein
+604;Mayerlrampe - Großglockner;47.0784;12.6927;3248.0;nein;False;1019.6;namenloser Bach;OSM;2166.6;Ködnitzbach;10 km² Gewässer;1019.6;;0.00115;0.00997;33.9;44.3;nein
+605;Mein Schatz - Hinteres Seebachtal;47.015751;13.257131;1519.0;nein;False;107.5;Winkelbach;OSM;94.5;MALLNITZBACH;100 km² Gewässer;107.5;;0.00097;0.04005;11.7;22.3;nein
+607;Michltal - Geünter - Eisfall;47.033808;12.305818;1819.0;seitenwand;False;11.1;namenloser Bach;OSM;343.3;Maurerbach;10 km² Gewässer;11.1;;0.00205;0.07162;35.2;44.7;sicher
+608;Milchtrinker Eisfall - Reintal / Taufers;46.9362766;12.0430541;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+609;Mission Impossible - Langental;46.57563;11.78717;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+610;Mittlerer Maralmfall - Maltatal;47.03156;13.39284;1350.0;nein;False;131.4;Malta;OSM;132.6;MALTA;100 km² Gewässer;131.4;;0.00367;0.0037;39.7;51.2;nein
+613;Monozack;47.47069;12.84473;744.0;durch_eisfall;True;2.9;Buchweissbach;GGN;2.9;Buchweissbach;10 km² Gewässer;3.2;;0.04435;0.04455;1.8;40.7;sicher
+616;Morbus Brexit - Aggenstein Nordostwand;47.53762;10.55979;1768.0;ausserhalb_at;False;;;;;;;269.4;;;;;;ausserhalb_at
+617;Mordor - Anlauftal;47.0677;13.1259;1823.0;durch_eisfall;True;6.5;Mallnitzgrubenbach;GGN;6.5;Mallnitzgrubenbach;< 10 km² Gewässer;106.3;;0.05745;0.0583;75.6;70.1;sicher
+618;Mürzstegerfall;47.6802;15.489;788.0;seitenwand;False;26.4;Frostengraben;OSM;22.3;Mürz;1000 km² Gewässer;26.4;;0.0001;0.00015;0.5;6.7;wahrscheinlich
+619;Namenlos - Bletterbachschlucht - Butterloch;46.359213;11.433034;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+622;No country for old men - Reintal;46.92039;12.00341;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+626;Nosferatu - Mixedvariante;46.5044;11.1948;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+627;Now or Never - Göll Ostwand;47.597051;13.0805;1473.0;nein;False;1389.3;Weissenbach;OSM;1384.3;;;1389.3;;0.00125;0.00153;49.6;59.7;nein
+630;Oberer Teil / Thun-Klamm;47.25708298;12.7368021;837.0;seitenwand;False;10.5;Kaprunerache;GGN;10.5;Kaprunerache;10 km² Gewässer;11.3;;0.00243;0.0055;0.0;41.0;sicher
+631;Ötscher Nordwand Mixed;47.8654;15.2096;1549.0;nein;False;297.1;namenloser Bach;OSM;1054.9;;;297.1;;0.00057;0.01213;55.2;55.6;nein
+632;Omikron - Tischbühel Nordwestwand;47.236677;13.431559;1554.0;nein;False;681.6;Abendweidebach;OSM;635.9;;;681.6;;0.00153;0.02368;32.4;37.1;nein
+633;Once in a lifetime - Langental;46.5729;11.8192;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+634;Ortler Nordostwand - Im Wandel der Zeit;46.50901;10.55737;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+636;Pallavicinirinne - Großglockner;47.0775;12.6991;3155.0;nein;False;657.4;namenloser Bach;OSM;2047.9;;;657.4;;0.06275;0.063;8.9;49.5;nein
+638;Para arriba, nach unten e bevilo - Val Mesdi;46.519531;11.826182;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+639;Phoenix - Hochbrunnerschneide Nordwand;46.63211;12.39096;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+641;Pisciadu Eisfall - Sella;46.54303;11.83195;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+644;Pleishornwasserfall;46.5173;10.5282;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+646;Poolboy - Koflachgraben;46.664095;13.616696;856.0;durch_eisfall;True;10.6;Beilbach;OSM;11.6;Beilgraben;< 10 km² Gewässer;10.6;;0.1177;0.2924;15.2;41.2;sicher
+648;Präludium Göll Ostwand;47.60055;13.06918;1661.0;nein;False;;;;1571.9;;;;;0.0011;0.0034;27.6;28.8;nein
+650;Psycho Eisfall;47.6446;13.1183;535.0;seitenwand;False;0.7;Schrambach Kuchl;GGN;0.7;Schrambach Kuchl;< 10 km² Gewässer;2.1;;0.00028;0.45627;21.4;45.2;sicher
+652;Punkheitserreger - Aggenstein;47.5379428;10.5606776;1650.0;ausserhalb_at;False;;;;;;;337.4;;;;;;ausserhalb_at
+655;Rapunzel - Heiligkreuzkofel;46.623725;11.94862;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+656;Rauschenburgfall;50.18390598;7.48027325;199.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+659;Rechter Doppellutscher;47.0772;13.0947;1429.0;nein;False;451.9;Knappenkarbach;OSM;455.8;Knappenbach;< 10 km² Gewässer;451.9;;0.00013;0.00028;74.8;57.9;nein
+660;Rechter Dreifaltigkeitsfall;47.0097;13.4307;1038.0;nur_dgm;True;448.3;Reutnerbach;OSM;146.4;MALTA;100 km² Gewässer;448.3;;0.05165;0.05167;26.9;32.6;nein
+661;Rechter Gamseckfall (Nr.1);47.7043;15.6682;1326.0;seitenwand;False;27.2;namenloser Bach;OSM;101.7;Unbenanntes Gerinne;< 10 km² Gewässer;27.2;;0.00035;0.0004;56.0;48.2;wahrscheinlich
+662;Rechter Nordportalfall;47.1648;12.5345;1583.0;seitenwand;False;71.9;Amerbach (At);GGN;71.9;Amerbach (At);< 10 km² Gewässer;248.8;;0.00183;0.00185;42.6;35.0;wahrscheinlich
+663;Rechter Ödalmfall;47.1552;12.5357;1767.0;seitenwand;False;13.6;namenloser Bach;OSM;178.4;Amerbach (Ay);< 10 km² Gewässer;13.6;;0.00013;0.16082;27.4;58.0;sicher
+664;Rechts von Stella Cadente Sella Campolongopass;46.52862;11.84259;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+665;Redmixed - Hörndlwand;47.707502;12.586285;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+666;Reiteralm Eisfall;47.22368154;12.48559713;1054.0;durch_eisfall;True;8.8;namenloser Bach;OSM;251.3;Felber Ache;10 km² Gewässer;8.8;;0.34158;0.34165;15.1;44.0;sicher
+667;Remember to R.M;47.2189;13.1193;932.0;durch_eisfall;True;1.7;Harbach Bad Hofgastein;GGN;1.7;Harbach Bad Hofgastein;< 10 km² Gewässer;1.7;;0.17975;0.1799;8.8;36.4;sicher
+671;Rosengartenspitze Ostwand - Dim-Ice;46.452268;11.623963;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+673;Rotpalfen Schlucht;47.57859648;12.86545383;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+674;Roundabout - Geierwand-Stubachtal;47.22890208;12.58059025;994.0;nein;False;4.4;namenloser Bach;OSM;224.4;Stubache;100 km² Gewässer;4.4;von Carlos bewertet: nein;0.32845;0.3288;26.0;49.1;sicher
+675;Rubi Love - Rubihorn Nordwand;47.4277;10.3138;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+677;Ruinenorgel;47.2789;13.0719;957.0;nur_dgm;True;295.1;namenloser Bach;OSM;270.3;Gasteinerache;100 km² Gewässer;295.1;;0.2027;0.20413;31.1;54.6;nein
+678;Ruppertsklamm;50.3169;7.62703;96.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+680;Säule Karlgraben;47.5799;15.1524;984.0;seitenwand;False;25.9;namenloser Bach;OSM;196.5;Ilgnerbach;10 km² Gewässer;25.9;;7e-05;0.00015;46.5;37.0;wahrscheinlich
+681;Sau hladno! - Cima Tosa;46.1549;10.86504;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+682;Saukenrinne;47.494;12.8107;710.0;nur_dgm;True;132.0;namenloser Bach;OSM;333.9;Labeckbrunnbach;< 10 km² Gewässer;132.0;;0.0574;0.05998;32.4;38.7;nein
+683;Sausender Graben Eisfall;47.5398031;11.33780479;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+685;Schach Matt - Königspitze Nordwand;46.4855;10.5791;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+686;Schareck - Grace Line - Rechte Eisrinne;47.048;13.0136;2473.0;nur_dgm;True;574.9;Siglitzbach;GGN;574.9;Siglitzbach;< 10 km² Gewässer;779.9;;0.13035;0.13062;36.7;53.4;nein
+689;Schattenspiel - Königspitze Nordostwand;46.4827;10.5831;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+692;Schauu..;47.25749404;12.73719907;840.0;seitenwand;False;4.7;Kapruner Ache;OSM;12.3;Kaprunerache;10 km² Gewässer;4.7;;0.00583;0.00583;0.0;50.3;sicher
+693;Scheibenauerbrücke - Hieflau Gesäuse;47.599039;14.725674;516.0;fluss_daneben;False;225.1;namenloser Bach;OSM;63.3;Enns;4000 km² Gewässer;225.1;;0.0032;0.00323;16.4;17.0;fluss_daneben
+694;Schleier Wasserfall - Hallstatt;47.5511;13.6236;668.0;durch_eisfall;True;2.8;namenloser Bach;OSM;3.2;Spraterbach;< 10 km² Gewässer;2.8;;0.51625;0.51628;69.6;63.9;sicher
+695;Schleierfall;47.8422;15.2207;760.0;seitenwand;False;12.7;Ötscherbach;OSM;14.8;Ötscherbach;10 km² Gewässer;12.7;;0.00017;0.00045;12.2;36.7;sicher
+696;Schlems Doba - Madrisa Nordwand;46.945;9.88555;2494.0;nein;False;147.1;namenloser Bach;OSM;848.4;;;147.1;;0.0001;0.00505;44.3;63.1;nein
+697;Schlund Mixedbereich;47.8155;15.5063;894.0;seitenwand;False;13.1;Keerbach;OSM;16.5;Schindergraben;< 10 km² Gewässer;13.1;;0.00017;0.00198;75.9;53.0;sicher
+698;Schnapp Dir die ....;47.2588;12.7379;803.0;durch_eisfall;True;16.2;Kapruner Ache;OSM;16.9;Kaprunerache;10 km² Gewässer;16.2;;0.01823;0.01833;37.5;37.4;sicher
+702;Schöntalfall - Feistringgraben;47.5687;15.2609;817.0;durch_eisfall;True;6.3;Feistringbach;GGN;6.3;Feistringbach;< 10 km² Gewässer;6.8;;0.44203;0.44225;2.3;19.5;sicher
+703;Schöttlkarspitze Westwand;47.4934335;11.3274893;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+704;Schoßrinn Eisfall;47.7424;12.2978;874.0;ausserhalb_at;False;;;;;;;308.0;;;;;;ausserhalb_at
+705;Schottenfeldgasse - Grünseefälle;47.1569;12.6166;1932.0;nein;False;443.7;Weißenbach;OSM;445.2;Weissbach-Stubache;100 km² Gewässer;443.7;;0.0004;0.0006;38.0;60.6;nein
+707;Seebachfall - Tauerntal;47.076405;12.52767;1287.0;fluss_daneben;False;75.2;Hocheckgraben;OSM;25.1;Tauernbach;100 km² Gewässer;75.2;;0.0321;0.0321;0.0;8.1;fluss_daneben
+708;Seeblick Eisfall - Sparber bei Strobl;47.70093931;13.46224308;763.0;nein;False;263.7;Moosbach-Wolfgangsee;GGN;263.7;Moosbach-Wolfgangsee;< 10 km² Gewässer;496.5;;0.00025;0.0342;21.5;28.5;nein
+709;Seezapfen - Hintersee;47.19427469;12.4691391;1445.0;seitenwand;False;9.9;Felberache (Ft);GGN;9.9;Felberache (Ft);< 10 km² Gewässer;19.4;;0.00052;0.00068;24.0;39.2;sicher
+714;Silmarill;47.8598;15.2766;668.0;nein;False;216.6;namenloser Bach;OSM;93.4;Erlauf (Große Erlauf);500 km² Gewässer;216.6;;0.00022;0.00042;31.6;53.7;nein
+715;Simplbach;47.60925195;13.62804651;536.0;durch_eisfall;True;1.5;namenloser Bach;OSM;5.4;Tümpflbach;< 10 km² Gewässer;1.5;;0.08707;0.08772;0.0;12.3;sicher
+716;Singing in the Rain;47.2064;12.7316;1449.0;nein;False;20.4;namenloser Bach;OSM;563.9;Kaprunerache;10 km² Gewässer;20.4;von Carlos bewertet: nein;0.00715;0.8232;35.5;49.7;sicher
+717;Sisi`s Alptraum - Loser;47.67136;13.78724;1681.0;nein;False;277.6;namenloser Bach;OSM;551.3;;;277.6;;0.0006;0.00065;31.5;33.3;nein
+720;Solo für zwei;47.04471608;13.0444622;1959.0;nein;False;219.7;Schlapperebenbach;OSM;225.1;Schlapperebenbach;< 10 km² Gewässer;219.7;;7e-05;0.0001;56.9;55.9;nein
+721;solo per un altro hashtag inkl. extension - Val Lasties;46.514304;11.803376;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+725;Sorejina - Sennesspitze;46.662658;12.012503;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+726;sot saslonch - Langkofel NO- Wand;46.523688;11.742833;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+727;Space Shuttle - Kleine Rodelheilspitze;46.542376;11.8109652;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+729;Speikarena Eisfälle;47.695184;12.912658;1199.0;ausserhalb_at;False;;;;;;;820.1;;;;;;ausserhalb_at
+730;Spiegel der Steinernen Jungfrau;47.55753;14.78416;632.0;seitenwand;False;27.1;Radmer Bach;GGN;27.1;Radmer Bach;10 km² Gewässer;28.9;;0.00057;0.00695;48.4;39.0;wahrscheinlich
+732;Spieglein an der Wand;47.05880164;13.02817583;1866.0;nein;False;152.1;Siglitzbach;GGN;152.1;Siglitzbach;< 10 km² Gewässer;152.8;;0.00093;0.00265;37.4;42.7;nein
+733;Spindrift - Murfreit Turm;46.538709;11.801063;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+735;Spitzmauer Ostwand;47.694052;14.068894;1698.0;nein;False;180.5;namenloser Bach;OSM;920.0;;;180.5;;0.00035;0.00038;32.1;35.1;nein
+738;Stangenwand Ostschlucht;47.60655;15.121951;1898.0;nein;False;789.7;namenloser Bach;OSM;1230.5;Trawiesbach;< 10 km² Gewässer;789.7;;0.00343;0.00345;41.1;57.5;nein
+739;Stangnock Nordwand G1;46.935732;13.774472;1923.0;nein;False;279.7;Karlbach;OSM;284.2;Karlbach (Leobengraben);< 10 km² Gewässer;279.7;;0.00025;0.00047;26.4;27.0;nein
+740;Starkstrom - Enzingerboden;47.16637336;12.62691417;1604.0;nein;False;253.5;Weißenbach;OSM;254.4;Weissbach-Stubache;100 km² Gewässer;253.5;;0.00205;0.0034;35.2;40.3;nein
+742;Steinerne Jungfrau;47.553;14.7914;787.0;seitenwand;False;18.3;Weissenbach;OSM;19.9;Weißenbach;< 10 km² Gewässer;18.3;;0.00995;0.00997;39.1;51.2;sicher
+743;Steinerne Rinne - Mauthner Klamm;46.643235;12.972965;904.0;durch_eisfall;True;3.4;namenloser Bach;OSM;143.8;VALENTINBACH (Gem. Kötschach Mauthen);10 km² Gewässer;3.4;;0.89845;0.90473;18.2;33.9;sicher
+744;Steinkar Galerie - Felbertauern Nord;47.15030936;12.54388265;1838.0;nein;False;145.2;namenloser Bach;OSM;157.6;Amerbach;10 km² Gewässer;145.2;;0.00068;0.00105;38.7;39.8;nein
+746;Stierkopf - Eibergfall;47.540445;12.179335;574.0;durch_eisfall;True;0.2;Steinerne Stiegenbach;OSM;5.5;Steinerne Stiegenbach;< 10 km² Gewässer;0.2;;0.20833;0.2084;43.1;40.1;sicher
+747;Streifschuss;46.682835;13.627355;788.0;nein;False;599.4;Kroißenbach;OSM;596.8;;;599.4;;0.00035;0.00038;18.2;19.1;nein
+748;Südwandwächter - Großglockner;47.074606;12.69545325;3659.0;nein;False;1079.5;namenloser Bach;OSM;1807.1;Ködnitzbach;10 km² Gewässer;1079.5;;0.00088;0.0046;56.8;62.5;nein
+749;Sunblocker - Gindlhorn;47.542787;14.055676;959.0;seitenwand;False;17.8;namenloser Bach;OSM;660.7;;;17.8;;0.00028;0.03712;32.3;42.6;sicher
+750;Superdirekte Nordwand - Zugspitze;47.430111;10.986628;1850.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+751;Superfeucht - Maltatal;47.0193;13.4057;1285.0;nein;False;362.3;Malta;OSM;363.4;MALTA;100 km² Gewässer;362.3;;0.00373;0.00375;35.3;58.3;nein
+755;Tee mit Rum - Schriesheim;49.46892744;8.67829613;365.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+760;The sweet taste oft he unexpected - Koflachgraben;46.668582;13.610253;890.0;nein;False;103.1;Kreuzenbach;OSM;104.2;KREUZENBACH (Gem. Paternion);10 km² Gewässer;103.1;;0.01095;0.01117;32.2;40.9;nein
+761;The Wall;47.29204904;13.50717545;1124.0;seitenwand;False;8.7;Tauernkarbach;GGN;8.7;Tauernkarbach;< 10 km² Gewässer;24.2;;0.0002;0.01277;28.9;28.8;sicher
+762;The White Edition - Gfölaner Bruch;46.5762;10.732241;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+766;Tigermaul - Langental;46.57136;11.81302;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+767;Time - Untersberg;47.72367;13.01039;1504.0;nein;False;232.7;Rosittenbach;OSM;650.4;;;232.7;;0.00645;0.0076;35.3;47.7;nein
+768;Titanus Nove - Matlatal;47.02018;13.407126;1222.0;nein;False;220.8;Malta;OSM;223.4;MALTA;100 km² Gewässer;220.8;;0.00063;0.00928;34.3;36.5;nein
+769;Toolf(l)ight - Felbertauern Nord;47.172;12.533;1501.0;seitenwand;False;8.7;Amerbach;GGN;8.7;Amerbach;10 km² Gewässer;93.2;;0.00032;0.03478;10.9;21.2;sicher
+771;Totes Weib - Frein;47.731973;15.48572;857.0;fluss_daneben;False;175.3;namenloser Bach;OSM;8.9;Mürz;1000 km² Gewässer;175.3;;0.00195;0.00258;0.9;43.0;fluss_daneben
+777;Traunstein Nordwandkessel;47.881307;13.84064;1014.0;nein;False;497.2;Gschliefgraben;GGN;497.2;Gschliefgraben;< 10 km² Gewässer;900.1;;0.00065;0.01452;31.7;33.7;nein
+781;Tristenbach Eisfall - Reintal / Taufers;46.9359022;12.0944238;1792.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+782;Tunnel - Perla Azurra - Langental;46.5819753;11.8314164;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+785;Übungsfälle Grüner See - Seetal;47.5853226;15.3009262;845.0;seitenwand;False;29.3;Seebach;OSM;36.8;Seebach [Stübmingbach];10 km² Gewässer;29.3;;0.00038;0.01093;18.5;25.7;wahrscheinlich
+787;Unterer Teil / Thun-Klamm;47.25882305;12.73826122;794.0;seitenwand;False;2.8;Kaprunerache;GGN;2.8;Kaprunerache;10 km² Gewässer;4.0;;0.0018;0.0209;9.0;28.7;sicher
+790;Vergissmeinnicht;47.11186067;12.98064709;1359.0;durch_eisfall;True;16.2;namenloser Bach;OSM;553.5;Huettwinklache;100 km² Gewässer;16.2;;0.02125;0.29975;24.1;29.6;sicher
+794;Vorderer Maralmfall - Maltal;47.033216;13.39167;1356.0;nein;False;146.0;Malta;OSM;147.5;MALTA;100 km² Gewässer;146.0;;0.00128;0.0032;33.4;49.2;nein
+795;Vzhodna Smer - Mala Rinka Nordwand;46.3663;14.5723;1881.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+796;Wageralm Gully;47.19856303;12.51061678;1409.0;nein;False;205.7;Amerbach (Ah);GGN;205.7;Amerbach (Ah);< 10 km² Gewässer;710.7;;0.03918;0.0392;34.9;45.3;nein
+797;Wageralmfall;47.20144243;12.50946879;1332.0;seitenwand;False;2.0;Amerbach (Ah);GGN;2.0;Amerbach (Ah);< 10 km² Gewässer;725.7;;0.00052;0.4556;18.9;47.8;sicher
+801;Wartepflicht - Felbertauern Nord;47.194;12.511;1671.0;nein;False;346.8;Amerbach;GGN;346.8;Amerbach;10 km² Gewässer;511.4;;0.00072;0.00205;44.0;55.7;nein
+802;Wasserfallweg;47.5785;14.6595;958.0;seitenwand;False;64.2;Ebersangerbach;OSM;73.4;Ebersangerbach;< 10 km² Gewässer;64.2;;0.00032;0.0004;43.9;51.9;wahrscheinlich
+804;Wasserofen - Schneeberg;47.74290039;15.80405028;819.0;durch_eisfall;True;13.8;namenloser Bach;OSM;677.8;;;13.8;;0.02268;0.02318;37.8;53.5;sicher
+805;Weg der Balkone;47.28736975;12.97399521;714.0;seitenwand;False;18.4;namenloser Bach;OSM;25.7;Rauriser Ache;100 km² Gewässer;18.4;;0.00565;0.03125;4.8;34.8;sicher
+806;Weisse Versuchung - Pflerscher Tribulaun Südwand;46.9798;11.3391;2243.0;ausserhalb_at;False;;;;;;;119.7;;;;;;ausserhalb_at
+807;Weisser Hagenfall;47.03639463;13.08707714;2028.0;nein;False;340.5;Weißenbach;OSM;347.3;Nassfelder Ache;10 km² Gewässer;340.5;;0.0053;0.00535;45.5;47.2;nein
+808;Weisser Hai;47.0915;13.1128;1182.0;seitenwand;False;61.0;Hirschkarkogelrunse 2;GGN;61.0;Hirschkarkogelrunse 2;< 10 km² Gewässer;1183.8;;0.0051;0.0056;33.1;53.9;wahrscheinlich
+811;Wer suchet der findet - Torre Vitty;46.5366703;11.8088407;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+812;White Magic (Direct);47.1389587;11.8209036;827.0;durch_eisfall;True;15.8;namenloser Bach;OSM;1.9;Zemmbach;100 km² Gewässer;15.8;;0.11013;0.11013;0.0;33.8;sicher
+813;Who let the dogs out - Rosengarten;46.443482;11.613554;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+816;Wintasun - Maltatal;47.016843;13.406477;1340.0;nein;False;380.2;Malta;OSM;381.5;MALTA;100 km² Gewässer;380.2;;0.01837;0.0185;32.0;49.6;nein
+817;Wurmaul-Eisfall;46.91340568;11.62584192;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+818;Yaba;47.8579;15.2753;684.0;seitenwand;False;32.7;Kraftwerk Erlaufboden;GGN;32.7;Kraftwerk Erlaufboden;< 10 km² Gewässer;139.4;;0.0002;0.00047;43.0;56.8;wahrscheinlich
+819;Zauber der Vergänglichkeit - Hochbrett;47.50603;13.30892;1651.0;nein;False;1580.4;Lammer;OSM;1517.9;;;1580.4;;0.0012;0.00122;58.2;54.2;nein
+822;Zeit zum Warten - Matlatal;47.0163;13.4062;1421.0;nein;False;368.4;namenloser Bach;OSM;435.0;MALTA;100 km² Gewässer;368.4;;0.0004;0.00042;49.1;63.7;nein
+824;Zimska Smer - Prednja Glava;46.441198;13.771323;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+825;Zirbeneck Eisfall im Stubachtal;47.1991;12.6326;1735.0;nein;False;90.4;Schrabach Zubringer E;GGN;90.4;Schrabach Zubringer E;< 10 km² Gewässer;93.5;;0.00028;0.00583;33.7;47.3;nein
+826;Zirmol - Reintal;46.93967969;12.06095409;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+828;Zsigmondycouloir - Zsigmondykopf am Elfer;46.630379;12.375499;;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+829;"Zugspitze Nordwand, ""Gazert/Völcker"", ""1.Mai""";47.43027;10.9921509;2079.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+831;Zylinder;47.1589;12.534;1728.0;seitenwand;False;26.1;Amerbach (Aw);GGN;26.1;Amerbach (Aw);< 10 km² Gewässer;26.9;;7e-05;0.00475;30.5;52.5;wahrscheinlich
+832;Karlesfall;46.93018;10.90365;2476.0;seitenwand;False;12.4;namenloser Bach;OSM;320.9;Pitze;100 km² Gewässer;12.4;;0.00057;0.00063;34.5;41.9;sicher
+833;Mikrakulix - Stubaital;47.018569;11.205707;1548.0;nein;False;392.8;Schellergrüblbach;OSM;235.2;Ruetz;100 km² Gewässer;392.8;;0.00172;0.02625;52.0;50.1;nein
+834;Utopia - Reintal / Taufers;46.93201;12.04487;1769.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+835;Tomb Raider - Ochsengarten;47.220537;10.924584;1557.0;nein;False;304.2;Nederbach;OSM;304.9;Stuibenbach;10 km² Gewässer;304.2;;0.0013;0.13912;49.9;53.6;nein
+839;Bafflfall Sellrain;47.197003;11.138227;1440.0;seitenwand;False;0.0;Baflbach;GGN;0.0;Baflbach;< 10 km² Gewässer;17.7;;0.00045;0.30862;55.9;47.9;sicher
+840;Rinne und Ghostbusters Ochsengarten;47.223299;10.922524;1405.0;nein;False;5.9;Stuibenbach;GGN;5.9;Stuibenbach;10 km² Gewässer;6.3;von Carlos bewertet: nein;0.38803;0.38817;10.2;18.9;nein
+841;Sir Max - Ochsengarten;47.220712;10.922288;1499.0;nein;False;206.8;Nederbach;OSM;207.2;Stuibenbach;10 km² Gewässer;206.8;;0.00328;0.0033;53.4;53.3;nein
+843;Eis am Stiel - Ochsengarten;47.219804;10.894159;1183.0;durch_eisfall;True;7.1;Stuibenbach;GGN;7.1;Stuibenbach;10 km² Gewässer;7.2;;0.08185;0.08205;2.7;25.5;sicher
+844;Mischbachfall - Neustift Stubaital;47.068606;11.260456;1180.0;durch_eisfall;True;2.7;Mischbach;GGN;2.7;Mischbach;< 10 km² Gewässer;2.7;;0.07047;0.07053;5.0;18.5;sicher
+845;Falbesuner Eisfall - Stubaital;47.058638;11.24035;1228.0;durch_eisfall;True;7.7;Reisentalbach;GGN;7.7;Reisentalbach;< 10 km² Gewässer;7.9;;0.51635;0.52558;16.4;30.2;sicher
+846;Schau mal Mama, Ich bin ein Kletterer!;47.1490902;12.5401533;1849.0;nein;False;143.3;Amerbach;OSM;152.0;Amerbach;10 km² Gewässer;143.3;;0.00047;0.0005;35.6;42.5;nein
+849;Harte Schale, weicher Kern - Kundler Klamm;47.445183;11.98931;618.0;seitenwand;False;6.6;Wildschönauer Ache;GGN;6.6;Wildschönauer Ache;10 km² Gewässer;7.0;;0.00662;0.00717;0.8;54.8;sicher
+850;Wasserstufe - Kundler Klamm;47.46134;11.98948;539.0;durch_eisfall;True;20.6;Wildschönauer Ache;GGN;20.6;Wildschönauer Ache;10 km² Gewässer;22.3;von Carlos bewertet: ja, grosser Bach;0.0017;0.00172;2.6;23.6;sicher
+851;Pfeilerzwiefacher - Hochstaufen;47.75614;12.85531;1362.0;ausserhalb_at;False;;;;;;;;;;;;;ausserhalb_at
+852;Laktose Frei - Weißzint Nordwand;46.970572;11.746629;3045.0;nein;False;1412.1;Schlegeisbach;OSM;1419.0;;;1412.1;;0.00095;0.00405;0.0;45.4;nein
+855;Seigesbachfall - Sellrain;47.20969;11.205368;1027.0;seitenwand;False;20.4;Seigesbach;GGN;20.4;Seigesbach;< 10 km² Gewässer;23.0;;0.00035;0.00042;52.0;39.9;sicher
+856;Zehentfall - Sellrain;47.201741;11.191238;1152.0;durch_eisfall;True;1.2;Urfalltal;GGN;1.2;Urfalltal;< 10 km² Gewässer;3.5;;0.2677;0.26848;22.3;41.0;sicher
+857;Linke Zehentfälle - Sellrain;47.202787;11.192408;1145.0;seitenwand;False;41.9;Zehent-Runsen;GGN;41.9;Zehent-Runsen;< 10 km² Gewässer;46.4;;0.0001;0.00015;32.0;36.7;wahrscheinlich
+858;Stuppen Eisfall - Sellrain;47.197499;11.177816;1350.0;durch_eisfall;True;9.6;Stockerbach;GGN;9.6;Stockerbach;< 10 km² Gewässer;20.5;von Carlos bewertet: ja, kleiner Bach;0.00013;0.00015;56.1;55.7;sicher
+860;Gasthausfall Sellrain;47.133863;11.144117;1755.0;durch_eisfall;True;2.1;Schönlisensbach;GGN;2.1;Schönlisensbach;< 10 km² Gewässer;2.1;;0.02065;0.88405;45.6;57.7;sicher
+861;Soul Reaver - Ochsengarten;47.220341;10.925968;1594.0;nein;False;361.1;Nederbach;OSM;362.6;Stuibenbach;10 km² Gewässer;361.1;;0.00237;0.02738;39.6;47.5;nein
+863;Serles Kaskade - Serles;47.13423;11.379177;2064.0;nein;False;502.9;Griesbach;OSM;634.8;;;502.9;;0.0001;0.00178;35.3;46.8;nein
+865;7ter Himmel - Am Himmel;47.97851;15.532564;667.0;durch_eisfall;True;3.5;namenloser Bach;OSM;8.2;UG. [Zubringer Engleitengraben];< 10 km² Gewässer;3.5;;0.14065;0.14067;48.5;49.5;sicher
+866;Krumau Eisfall;47.572538;14.521775;881.0;seitenwand;False;10.9;Schüttgraben;GGN;10.9;Schüttgraben;< 10 km² Gewässer;14.5;;0.0009;0.01468;27.3;40.8;sicher
+867;Himmelspforte - Am Himmel;47.9818;15.541369;689.0;nein;False;144.6;UG. [Engleitengraben];GGN;144.6;UG. [Engleitengraben];< 10 km² Gewässer;185.6;;0.0008;0.0011;36.9;41.2;nein
+868;Mirafall - Am Himmel;47.980371;15.539896;654.0;seitenwand;False;1.2;namenloser Bach;OSM;44.2;UG. [Engleitengraben];< 10 km² Gewässer;1.2;;0.00057;0.292;25.3;46.7;sicher
+869;Bahnarena - Hieflau Gesäuse;47.597842;14.726962;543.0;nein;False;382.2;namenloser Bach;OSM;78.6;Enns;4000 km² Gewässer;382.2;;0.01887;0.01928;40.1;47.5;nein

@@ -13,7 +13,7 @@ ROOT = HIER.parents[1]
 x = pd.read_csv(HIER / "bachspeisung.csv", sep=";")
 rc = pd.read_csv(ROOT / "data/Koordinaten_Wasserfaelle/route_coordinates.csv", sep=";").set_index("uid")
 x = x.join(rc[["topo_url", "source", "aspect_deg", "difficulty"]], on="uid")
-st = pd.read_csv(HIER / "daten/stichprobe.csv")
+st = pd.read_csv(HIER / "daten/stichprobe2.csv")  # Runde 2 (Runde 1: stichprobe.csv)
 topo = json.loads((HIER / "daten/topo_bilder_stichprobe.json").read_text())
 
 
@@ -29,6 +29,7 @@ for _, r in x.iterrows():
         d_ggn=v(r.abstand_ggn_m), ggn=v(r.ggn_gewaesser), ggn_kat=v(r.ggn_kategorie),
         d_osm=v(r.abstand_osm_bach_m), hoehe=v(r.elevation_m), exposition=v(r.aspect_deg),
         schwierigkeit=v(r.difficulty), topo=v(r.topo_url), quelle_topo=v(r.source),
+        a0=v(r.get("dgm_a0_km2")), gefaelle=v(r.get("dgm_gefaelle15_grad")), neigung=v(r.get("dgm_neigung30_grad")),
     )
 daten = dict(
     punkte=pts,

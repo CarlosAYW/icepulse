@@ -140,7 +140,8 @@ function panel(){
       <tr><td>Klasse</td><td>${esc(p.klasse)}</td></tr>
       <tr><td>Nächster Bach</td><td>${p.bach?`${esc(p.bach)} (${esc(p.quelle)}), ${f(p.d_bach,' m')}`:'–'}</td></tr>
       <tr><td>GGN</td><td>${p.ggn?`${esc(p.ggn)} (${esc(p.ggn_kat)}), ${f(p.d_ggn,' m')}`:'–'}</td></tr>
-      <tr><td>OSM-Bach</td><td>${f(p.d_osm,' m')}</td></tr></table>
+      <tr><td>OSM-Bach</td><td>${f(p.d_osm,' m')}</td></tr>
+      <tr><td>Gelände</td><td>${p.a0==null?'–':`${(p.a0*100).toFixed(1)} ha entwässern durch den Eisfall, Gefälle ${f(p.gefaelle,'°')}, Hang ${f(p.neigung,'°')}`}</td></tr></table>
       </details><div class="hint">Kreise auf der Karte: 25 m und 75 m um die Topo-Koordinate (rosa). Türkis = amtliches Gewässernetz, gelb gestrichelt = OSM.</div>
     <div class="box"><h3>Fotos aus der Topo${imgs.length?'':' (für diesen Eisfall nicht geladen, Topo-Link oben)'}</h3><div class="fotos">${imgs.slice(0,9).map(s=>`<img src="${esc(s)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div></div>
     <div class="box"><h3>Fotos auf IcePulse</h3><div class="fotos" id="ipf"><span class="hint">Lade …</span></div></div>`;

@@ -15,7 +15,7 @@
    COLOUR and TYPE: Land #fbfbf2, Umland #dfe9ea, Wasser blau, Akzent Magenta für "kein Bach"; Overpass.
    LAYOUT: Karte füllt das Fenster, Legende als Randspalte links (unten auf dem Handy). */
 :root{color-scheme:light dark;--bg:light-dark(#dfe9ea,#0d1c24);--land:light-dark(#fbfbf2,#16262e);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4d5e66,#9fb2ba);--line:light-dark(#c9d3d5,#2a3c45);--panel:light-dark(#ffffff,#10212a);
---sicher:light-dark(#0a4f9a,#5fb0ff);--wahr:light-dark(#3ba3d8,#9ad7f5);--fluss:light-dark(#a8551b,#e09a62);--nein:#d6127e;--aus:light-dark(#9aa6ab,#5d6c73);--bach:light-dark(#2b7bbd,#4fa3e6)}
+--sicher:light-dark(#0a4f9a,#5fb0ff);--wahr:light-dark(#3ba3d8,#9ad7f5);--wand:light-dark(#e0a400,#ffd24d);--fluss:light-dark(#a8551b,#e09a62);--nein:#d6127e;--aus:light-dark(#9aa6ab,#5d6c73);--bach:light-dark(#2b7bbd,#4fa3e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -57,31 +57,33 @@ p.small,li.small{font-size:13px;color:var(--mute)}
 <body>
 <aside>
   <h1>Welche Eisfälle hängen an einem Bach?</h1>
-  <p class="lead">Eisfälle in Österreich verschnitten mit dem amtlichen Gesamtgewässernetz und den feinen Bächen aus OpenStreetMap. Bei bachgespeisten Routen nehmen wir unbegrenzt Wasser an.</p>
+  <p class="lead">Eisfälle in Österreich verschnitten mit dem amtlichen Gesamtgewässernetz, den feinen Bächen aus OpenStreetMap und den Fließwegen aus dem 1-m-Gelände. Bei bachgespeisten Routen nehmen wir unbegrenzt Wasser an.</p>
   <div class="big" id="kpi">…</div>
   <div class="rows" id="rows"></div>
   <label class="s" for="q">Eisfall suchen</label>
   <input type="search" id="q" placeholder="Name oder UID" autocomplete="off">
   <ul id="hits"></ul>
   <h2>So ist gerechnet</h2>
-  <p class="small">Für jeden Eisfall der kürzeste Abstand zum nächsten Bach aus zwei Netzen: amtliches Gesamtgewässernetz (GGN v19, Bäche unter 100 km² Einzugsgebiet, durchgezogen) und OpenStreetMap (stream, drain, ditch, auch kleine namenlose Gerinne, gestrichelt). Topo-Koordinaten liegen meist am Wandfuß und sind einige 10 m ungenau.</p>
+  <p class="small">Zuerst der Abstand zum nächsten Bach aus zwei Netzen: amtliches Gesamtgewässernetz (GGN v19, Bäche unter 100 km² Einzugsgebiet, durchgezogen) und OpenStreetMap (stream, drain, ditch, gestrichelt). Dann prüft das 1-m-Gelände (BEV, auf 5 m gemittelt), wie viel Fläche genau durch den Eisfall entwässert. Oft liegt ein Bach unten in der Schlucht, der Eisfall hängt aber an der Seitenwand. Topo-Koordinaten sind einige 10 m ungenau.</p>
   <ul style="padding-left:18px;margin:0">
-    <li class="small"><b>Sicher:</b> Bach höchstens 25 m entfernt.</li>
-    <li class="small"><b>Wahrscheinlich:</b> derselbe Bachtyp 25 bis 75 m entfernt.</li>
+    <li class="small"><b>Bach läuft durch den Eisfall:</b> Bach in 75 m und mindestens 1 ha Einzugsgebiet direkt am Eisfall.</li>
+    <li class="small"><b>Rinne durch den Eisfall:</b> in keiner Karte, aber eine steile Rinne mit mindestens 5 ha Einzugsgebiet läuft durch den Eisfall.</li>
+    <li class="small"><b>Bach nur daneben:</b> Bach in 75 m, er fließt aber am Eisfall vorbei (Seitenwand einer Schlucht). Zählt nicht als bachgespeist.</li>
     <li class="small"><b>Talfluss daneben:</b> nur ein großer Fluss (GGN ab 100 km² oder OSM river) in 75 m, der speist keinen Eisfall.</li>
     <li class="small"><b>Kein Bach:</b> in keinem der beiden Netze ein Gewässer in 75 m, diese Routen gehen in die Schmelzwasser-Rechnung.</li>
     <li class="small"><b>Außerhalb AT:</b> beide Netze sind nur für Österreich ausgewertet.</li>
   </ul>
-  <p class="small">Manuell korrigiert: UID 840 Ochsengarten (Koordinate am Talbach, Eis an der Felsstufe). Was in keinem Netz eingezeichnet ist (Sickerwasser, sehr kurze Rinnen), landet bei „kein Bach“.</p>
-  <p class="small">Daten: Gesamtgewässernetz Österreich v19 und Flussgebietseinheiten, BMLUK, CC BY 4.0, über <a href="https://www.data.gv.at/">data.gv.at</a>. Bäche aus © OpenStreetMap-Mitwirkende (ODbL), Auszug Geofabrik vom 8.12.2026. Gezeigt sind nur Gewässerstücke bis 500 m um die Eisfälle und die großen Flüsse.</p>
+  <p class="small">Manuell: UID 840 Ochsengarten und die 16 von Carlos bewerteten Eisfälle. Sickerwasser und sehr kleine Rinnsale sieht weder Karte noch Gelände.</p>
+  <p class="small">Daten: Gesamtgewässernetz Österreich v19 und Flussgebietseinheiten, BMLUK, CC BY 4.0, über <a href="https://www.data.gv.at/">data.gv.at</a>. Bäche aus © OpenStreetMap-Mitwirkende (ODbL), Auszug Geofabrik vom 8.12.2026. Gelände: ALS-DTM 1 m, BEV, CC BY 4.0. Gezeigt sind nur Gewässerstücke bis 500 m um die Eisfälle und die großen Flüsse.</p>
 </aside>
 <div id="map"><div id="load">Lade Karte …</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 const K = {
-  sicher:{t:'Bachgespeist, sicher',d:'Bach ≤ 25 m',c:'--sicher'},
-  wahrscheinlich:{t:'Bachgespeist, wahrscheinlich',d:'Bach 25–75 m',c:'--wahr'},
+  durch_eisfall:{t:'Bach läuft durch den Eisfall',d:'Karte + Gelände',c:'--sicher'},
+  nur_dgm:{t:'Rinne durch den Eisfall',d:'nur im Gelände, in keiner Karte',c:'--wahr'},
+  seitenwand:{t:'Bach nur daneben',d:'Eisfall an der Seitenwand',c:'--wand'},
   fluss_daneben:{t:'Talfluss daneben',d:'nur großes Gewässer ≤ 75 m',c:'--fluss'},
   nein:{t:'Kein Bach',d:'→ Schmelzwasser-Rechnung',c:'--nein'},
   ausserhalb_at:{t:'Außerhalb Österreichs',d:'nicht bewertet',c:'--aus'}
@@ -91,11 +93,11 @@ const css = v => { probe.style.color = `var(${v})`; return getComputedStyle(prob
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const map = L.map('map', {zoomSnap:.5, preferCanvas:true, attributionControl:true}).setView([47.4, 13.3], 7.5);
 map.attributionControl.setPrefix(false).addAttribution('Gewässer: BMLUK GGN v19 (CC BY 4.0), © OpenStreetMap-Mitwirkende (ODbL)');
-const layers = {}, markers = {}, on = {sicher:1,wahrscheinlich:1,fluss_daneben:1,nein:1,ausserhalb_at:1};
+const layers = {}, markers = {}, on = {durch_eisfall:1,nur_dgm:1,seitenwand:1,fluss_daneben:1,nein:1,ausserhalb_at:1};
 let P = [];
 
 function popup(p){
-  const [uid,name,lat,lon,k,dist,bach,quelle,el,notiz,dg,gg,gk] = p;
+  const [uid,name,lat,lon,k,dist,bach,quelle,el,notiz,dg,gg,gk,a0,sl] = p;
   let g = '';
   if (k==='ausserhalb_at') g = 'Gewässernetze nur für Österreich ausgewertet';
   else {
@@ -104,13 +106,14 @@ function popup(p){
   }
   return `<div class="pp"><b>${esc(name)}</b><br><span style="color:var(--mute)">UID ${uid}${el?` · ${el} m`:''}</span><br>
   <span class="k" style="background:${css(K[k].c)}">${esc(K[k].t)}</span><br>${g}
+  ${a0!=null&&k!=='ausserhalb_at'?`<br>Gelände: ${a0<0.01?'kaum Fläche':(a0*100).toFixed(1)+' ha'} entwässern durch den Eisfall${sl!=null?`, Gefälle ${sl}°`:''}`:''}
   ${notiz?`<br><i>${esc(notiz)}</i>`:''}
   <br><a href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}" target="_blank" rel="noopener">In OpenStreetMap ansehen</a>
 </div>`;
 }
 function rows(){
   const at = P.filter(p=>p[4]!=='ausserhalb_at');
-  const yes = at.filter(p=>p[4]==='sicher'||p[4]==='wahrscheinlich').length;
+  const yes = at.filter(p=>p[4]==='durch_eisfall'||p[4]==='nur_dgm').length;
   document.getElementById('kpi').innerHTML = `${yes} <small>von ${at.length} Eisfällen in Österreich sind bachgespeist</small>`;
   const max = Math.max(...Object.keys(K).map(k=>P.filter(p=>p[4]===k).length));
   document.getElementById('rows').innerHTML = Object.entries(K).map(([k,v])=>{
@@ -147,7 +150,7 @@ hits.addEventListener('keydown', e=>{ if(e.key==='Enter') go(e.target); });
     ? {color:css('--bach'), weight:1.2, opacity:.85, dashArray:'4 3'}
     : {color:css('--bach'), weight:f.properties.klein?1.8:2.8, opacity:.9}}).addTo(map);
   for (const k of Object.keys(K)) layers[k] = L.layerGroup().addTo(map);
-  const order = ['ausserhalb_at','fluss_daneben','nein','wahrscheinlich','sicher'];
+  const order = ['ausserhalb_at','fluss_daneben','nein','seitenwand','nur_dgm','durch_eisfall'];
   for (const k of order) for (const pt of P.filter(x=>x[4]===k)) {
     const m = L.circleMarker([pt[2],pt[3]], {radius:k==='ausserhalb_at'?4:6, color:'#fff', weight:1.5, fillColor:css(K[k].c), fillOpacity:k==='ausserhalb_at'?.6:.95});
     m.bindPopup(()=>popup(pt)); m.bindTooltip(pt[1], {direction:'top', offset:[0,-6]});
