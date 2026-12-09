@@ -10,6 +10,7 @@
     .legal { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
     .legal h1 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -.02em; margin: 0 0 6px; }
     .legal h2 { font-size: 18px; margin: 28px 0 6px; }
+    .legal h3 { font-size: 15px; margin: 18px 0 4px; }
     .legal p, .legal li { color: var(--ink-2); }
     .legal a { color: var(--ice); }
     .legal .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; margin-top: 14px; }
@@ -51,14 +52,33 @@
     <h2>Uploaded photos</h2>
     <p>Photos and comments on the icefall pages come from users. If you think a contribution violates your rights, please write to <a href="mailto:carlos.wydra@web.de">carlos.wydra@web.de</a>. It will be checked and removed if necessary.</p>
 
-    <h2>Data sources and licences</h2>
+    <h2 id="sources">Data sources and licences</h2>
+    <h3>Weather data</h3>
     <ul>
-      <li>Weather data: GeoSphere Austria, LWD Tirol / HD Tirol, avalanche warning services of Vorarlberg, Salzburg, Styria, Upper and Lower Austria (lawinen.at)</li>
-      <li>Terrain model: Land Tirol (data.gv.at)</li>
-      <li>Maps: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA), Esri, <a href="https://basemap.at" target="_blank" rel="noopener">basemap.at</a> (CC BY 4.0)</li>
-      <li>Place search: Nominatim / © OpenStreetMap contributors</li>
-      <li>Map library: <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> (BSD-2-Clause) and Leaflet.markercluster (MIT)</li>
+      <li>Station data (klima-v2-10min) and INCA analysis (wind and global radiation, inca-v1-1h-1km): Data source: GeoSphere Austria - <a href="https://data.hub.geosphere.at" target="_blank" rel="noopener">https://data.hub.geosphere.at</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). INCA: <a href="https://doi.org/10.60669/6akt-5p05" target="_blank" rel="noopener">doi:10.60669/6akt-5p05</a></li>
+      <li>Weather stations of the avalanche warning service Tyrol: Datenquelle: Land Tirol - <a href="https://data.tirol.gv.at" target="_blank" rel="noopener">data.tirol.gv.at</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</li>
+      <li>Weather stations in Vorarlberg, Salzburg, Styria, Upper and Lower Austria: avalanche warning services of these provinces, published on <a href="https://lawinen.at" target="_blank" rel="noopener">lawinen.at</a>. The stations are run by the provinces' avalanche warning and hydrographic services and by other operators (e.g. ÖBB Infrastruktur, Wiener Wasser, cable car companies, University of Graz); each icefall page names the operator of its station. A licence for reuse is not stated by the source; the data is shown here with acknowledgement of its originators.</li>
     </ul>
+    <h3>Terrain and glaciers</h3>
+    <ul>
+      <li>Terrain model 1 m (ALS DTM): Datenquelle: <a href="https://www.bev.gv.at" target="_blank" rel="noopener">BEV – Bundesamt für Eich- und Vermessungswesen</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</li>
+      <li>Terrain models of Tyrol (5 m DGM and laser-scan surface model Ötztal 0.5 m): Datenquelle: Land Tirol - <a href="https://data.tirol.gv.at" target="_blank" rel="noopener">data.tirol.gv.at</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</li>
+      <li>Copernicus DEM GLO-30 and GLO-90 (wind shelter, station matching, inversion profiles): produced using Copernicus WorldDEM-30 and WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</li>
+      <li>EU-DEM v1.1 (25 m, fallback for some routes): produced using Copernicus data and information funded by the European Union – EU-DEM layers (<a href="https://land.copernicus.eu" target="_blank" rel="noopener">Copernicus Land Monitoring Service</a>)</li>
+      <li>Glacier outlines: Buckel, J.; Otto, J.-C. (2018): The Austrian Glacier Inventory GI 4 (2015) in ArcGis (shapefile) format. PANGAEA, <a href="https://doi.org/10.1594/PANGAEA.887415" target="_blank" rel="noopener">doi:10.1594/PANGAEA.887415</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>)</li>
+    </ul>
+    <h3>Routes</h3>
+    <ul>
+      <li>Icefall names, positions and route descriptions: <a href="https://www.bergsteigen.com" target="_blank" rel="noopener">bergsteigen.com</a>, <a href="https://ice.oetztalclimbing.com" target="_blank" rel="noopener">ice.oetztalclimbing.com</a> and <a href="https://www.geiselstein.com" target="_blank" rel="noopener">geiselstein.com</a>. Each icefall page links to its original topo. Sun, wall angle and ice values are computed by IcePulse.</li>
+    </ul>
+    <h3>Maps and software</h3>
+    <ul>
+      <li>Maps: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL); map style © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA); satellite images © Esri – Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community; Datenquelle: <a href="https://basemap.at" target="_blank" rel="noopener">basemap.at</a> (CC BY 4.0)</li>
+      <li>Place search: <a href="https://nominatim.openstreetmap.org" target="_blank" rel="noopener">Nominatim</a> / © OpenStreetMap contributors</li>
+      <li>Map library: <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> (BSD-2-Clause) and Leaflet.markercluster (MIT)</li>
+      <li>Photo upload and gallery: Cloudflare Workers and R2 (see the <a href="privacy.html">privacy policy</a>)</li>
+    </ul>
+    <p>The data has been processed and combined for the model (e.g. interpolated, corrected for elevation, shading and wind). The originators are not responsible for the results shown here.</p>
     <p>How your data is handled: see the <a href="privacy.html">privacy policy</a>.</p>
   </main>
   <footer class="legal-foot"><a href="imprint.html">Imprint</a> · <a href="privacy.html">Privacy</a></footer>
