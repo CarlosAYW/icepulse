@@ -1,6 +1,6 @@
 # Date the topographic sun tables to the current season.
 #
-# data/suntime holds sun windows for one season (Nov 1 - Apr 30). They depend on
+# data/suntime holds sun windows for one season (Nov 1 - May 31). They depend on
 # terrain and solar geometry, so they repeat almost exactly each year. The model
 # joins them by calendar date and silently runs without topographic sun if the
 # dates do not match, so every build shifts them to the running season.

@@ -8,10 +8,14 @@ IcePulse ist eine tägliche Karte der Eisfälle in Nordtirol, basierend auf dem 
 
 `.github/workflows/build_site.yml` läuft jeden Tag um 15:00 UTC und veröffentlicht das Ergebnis auf GitHub Pages:
 
-1. `scripts/00_roll_sun_tables.R`: datiert die Sonnentabellen (Saison 2025/26, 1.11. bis 30.4.) auf die laufende Saison um
+1. `scripts/00_roll_sun_tables.R`: datiert die Sonnentabellen (Saison 2026/27, 1.11. bis 31.5.) auf die laufende Saison um
 2. `scripts/00_build_plots_all.R`: rechnet das Modell für jede Route ab dem 1. Oktober der laufenden Saison
 3. `scripts/02_build_list_page.R`: erzeugt die Routenliste und die Detailseiten
 4. `scripts/05_add_pages.sh`: kopiert Startseite, Karte und Liste (`assets/`) nach `site/`. Karte und Liste lesen `icefalls_table.json`; das frühere INCA-Eis-Overlay der Karte (`scripts/01_build_map.R`) wird nicht mehr gebaut
+
+### Sonnentabellen im Mai (seit Dezember 2026)
+
+Die Saison läuft jetzt bis 31. Mai. Die Sonnentabellen in `data/suntime` hatten bisher nur 1.11. bis 30.4. (5-m-Geländemodelle, die lokal nicht mehr liegen). Die Mai-Zeilen sind deshalb eine Näherung: `scripts/sun_mai_glo30.py` rechnet mit dem frei verfügbaren Copernicus GLO-30 (30 m) dieselbe Horizont- und Sonnenrechnung wie `add_new_icefalls.R`, und `scripts/sun_mai_delta.py` übernimmt davon nur die Änderung gegenüber Ende April (24.–30.4.) und setzt sie auf die bestehenden April-Werte auf. Im Test (März als Basis, April vorhergesagt) lag der Fehler im Mittel bei 0,8 h Sonne pro Tag (Median 0,5 h) und bei Sonnenauf- und -untergang im Median bei etwa 14 Minuten. Sobald wieder ein genaues Geländemodell da ist, können die Tabellen mit `Rscript scripts/add_new_icefalls.R --sun-end=JJJJ-05-31` neu gerechnet werden. Die früheren Winter im Saisonvergleich (Masterarbeit) enden weiter am 30. April.
 
 Wetterdaten werden bei jedem Lauf von GeoSphere Austria und dem Lawinenwarndienst Tirol geladen. Generierte Dateien liegen nicht in Git. Die INCA-Felder liegen im Actions-Cache.
 

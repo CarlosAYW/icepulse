@@ -581,7 +581,7 @@
           </div>
         </div>
         <div class="winters" id="winterBtns" aria-label="Highlight a past winter"></div>
-        <p class="season-note">Median over the same <span class="nRef">107</span> routes every day. Past winters come from the decadal model runs of the master thesis (station data, 2012/13–2025/26); this winter from the daily IcePulse run. The model was slightly corrected after the thesis, so small differences between the two are possible.</p>
+        <p class="season-note">Median over the same <span class="nRef">107</span> routes every day. Past winters come from the decadal model runs of the master thesis (station data, 2012/13–2025/26, modelled until the end of April); this winter from the daily IcePulse run. The model was slightly corrected after the thesis, so small differences between the two are possible.</p>
       </div>
     </section>
 
@@ -1044,7 +1044,7 @@
         $("season").hidden = false;
         document.querySelectorAll(".nRef").forEach((e) => (e.textContent = d.n_reference_routes));
 
-        const N = d.season_days || 212;
+        const N = d.season_days || 243;
         const cw = $("seasonChart").clientWidth, narrow = cw < 620;
         // phones: draw close to the real pixel width, so the labels stay readable
         const W = narrow ? Math.max(380, Math.min(520, Math.round(cw * 1.12))) : 1000, H = narrow ? Math.round(W * 0.82) : 440, m = { l: 66, r: narrow ? 14 : 24, t: 22, b: 44 };
@@ -1071,7 +1071,7 @@
           g += `<text x="${m.l - 8}" y="${Y(v) + 4}" font-size="16" fill="#6b7a90" text-anchor="end">${Math.round(v * 100)} cm</text>`;
         }
         // months
-        const months = [["Oct", 0], ["Nov", 31], ["Dec", 61], ["Jan", 92], ["Feb", 123], ["Mar", 151], ["Apr", 182], ["", N]];
+        const months = [["Oct", 0], ["Nov", 31], ["Dec", 61], ["Jan", 92], ["Feb", 123], ["Mar", 151], ["Apr", 182], ["May", 212], ["", N]];
         for (let k = 0; k < months.length - 1; k++) {
           const a = months[k][1], b = Math.min(months[k + 1][1], N - 1);
           g += `<line x1="${X(a)}" x2="${X(a)}" y1="${m.t}" y2="${H - m.b}" stroke="#eef2f6"/>`;
@@ -1159,6 +1159,10 @@
             : `<b>${diff > 0 ? "▲ " + diff : "▼ " + Math.abs(diff)} cm</b> ${diff > 0 ? "more" : "less"} than a typical winter on ${esc(dateTxt)}`;
         }
         const vals = past.map((p) => p.values[lastI]).filter((x) => x != null);
+        if (!vals.length) {   // past winters of the thesis end on 30 April
+          $("seasonRank").textContent = "Past winters were only modelled until the end of April.";
+          return;
+        }
         const rank = vals.filter((x) => x > v).length + 1;
         $("seasonRank").innerHTML = `<b>#${rank}</b> of ${vals.length + 1} winters on this date${rank === 1 ? " – the best start since 2012" : rank === vals.length + 1 ? " – the weakest start since 2012" : ""}`;
       }
