@@ -1264,8 +1264,17 @@
         // Search
         const q = $("q"), sug = $("suggest");
         const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-        rows.forEach((r) => { r._k = norm([r.name, r.difficulty, r.station_id, "uid " + r.uid].join(" ")); });
+        rows.forEach((r) => { r._k = norm([r.name, r.route_names, r.difficulty, r.station_id, "uid " + r.uid].join(" ")); });
         let active = -1, hits = [];
+        // Name of a merged route at this point that the search hit, if the shown name did not match
+        const routeOf = (r, t) => {
+          if (!r.route_names) return "";
+          const parts = t.split(/\s+/).filter(Boolean);
+          if (parts.every((p) => norm(r.name).includes(p))) return "";
+          const names = String(r.route_names).split(" | ");
+          const hit = names.find((n) => parts.every((p) => norm(n).includes(p))) || names.find((n) => parts.some((p) => norm(n).includes(p)));
+          return hit && norm(hit) !== norm(r.name) ? hit : "";
+        };
         function renderSug() {
           const t = norm(q.value.trim());
           if (!t) { sug.classList.remove("open"); hits = []; return; }
@@ -1275,7 +1284,7 @@
             .slice(0, 8);
           active = hits.length ? 0 : -1;
           sug.innerHTML = hits.length
-            ? hits.map((r, i) => `<li><a href="${detailUrl(r)}" class="${i === active ? "active" : ""}" role="option"><span class="s-name">${esc(r.name || "UID " + r.uid)}</span><span class="s-meta">${isFinite(r._t) && r._t > 0.005 ? cm(r._t) + " cm ice" : "no ice"}${isFinite(r._e) ? " · " + Math.round(r._e) + " m" : ""}</span></a></li>`).join("")
+            ? hits.map((r, i) => `<li><a href="${detailUrl(r)}" class="${i === active ? "active" : ""}" role="option"><span class="s-name">${esc(r.name || "UID " + r.uid)}</span><span class="s-meta">${routeOf(r, t) ? "Route: " + esc(routeOf(r, t)) + " · " : ""}${isFinite(r._t) && r._t > 0.005 ? cm(r._t) + " cm ice" : "no ice"}${isFinite(r._e) ? " · " + Math.round(r._e) + " m" : ""}</span></a></li>`).join("")
             : `<li><a href="list.html"><span class="s-name">No match – open the full list</span></a></li>`;
           sug.classList.add("open");
         }

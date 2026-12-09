@@ -58,7 +58,7 @@
     r._lon = num(r.longitude);
     r._g = parseDifficulty(r.difficulty);
     r._name = r.name || `UID ${r.uid}`;
-    r._search = norm([r.name, r.difficulty, r.station_id, "uid " + r.uid].join(" "));
+    r._search = norm([r.name, r.route_names, r.difficulty, r.station_id, "uid " + r.uid].join(" "));
     r._detail = `icefalls/uid_${pad(r.uid)}.html`;
     r._plot = r.plot_url || `plots/uid_${pad(r.uid)}.png`;
     return r;
@@ -68,6 +68,17 @@
     return fetch("icefalls_table.json", { cache: "no-cache" })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error("no data"))))
       .then((data) => (Array.isArray(data) ? data : data.rows || []).filter((r) => r && r.uid != null).map(enrich));
+  }
+
+  // When a search hits one of the merged routes at a point but not its shown name,
+  // return that route's name so lists can show why the point matched ("Route: Easy Day").
+  function routeHit(r, q) {
+    if (!q || !r.route_names) return "";
+    const parts = q.split(/\s+/).filter(Boolean);
+    if (!parts.length || parts.every((p) => norm(r.name).includes(p))) return "";
+    const names = String(r.route_names).split(" | ");
+    const hit = names.find((n) => parts.every((p) => norm(n).includes(p))) || names.find((n) => parts.some((p) => norm(n).includes(p)));
+    return hit && norm(hit) !== norm(r.name) ? hit : "";
   }
 
   function lastUpdate() {
@@ -223,5 +234,5 @@
     };
   }
 
-  window.IP = { rangeFilters, RANGES, CLASSES, COLORS, cls, cmHtml, esc, norm, num, load, lastUpdate, metaLine, sunHtml, haversineKm, GRADES, ELEV, lastPhoto };
+  window.IP = { rangeFilters, RANGES, CLASSES, COLORS, cls, cmHtml, esc, norm, num, load, lastUpdate, metaLine, routeHit, sunHtml, haversineKm, GRADES, ELEV, lastPhoto };
 })();

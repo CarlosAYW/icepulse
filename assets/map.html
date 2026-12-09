@@ -271,7 +271,7 @@
     function popupHtml(r) {
       const modeled = r._cls !== "none";
       return `<div class="pop">
-        <div class="hd"><div><div class="nm">${esc(r._name)}</div><div class="mt">${metaLine(r)}</div></div>${cmHtml(r._t)}</div>
+        <div class="hd"><div><div class="nm">${esc(r._name)}</div><div class="mt">${metaLine(r, IP.routeHit(r, state.q) ? "Route: " + IP.routeHit(r, state.q) : null)}</div></div>${cmHtml(r._t)}</div>
         ${sunHtml(r) ? `<div class="sun">${sunHtml(r)}</div>` : ""}
         ${modeled ? `<img src="${esc(r._plot)}" alt="Ice thickness curve" loading="lazy"/>` : `<div class="nomodel">This route lies outside the model area, so there is no ice estimate.</div>`}
         <div class="acts">
@@ -310,7 +310,7 @@
       $("results").innerHTML = shown.length
         ? shown.map((r) => `<div class="item" data-uid="${r.uid}" tabindex="0">
             <span class="bar bar-${r._cls}"></span>
-            <div><div class="nm">${esc(r._name)}</div><div class="mt">${metaLine(r)}</div></div>
+            <div><div class="nm">${esc(r._name)}</div><div class="mt">${metaLine(r, IP.routeHit(r, state.q) ? "Route: " + IP.routeHit(r, state.q) : null)}</div></div>
             ${cmHtml(r._t)}
           </div>`).join("") + (inView.length > shown.length ? `<div class="empty">Zoom in to see the other ${inView.length - shown.length}.</div>` : "")
         : `<div class="empty">No icefalls here. Zoom out or change the filters.</div>`;
