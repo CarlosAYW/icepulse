@@ -53,6 +53,10 @@ jobs:
           V="$(date +%s)"
           shopt -s nullglob
           sed -i -E "s#(assets/(explore|detail)\.(js|css))(\?v=[0-9]+)?(['\"])#\1?v=${V}\5#g" site/*.html site/icefalls/*.html
+          # Favicon auch in Detailseiten aus älteren lokalen Builds nachtragen.
+          for f in site/icefalls/*.html; do
+            grep -q "favicon.svg" "$f" || sed -i "0,/<title>/s##<link rel='icon' href='../assets/favicon.svg' type='image/svg+xml'/><link rel='icon' href='../assets/favicon.ico' sizes='any'/><link rel='apple-touch-icon' href='../assets/apple-touch-icon.png'/><title>#" "$f"
+          done
           rm -rf site/map_files site/img
           test -s site/map.html
           test -s site/list.html
