@@ -1,1 +1,131 @@
-{"166":{"speisung":"nein"},"168":{"speisung":"nein"},"182":{"speisung":"nein"},"210":{"speisung":"ja","groesse":"klein"},"277":{"speisung":"nein"},"296":{"speisung":"ja","groesse":"klein","notiz":"ja aber nicht der bach der aus oopen topo kommt"},"317":{"speisung":"ja","groesse":"gross"},"346":{"speisung":"nein"},"365":{"speisung":"unsicher"},"481":{"speisung":"nein"},"513":{"speisung":"ja","groesse":"klein","notiz":"kleiuner bach aber nciht der aus osm"},"579":{"speisung":"ja","groesse":"gross","lat_korr":46.995768,"lon_korr":13.108747},"674":{"speisung":"nein"},"716":{"speisung":"nein"},"840":{"speisung":"nein"},"850":{"speisung":"ja","groesse":"gross","lat_korr":47.461565,"lon_korr":11.989238},"858":{"speisung":"ja","groesse":"klein","lat_korr":47.197516,"lon_korr":11.177505}}
+{
+ "35": {
+  "speisung": "nein"
+ },
+ "46": {
+  "speisung": "nein"
+ },
+ "78": {
+  "speisung": "ja",
+  "groesse": "klein"
+ },
+ "115": {
+  "speisung": "nein"
+ },
+ "119": {
+  "speisung": "nein"
+ },
+ "166": {
+  "speisung": "nein"
+ },
+ "168": {
+  "speisung": "nein"
+ },
+ "182": {
+  "speisung": "nein"
+ },
+ "183": {
+  "speisung": "nein"
+ },
+ "194": {
+  "speisung": "nein"
+ },
+ "210": {
+  "speisung": "ja",
+  "groesse": "klein"
+ },
+ "221": {
+  "speisung": "ja",
+  "groesse": "gross"
+ },
+ "250": {
+  "speisung": "ja",
+  "groesse": "klein"
+ },
+ "277": {
+  "speisung": "nein"
+ },
+ "296": {
+  "speisung": "ja",
+  "groesse": "klein",
+  "notiz": "ja aber nicht der bach der aus oopen topo kommt"
+ },
+ "312": {
+  "speisung": "ja",
+  "groesse": "klein"
+ },
+ "316": {
+  "speisung": "ja",
+  "groesse": "klein",
+  "notiz": "nicht der aus OSM"
+ },
+ "317": {
+  "speisung": "ja",
+  "groesse": "gross"
+ },
+ "346": {
+  "speisung": "nein"
+ },
+ "348": {
+  "speisung": "nein"
+ },
+ "364": {
+  "speisung": "nein"
+ },
+ "365": {
+  "speisung": "unsicher"
+ },
+ "481": {
+  "speisung": "nein"
+ },
+ "499": {
+  "speisung": "ja",
+  "groesse": "klein"
+ },
+ "513": {
+  "speisung": "ja",
+  "groesse": "klein",
+  "notiz": "kleiuner bach aber nciht der aus osm"
+ },
+ "579": {
+  "speisung": "ja",
+  "lat_korr": 46.995768,
+  "lon_korr": 13.108747,
+  "groesse": "gross"
+ },
+ "667": {
+  "speisung": "ja",
+  "groesse": "gross"
+ },
+ "674": {
+  "speisung": "nein"
+ },
+ "695": {
+  "speisung": "ja",
+  "groesse": "gross"
+ },
+ "716": {
+  "speisung": "nein"
+ },
+ "742": {
+  "speisung": "nein"
+ },
+ "787": {
+  "speisung": "nein"
+ },
+ "840": {
+  "speisung": "nein"
+ },
+ "850": {
+  "lat_korr": 47.461565,
+  "lon_korr": 11.989238,
+  "groesse": "gross",
+  "speisung": "ja"
+ },
+ "858": {
+  "lat_korr": 47.197516,
+  "lon_korr": 11.177505,
+  "groesse": "klein",
+  "speisung": "ja"
+ }
+}

@@ -19,7 +19,7 @@ pts = [[int(r.uid), r["name"], round(r.latitude, 5), round(r.longitude, 5), r.kl
         None if pd.isna(r.abstand_ggn_m) else round(float(r.abstand_ggn_m)), v(r.ggn_gewaesser),
         None if pd.isna(r.ggn_kategorie) else r.ggn_kategorie.replace(" Gewässer", ""),
         None if pd.isna(r.get("dgm_a0_km2")) else round(float(r.dgm_a0_km2), 4),
-        None if pd.isna(r.get("dgm_gefaelle15_grad")) else round(float(r.dgm_gefaelle15_grad))] for _, r in x.iterrows()]
+        None if pd.isna(r.get("dgm_neigung30_grad")) else round(float(r.dgm_neigung30_grad))] for _, r in x.iterrows()]
 (K / "punkte.json").write_text(json.dumps(pts, ensure_ascii=False, separators=(",", ":")))
 shutil.copy(HIER / "gewaesser_nahbereich.geojson", K / "gewaesser.json")
 shutil.copy(HIER / "daten/orientierung_wgs84.json", K / "orientierung.json")

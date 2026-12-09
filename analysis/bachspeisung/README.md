@@ -54,20 +54,19 @@ Gelände, Schummerung von basemap.at und OpenTopoMap; erzeugt mit `04_karte_loka
   Noch feiner ginge es nur über Fließwege aus dem DGM (Abflussakkumulation).
 - Ob ein Bach im Winter Wasser führt, steht nicht im GGN.
 
-## Runde 2: Gelände-Prüfung (Dez 2026)
+## Runde 2: Bewertungen und Gelände (Dez 2026)
 
-Carlos hat 17 Eisfälle mit dem Bewertungs-Tool geprüft (`daten/bach_bewertung_carlos.json`).
-Häufigster Fehler: Ein Bach liegt in einer steilen Schlucht nahe am Punkt, der Eisfall
-hängt aber an der Seitenwand. Deshalb:
+Carlos hat 34 Eisfälle mit dem Bewertungs-Tool geprüft (`daten/bach_bewertung_carlos.json`,
+Stichproben `daten/stichprobe.csv` und `daten/stichprobe2.csv`).
 
 - `06_dgm_fliesswege.py` rechnet je Eisfall aus dem BEV-1-m-DGM (auf 5 m gemittelt,
-  ±1,2 km Fenster, D8 ohne Senkenfüllung) das Einzugsgebiet direkt am Eisfall (`A0`),
-  das Gefälle der Rinne und die Hangneigung. Läuft auf dem Rechner mit dem DGM-Mosaik,
-  nur numpy, in Etappen (`ZEITLIMIT`). Ergebnis ohne Ausschnitte in `daten/dgm_fliesswege.json`.
-- `07_dgm_regel.py` (nach `02_auswerten.py`): Klassen `durch_eisfall`, `nur_dgm`,
-  `seitenwand`, `fluss_daneben`, `nein`, `ausserhalb_at`; alte Klasse in `klasse_karte`.
-  Carlos' ja/nein-Bewertungen gehen vor.
-- Ergebnis: 96 von 421 bachgespeist (68 Karte + Gelände, 28 nur Gelände), 96 „Bach nur daneben“.
-- Grenzen: Topo-Koordinaten sind oft 20–30 m daneben, das reicht für „Schlucht oder Seitenwand“
-  nicht immer. Sehr kleine Rinnsale (z. B. 296, 513) sieht weder Karte noch DGM.
-- Reihenfolge: 02 → 07 → 03 → 04 → 05. Stichprobe Runde 2: `daten/stichprobe2.csv`.
+  ±1,2 km, D8) Einzugsgebiet am Eisfall, Gefälle und Hangneigung. Läuft auf dem Rechner
+  mit dem DGM-Mosaik, nur numpy, in Etappen (`ZEITLIMIT`). Ergebnis: `daten/dgm_fliesswege.json`.
+- Befund: Liegt der kartierte Bach 20–75 m weg, war es fast nie der Bach am Eisfall
+  (Schlucht daneben, Eis an der Seitenwand). Fließwege allein (Einzugsgebiet) trennen nicht:
+  steile Rinnen mit 5–15 ha waren genauso oft trocken wie nass.
+- `07_dgm_regel.py` (nach `02_auswerten.py`): bachgespeist = Bach ≤ 20 m und Hangneigung
+  im 30-m-Umkreis ≥ 29°. Auf den 34 Bewertungen 25 richtig (vorher 20), 8 von 10 „ja“ stimmen.
+  Übersehen werden kleine Rinnsale, die in keiner Karte stehen.
+- Ergebnis: 87 von 421 bachgespeist. Alte Klasse in `klasse_karte`.
+- Reihenfolge: 02 → 07 → 03 → 04 → 05.

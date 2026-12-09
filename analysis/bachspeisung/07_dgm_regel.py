@@ -1,22 +1,29 @@
-"""Bachspeisung mit dem Gelände prüfen (nach 02_auswerten.py laufen lassen).
+"""Bachspeisung nachschärfen (nach 02_auswerten.py laufen lassen).
 
-Carlos' Bewertung (Dez 2026) zeigte: Oft liegt ein Bach in einer steilen Schlucht
-nahe am Punkt, der Eisfall hängt aber an der Seitenwand. Der Bach läuft dann
-nicht durch den Eisfall. Deshalb zählt jetzt, ob die Fließlinie aus dem 1-m-DGM
-(auf 5 m gemittelt, D8) durch den Eisfall selbst läuft.
+Carlos hat in zwei Runden 34 Eisfälle mit ja/nein bewertet
+(daten/bach_bewertung_carlos.json). Daraus:
 
-Merkmale aus 06_dgm_fliesswege.py (daten/dgm_fliesswege.json):
-  A0     Einzugsgebiet der Zelle am Eisfall (±5 m), km²
-  s15    Gefälle der Fließlinie an der größten Rinne im 15-m-Umkreis, Grad
-  neig30 mittlere Hangneigung im 30-m-Umkreis, Grad
+* Liegt der kartierte Bach 20 bis 75 m entfernt, war es fast immer KEIN Bach am
+  Eisfall (2 von 7 ja): Der Bach läuft unten in der Schlucht oder im Tal, der
+  Eisfall hängt an der Seitenwand.
+* Liegt er bis 20 m entfernt, aber das Gelände rundherum ist flach (mittlere
+  Neigung im 30-m-Umkreis aus dem 1-m-DGM unter 29°), liegt der Punkt am Talboden
+  am Bach, nicht am Eis.
+* Fließwege aus dem DGM allein (Einzugsgebiet am Eisfall) trennen nicht: steile
+  Rinnen mit 5–15 ha waren genauso oft trocken wie nass. Daher kein „nur Gelände“.
+* Sehr kleine Rinnsale, die in keiner Karte stehen, findet keine Regel.
+
+Regel: bachgespeist = kartierter Bach (GGN-Bach oder OSM stream/drain/ditch)
+höchstens 20 m entfernt UND Neigung im 30-m-Umkreis mindestens 29°.
+Auf den 34 Bewertungen: 25 richtig, 8 von 10 „ja“ stimmen, 7 übersehene
+(meist Rinnsale „nicht der aus OSM“). Vorher (75 m): 20 richtig.
 
 Klassen:
-  durch_eisfall  kartierter Bach (GGN/OSM ≤ 75 m) UND Rinne durch den Eisfall (A0 ≥ 0,01 km²)
-  nur_dgm        keine Karte, aber deutliche steile Rinne durch den Eisfall
-                 (A0 ≥ 0,05 km², s15 ≥ 15°, neig30 ≥ 30°)
-  seitenwand     kartierter Bach ≤ 75 m, aber er läuft am Eisfall vorbei
+  bach_am_eisfall  bachgespeist (Regel oben)
+  bach_talboden    Bach ≤ 20 m, aber flaches Gelände
+  bach_daneben     Bach 20–75 m (Seitenwand, Schlucht daneben)
   fluss_daneben, nein, ausserhalb_at wie in 02_auswerten.py
-Carlos' eigene Bewertungen (daten/bach_bewertung_carlos.json, ja/nein) gehen vor.
+Carlos' eigene Bewertungen (ja/nein) gehen vor.
 """
 import json
 from pathlib import Path
@@ -26,7 +33,7 @@ import pandas as pd
 
 HIER = Path(__file__).resolve().parent
 D = HIER / "daten"
-A0_KARTE, A0_DGM, S_MIN, NEIG_MIN = 0.01, 0.05, 15, 30
+D_MAX, NEIG_MIN = 20, 29
 
 x = pd.read_csv(HIER / "bachspeisung.csv", sep=";")
 if "klasse_karte" in x.columns:
@@ -40,31 +47,28 @@ def f(u, k):
     return np.nan if not o or o.get(k) is None else o[k]
 
 
-for k, n in (("A0", "dgm_a0_km2"), ("A15", "dgm_a15_km2"), ("s15", "dgm_gefaelle15_grad"), ("neig30", "dgm_neigung30_grad")):
+for k, n in (("A0", "dgm_a0_km2"), ("s15", "dgm_gefaelle15_grad"), ("neig30", "dgm_neigung30_grad")):
     x[n] = [f(u, k) for u in x.uid]
 
 x["klasse_karte"] = x.klasse
 karte = x.klasse.isin(["sicher", "wahrscheinlich"])
-at = x.klasse != "ausserhalb_at"
-durch = x.dgm_a0_km2 >= A0_KARTE
-rinne = (x.dgm_a0_km2 >= A0_DGM) & (x.dgm_gefaelle15_grad >= S_MIN) & (x.dgm_neigung30_grad >= NEIG_MIN)
-manuell = x.notiz.fillna("").str.len() > 0  # Overrides aus 02_auswerten.py (z. B. 840)
-
-x.loc[at & karte & durch & ~manuell, "klasse"] = "durch_eisfall"
-x.loc[at & karte & ~durch & ~manuell, "klasse"] = "seitenwand"
-x.loc[at & ~karte & rinne & ~manuell, "klasse"] = "nur_dgm"
+nah = karte & (x.abstand_bach_m <= D_MAX)
+steil = x.dgm_neigung30_grad >= NEIG_MIN
+x.loc[nah & steil, "klasse"] = "bach_am_eisfall"
+x.loc[nah & ~steil, "klasse"] = "bach_talboden"
+x.loc[karte & ~nah, "klasse"] = "bach_daneben"
 
 for u, l in lab.items():
     i = x.index[x.uid == int(u)]
     if len(i) == 0 or l.get("speisung") not in ("ja", "nein"):
         continue
-    x.loc[i, "klasse"] = "durch_eisfall" if l["speisung"] == "ja" else "nein"
+    x.loc[i, "klasse"] = "bach_am_eisfall" if l["speisung"] == "ja" else "nein"
     t = f"von Carlos bewertet: {l['speisung']}" + (f", {l['groesse']}er Bach" if l.get("groesse") else "")
     if l.get("notiz"):
         t += f" ({l['notiz']})"
     x.loc[i, "notiz"] = t
 
-x["bachgespeist"] = x.klasse.isin(["durch_eisfall", "nur_dgm"])
+x["bachgespeist"] = x.klasse == "bach_am_eisfall"
 x.to_csv(HIER / "bachspeisung.csv", sep=";", index=False)
 print(x.klasse.value_counts().to_string())
-print("bachgespeist in AT:", int(x.bachgespeist.sum()), "von", int(at.sum()))
+print("bachgespeist in AT:", int(x.bachgespeist.sum()), "von", int((x.klasse != "ausserhalb_at").sum()))
