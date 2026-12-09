@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bachgespeiste Eisfälle Österreich</title>
+<meta name="claude:search" content="Interaktive Karte der Eisfälle in Österreich, eingefärbt danach, ob ein Bach aus dem amtlichen Gewässernetz den Eisfall speist. Man kann zoomen, nach Klasse filtern und Eisfälle nach Namen suchen; ein Klick zeigt Abstand und Namen des Bachs. Gestaltet wie eine Vermessungskarte mit Legendenrand.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: nüchterne Kartografie, wie ein amtliches Kartenblatt mit Legende am Rand.
+   IDEA: Gewässerkarte 1:50.000, Eisfälle als Signaturen an den blauen Linien.
+   PICTURE: die Karte selbst, randlos; Bäche blau, Täler-Flüsse kräftiger.
+   COLOUR and TYPE: Land #fbfbf2, Umland #dfe9ea, Wasser blau, Akzent Magenta für "kein Bach"; Overpass.
+   LAYOUT: Karte füllt das Fenster, Legende als Randspalte links (unten auf dem Handy). */
+:root{color-scheme:light dark;--bg:light-dark(#dfe9ea,#0d1c24);--land:light-dark(#fbfbf2,#16262e);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4d5e66,#9fb2ba);--line:light-dark(#c9d3d5,#2a3c45);--panel:light-dark(#ffffff,#10212a);
+--sicher:light-dark(#0a4f9a,#5fb0ff);--wahr:light-dark(#3ba3d8,#9ad7f5);--fluss:light-dark(#a8551b,#e09a62);--nein:#d6127e;--aus:light-dark(#9aa6ab,#5d6c73);--bach:light-dark(#2b7bbd,#4fa3e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Overpass,system-ui,sans-serif;display:grid;grid-template-columns:minmax(300px,370px) 1fr;overflow:hidden}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:22px 22px 28px}
+h1{font-size:25px;line-height:1.12;font-weight:800;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 18px}
+.big{font-size:44px;font-weight:800;line-height:1;color:var(--sicher)}
+.big small{font-size:17px;color:var(--ink);font-weight:600}
+.rows{margin:16px 0 18px;display:grid;gap:6px}
+.row{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;min-height:44px;padding:4px 8px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.row:hover{border-color:var(--line)}
+.row input{position:absolute;opacity:0;pointer-events:none}
+.row:has(input:focus-visible){outline:2px solid var(--sicher)}
+.row.off{opacity:.38}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.lbl b{display:block;font-weight:600}.lbl span{font-size:13px;color:var(--mute)}
+.n{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.bar{height:4px;border-radius:2px;margin-top:3px;background:currentColor;opacity:.5}
+label.s{display:block;font-size:13px;color:var(--mute);margin:4px 0}
+input[type=search]{width:100%;font:16px Overpass,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--land);color:var(--ink)}
+#hits{list-style:none;margin:6px 0 0;padding:0}#hits li{padding:8px;border-radius:6px;cursor:pointer}#hits li:hover,#hits li:focus{background:var(--bg);outline:none}
+h2{font-size:15px;margin:22px 0 6px}
+p.small,li.small{font-size:13px;color:var(--mute)}
+.small a{color:var(--sicher)}
+#map{height:100%;background:var(--bg)}
+.leaflet-container{font:inherit;background:var(--bg)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--ink)}
+.leaflet-popup-content{margin:12px 14px;font-size:14px;line-height:1.45}
+.pp b{font-size:15px}.pp .k{display:inline-block;margin:4px 0;padding:1px 8px;border-radius:10px;color:#fff;font-size:12px;font-weight:600}
+.pp a{color:var(--sicher)}
+.leaflet-bar a{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--panel) 85%,transparent)!important;color:var(--mute)!important;font-size:11px}
+.leaflet-control-attribution a{color:var(--mute)!important}
+#load{position:absolute;right:16px;top:16px;z-index:999;background:var(--panel);padding:6px 12px;border-radius:8px;font-size:13px}
+@media(max-width:760px){html,body{height:auto}body{display:flex;flex-direction:column;overflow:visible}aside{order:2;border-right:0;border-top:1px solid var(--line);overflow:visible}#map{order:1;height:58vh;flex:none}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Welche Eisfälle hängen an einem Bach?</h1>
+  <p class="lead">Eisfälle in Österreich verschnitten mit dem amtlichen Gesamtgewässernetz. Bei bachgespeisten Routen nehmen wir unbegrenzt Wasser an.</p>
+  <div class="big" id="kpi">…</div>
+  <div class="rows" id="rows"></div>
+  <label class="s" for="q">Eisfall suchen</label>
+  <input type="search" id="q" placeholder="Name oder UID" autocomplete="off">
+  <ul id="hits"></ul>
+  <h2>So ist gerechnet</h2>
+  <p class="small">Für jeden Eisfall der kürzeste Abstand zur nächsten Linie im Gesamtgewässernetz (GGN v19, nur WRG-Gewässer). Topo-Koordinaten liegen meist am Wandfuß und sind einige 10 m ungenau.</p>
+  <ul style="padding-left:18px;margin:0">
+    <li class="small"><b>Sicher:</b> Bach mit Einzugsgebiet unter 100 km² höchstens 25 m entfernt.</li>
+    <li class="small"><b>Wahrscheinlich:</b> derselbe Bachtyp 25 bis 75 m entfernt.</li>
+    <li class="small"><b>Talfluss daneben:</b> nur ein großes Gewässer (ab 100 km²) in 75 m, das speist keinen Eisfall.</li>
+    <li class="small"><b>Kein Bach:</b> nichts im GGN in 75 m, diese Routen gehen in die Schmelzwasser-Rechnung.</li>
+    <li class="small"><b>Außerhalb AT:</b> das GGN deckt nur Österreich ab.</li>
+  </ul>
+  <p class="small">Manuell korrigiert: UID 840 Ochsengarten (Koordinate am Talbach, Eis an der Felsstufe). Sehr kleine Rinnsale fehlen im GGN, solche Eisfälle landen hier bei „kein Bach“.</p>
+  <p class="small">Daten: Gesamtgewässernetz Österreich v19 und Flussgebietseinheiten, BMLUK, CC BY 4.0, über <a href="https://www.data.gv.at/">data.gv.at</a>. Gezeigt sind nur Gewässerstücke bis 500 m um die Eisfälle und die großen Flüsse.</p>
+</aside>
+<div id="map"><div id="load">Lade Karte …</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const K = {
+  sicher:{t:'Bachgespeist, sicher',d:'Bach ≤ 25 m',c:'--sicher'},
+  wahrscheinlich:{t:'Bachgespeist, wahrscheinlich',d:'Bach 25–75 m',c:'--wahr'},
+  fluss_daneben:{t:'Talfluss daneben',d:'nur großes Gewässer ≤ 75 m',c:'--fluss'},
+  nein:{t:'Kein Bach',d:'→ Schmelzwasser-Rechnung',c:'--nein'},
+  ausserhalb_at:{t:'Außerhalb Österreichs',d:'nicht bewertet',c:'--aus'}
+};
+const probe = document.createElement('i'); probe.style.display='none'; document.body.appendChild(probe);
+const css = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const map = L.map('map', {zoomSnap:.5, preferCanvas:true, attributionControl:true}).setView([47.4, 13.3], 7.5);
+map.attributionControl.setPrefix(false).addAttribution('Gewässer: BMLUK GGN v19 (CC BY 4.0)');
+const layers = {}, markers = {}, on = {sicher:1,wahrscheinlich:1,fluss_daneben:1,nein:1,ausserhalb_at:1};
+let P = [];
+
+function popup(p){
+  const [uid,name,lat,lon,k,dist,gw,kat,el,notiz] = p;
+  const g = gw ? `${esc(gw)} (${esc(kat)})<br>Abstand ${dist} m` : (k==='ausserhalb_at' ? 'Kein Gewässernetz außerhalb Österreichs' : '');
+  return `<div class="pp"><b>${esc(name)}</b><br><span style="color:var(--mute)">UID ${uid}${el?` · ${el} m`:''}</span><br>
+  <span class="k" style="background:${css(K[k].c)}">${esc(K[k].t)}</span><br>${g}
+  ${notiz?`<br><i>${esc(notiz)}</i>`:''}
+  <br><a href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}" target="_blank" rel="noopener">In OpenStreetMap ansehen</a>
+</div>`;
+}
+function rows(){
+  const at = P.filter(p=>p[4]!=='ausserhalb_at');
+  const yes = at.filter(p=>p[4]==='sicher'||p[4]==='wahrscheinlich').length;
+  document.getElementById('kpi').innerHTML = `${yes} <small>von ${at.length} Eisfällen in Österreich sind bachgespeist</small>`;
+  const max = Math.max(...Object.keys(K).map(k=>P.filter(p=>p[4]===k).length));
+  document.getElementById('rows').innerHTML = Object.entries(K).map(([k,v])=>{
+    const n = P.filter(p=>p[4]===k).length;
+    return `<label class="row${on[k]?'':' off'}" data-k="${k}"><input type="checkbox" ${on[k]?'checked':''} aria-label="${esc(v.t)}"><span class="dot" style="background:${css(v.c)}"></span>
+      <span class="lbl"><b>${esc(v.t)}</b><span>${esc(v.d)}</span><div class="bar" style="width:${(n/max*100).toFixed(0)}%;color:${css(v.c)}"></div></span><span class="n">${n}</span></label>`;
+  }).join('');
+}
+document.getElementById('rows').addEventListener('change', e=>{
+  const r = e.target.closest('.row'); if(!r) return; const k = r.dataset.k;
+  on[k] = e.target.checked ? 1 : 0;
+  if (on[k]) layers[k].addTo(map); else map.removeLayer(layers[k]);
+  r.classList.toggle('off', !on[k]);
+});
+const q = document.getElementById('q'), hits = document.getElementById('hits');
+q.addEventListener('input', ()=>{
+  const s = q.value.trim().toLowerCase();
+  const h = s.length<2 ? [] : P.filter(p=>String(p[0])===s || p[1].toLowerCase().includes(s)).slice(0,8);
+  hits.innerHTML = h.map(p=>`<li tabindex="0" data-u="${p[0]}"><span class="dot" style="display:inline-block;vertical-align:-2px;margin-right:6px;background:${css(K[p[4]].c)}"></span>${esc(p[1])} <span style="color:var(--mute)">· ${p[0]}</span></li>`).join('');
+});
+const go = el => { const li = el.closest('li'); if(!li) return; const m = markers[li.dataset.u]; map.setView(m.getLatLng(), 15); m.openPopup(); };
+hits.addEventListener('click', e=>go(e.target));
+hits.addEventListener('keydown', e=>{ if(e.key==='Enter') go(e.target); });
+
+(async ()=>{
+  const [o, g, p] = await Promise.all(['orientierung.json','gewaesser.json','punkte.json'].map(f=>fetch(f).then(r=>r.json())));
+  P = p;
+  const ring = o.border.map(r=>r.map(([x,y])=>[y,x]));
+  map.fitBounds(L.latLngBounds(ring.flat()), {padding:[10,10]});
+  L.polygon(ring, {stroke:true, color:css('--ink'), weight:2.5, opacity:.55, fill:false, interactive:false}).addTo(map);
+  L.polygon(ring, {stroke:false, fillColor:css('--land'), fillOpacity:1, interactive:false}).addTo(map);
+  L.polyline(o.rivers.map(([n,r])=>r.map(([x,y])=>[y,x])), {color:css('--bach'), weight:2, opacity:.55, interactive:false}).addTo(map);
+  L.geoJSON(g, {interactive:false, style:f=>({color:css('--bach'), weight:f.properties.klein?1.6:2.6, opacity:.9})}).addTo(map);
+  for (const k of Object.keys(K)) layers[k] = L.layerGroup().addTo(map);
+  const order = ['ausserhalb_at','fluss_daneben','nein','wahrscheinlich','sicher'];
+  for (const k of order) for (const pt of P.filter(x=>x[4]===k)) {
+    const m = L.circleMarker([pt[2],pt[3]], {radius:k==='ausserhalb_at'?4:6, color:'#fff', weight:1.5, fillColor:css(K[k].c), fillOpacity:k==='ausserhalb_at'?.6:.95});
+    m.bindPopup(()=>popup(pt)); m.bindTooltip(pt[1], {direction:'top', offset:[0,-6]});
+    m.addTo(layers[k]); markers[pt[0]] = m;
+  }
+  rows();
+  document.getElementById('load').remove();
+})().catch(err=>{ document.getElementById('load').textContent = 'Karte konnte nicht geladen werden: ' + err.message; });
+}
+</script>
+</body>
+</html>
