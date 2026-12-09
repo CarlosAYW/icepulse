@@ -1156,10 +1156,10 @@ uid,level,level_name,station_id,source,station_name,altitude_m,dist_km,note,icef
 472,1,Tal,149,GeoSphere,Mallnitz,1197,2.0,,1647,1210,2571
 472,2,Hang,FESH2,LWD_AT,Oebb Feuersang Schnee 2,2113,10.3,,1647,1210,2571
 472,3,Kamm,THOM1,LWD_AT,Thomaseck Wind,2217,8.0,,1647,1210,2571
-477,1,Tal,147,GeoSphere,Gröbming,766,15.4,,1909,1018,2238
-477,1,Tal,40,GeoSphere,Irdning-Gumpenstein,697,21.3,,1909,1018,2238
-477,2,Hang,GALS2,LWD_AT,Galsterberg Bottinghaus Schneemessstation,1686,11.0,,1909,1018,2238
-477,3,Kamm,GALS1,LWD_AT,Galsterberg Kalteck Windmessstation,1977,10.4,,1909,1018,2238
+477,1,Tal,147,GeoSphere,Gröbming,766,19.9,,1951,1034,2241
+477,1,Tal,40,GeoSphere,Irdning-Gumpenstein,697,23.4,,1951,1034,2241
+477,2,Hang,GALS2,LWD_AT,Galsterberg Bottinghaus Schneemessstation,1686,11.3,,1951,1034,2241
+477,3,Kamm,GALS1,LWD_AT,Galsterberg Kalteck Windmessstation,1977,10.6,,1951,1034,2241
 479,1,Tal,149,GeoSphere,Mallnitz,1197,2.4,,1786,1202,2580
 479,2,Hang,FESH2,LWD_AT,Oebb Feuersang Schnee 2,2113,10.4,,1786,1202,2580
 479,3,Kamm,THOM1,LWD_AT,Thomaseck Wind,2217,8.1,,1786,1202,2580
