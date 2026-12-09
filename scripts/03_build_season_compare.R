@@ -21,7 +21,7 @@ PATH_REF  <- "data/seasons/reference_uids.csv"
 DIR_MODELS <- "data/ModelRuns"
 OUT_JSON  <- "site/season_compare.json"
 MIN_ROUTE_SHARE <- 0.6   # a day of the current season needs this share of reference routes
-SEASON_DAYS <- 243       # 1 Oct - 31 May (past winters of the thesis end on 30 Apr)
+SEASON_DAYS <- 243       # 1 Oct - 31 May (past winters too, see analysis/saison_mai)
 
 season_start_oct <- function(d) {
   y <- year(d); m <- month(d)
