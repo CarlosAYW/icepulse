@@ -75,10 +75,10 @@
     "Regen_mm": 63.0,
     "T_mittel": 7.8
   },
-  "2026/27 bisher (Okt bis 08.12.)": {
+  "2026/27 bisher (Okt bis 09.12.)": {
     "Schmelze_ETI_m3": 598.8,
     "Abfluss_ETI_m3": 3043.6,
-    "Abfluss_ETI_mittel_Ls": 0.511,
+    "Abfluss_ETI_mittel_Ls": 0.503,
     "Abfluss_ETI_max_Tag_Ls": 7.01,
     "Tage_mit_Abfluss>0.01Ls": 24,
     "SNOWGRID_SWE_Abnahme_m3": 481.0,
