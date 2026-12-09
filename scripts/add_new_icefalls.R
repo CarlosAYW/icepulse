@@ -81,7 +81,7 @@ uid_filter <- parse_uid_arg(arg_value("--uids=", ""))
 today <- Sys.Date()
 season_year <- if (lubridate::month(today) >= 10) lubridate::year(today) else lubridate::year(today) - 1L
 SUN_START <- as.Date(arg_value("--sun-start=", sprintf("%d-11-01", season_year)))
-SUN_END <- as.Date(arg_value("--sun-end=", sprintf("%d-04-30", season_year + 1L)))
+SUN_END <- as.Date(arg_value("--sun-end=", sprintf("%d-05-31", season_year + 1L)))
 SUN_STEP_MIN <- suppressWarnings(as.integer(arg_value("--sun-step-min=", "1")))
 if (!is.finite(SUN_STEP_MIN) || SUN_STEP_MIN < 1L) SUN_STEP_MIN <- 1L
 
