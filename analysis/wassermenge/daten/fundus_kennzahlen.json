@@ -1,0 +1,27 @@
+{
+ "2018/19": {
+  "schmelzbeginn_mess": "2019-04-20",
+  "schmelzbeginn_modell": "2019-03-09",
+  "korrelation_log_maerz_juni": 0.79
+ },
+ "2019/20": {
+  "schmelzbeginn_mess": "2020-04-12",
+  "schmelzbeginn_modell": "2020-03-18",
+  "korrelation_log_maerz_juni": 0.8
+ },
+ "2020/21": {
+  "schmelzbeginn_mess": "2021-05-01",
+  "schmelzbeginn_modell": "2021-03-29",
+  "korrelation_log_maerz_juni": 0.77
+ },
+ "2021/22": {
+  "schmelzbeginn_mess": "2022-04-15",
+  "schmelzbeginn_modell": "2022-03-14",
+  "korrelation_log_maerz_juni": 0.71
+ },
+ "2022/23": {
+  "schmelzbeginn_mess": "2023-04-29",
+  "schmelzbeginn_modell": "2023-03-23",
+  "korrelation_log_maerz_juni": 0.85
+ }
+}

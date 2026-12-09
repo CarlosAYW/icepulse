@@ -1,0 +1,97 @@
+{
+ "pkorr": 1.0,
+ "pgrad": 0.03,
+ "flaeche_km2": 13.09,
+ "ergebnis": {
+  "2018/19 Dez-Feb": {
+   "mess_m3": 895363,
+   "modell_m3": 744768,
+   "wasser_aus_schnee_mm": 5,
+   "mess_mm": 68
+  },
+  "2018/19 Maerz-Juni": {
+   "mess_m3": 8223638,
+   "modell_m3": 6373960,
+   "wasser_aus_schnee_mm": 630,
+   "mess_mm": 628
+  },
+  "2018/19 Okt-Juni": {
+   "mess_m3": 10423728,
+   "modell_m3": 8978504,
+   "wasser_aus_schnee_mm": 705,
+   "mess_mm": 796
+  },
+  "2019/20 Dez-Feb": {
+   "mess_m3": 1120781,
+   "modell_m3": 690938,
+   "wasser_aus_schnee_mm": 4,
+   "mess_mm": 86
+  },
+  "2019/20 Maerz-Juni": {
+   "mess_m3": 7264858,
+   "modell_m3": 7195034,
+   "wasser_aus_schnee_mm": 714,
+   "mess_mm": 555
+  },
+  "2019/20 Okt-Juni": {
+   "mess_m3": 9951293,
+   "modell_m3": 9707265,
+   "wasser_aus_schnee_mm": 784,
+   "mess_mm": 760
+  },
+  "2020/21 Dez-Feb": {
+   "mess_m3": 963187,
+   "modell_m3": 652100,
+   "wasser_aus_schnee_mm": 4,
+   "mess_mm": 74
+  },
+  "2020/21 Maerz-Juni": {
+   "mess_m3": 6513178,
+   "modell_m3": 5880679,
+   "wasser_aus_schnee_mm": 597,
+   "mess_mm": 497
+  },
+  "2020/21 Okt-Juni": {
+   "mess_m3": 8998474,
+   "modell_m3": 8177716,
+   "wasser_aus_schnee_mm": 660,
+   "mess_mm": 687
+  },
+  "2021/22 Dez-Feb": {
+   "mess_m3": 681437,
+   "modell_m3": 507061,
+   "wasser_aus_schnee_mm": 2,
+   "mess_mm": 52
+  },
+  "2021/22 Maerz-Juni": {
+   "mess_m3": 5631120,
+   "modell_m3": 5194097,
+   "wasser_aus_schnee_mm": 519,
+   "mess_mm": 430
+  },
+  "2021/22 Okt-Juni": {
+   "mess_m3": 7297862,
+   "modell_m3": 6967656,
+   "wasser_aus_schnee_mm": 554,
+   "mess_mm": 557
+  },
+  "2022/23 Dez-Feb": {
+   "mess_m3": 892080,
+   "modell_m3": 933460,
+   "wasser_aus_schnee_mm": 24,
+   "mess_mm": 68
+  },
+  "2022/23 Maerz-Juni": {
+   "mess_m3": 6398870,
+   "modell_m3": 5011235,
+   "wasser_aus_schnee_mm": 486,
+   "mess_mm": 488
+  },
+  "2022/23 Okt-Juni": {
+   "mess_m3": 8960803,
+   "modell_m3": 7996304,
+   "wasser_aus_schnee_mm": 590,
+   "mess_mm": 684
+  }
+ }
+}
