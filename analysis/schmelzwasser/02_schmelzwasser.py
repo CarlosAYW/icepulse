@@ -1,8 +1,8 @@
 """Schritt 2: Schnee, Strahlung und Schmelzwasser im Einzugsgebiet eines Eisfalls.
 
 Verallgemeinert aus dem Zwingenfall-Test (UID 298, Masterarbeit/Test_SNOWGRID_Schmelzwasser).
-Einziger methodischer Unterschied: angetrieben von der zugeordneten WETTERSTATION statt von INCA
-(IcePulse-Vorgabe: Temperatur immer aus echten Stationen).
+Antrieb: zugeordnete Wetterstation (Standard) oder, mit --inca, Strahlung und Niederschlag aus INCA
+(Vorgabe Carlos: fürs Einzugsgebiet immer INCA). Temperatur aus Stationen (--profil) oder INCA (--temp inca).
 
 (A) SNOWGRID-CL (GeoSphere, 1 km, täglich): SWE am Pixel des Einzugsgebiets.
     Wasserfreisetzung = tägliche SWE-Abnahme (grobe Obergrenze, enthält Sublimation/Verwehung).
@@ -39,6 +39,17 @@ ap.add_argument("--profil", default="",
                      "Stationshöhen interpoliert, außerhalb mit -6.5 K/km.")
 ap.add_argument("--rr-gradient", type=float, default=0.0,
                 help="Niederschlagszunahme in Prozent je 100 m über der Station (Pegeltest Fundusalm: 3)")
+ap.add_argument("--inca", action="store_true",
+                help="Strahlung (GL) und Niederschlag (RR) aus INCA statt von der Station "
+                     "(data/uid_<UID>/inca_1h.nc aus 00c_inca_holen.py, bilinear je Zelle)")
+ap.add_argument("--temp", choices=["station", "inca"], default="station",
+                help="Temperatur: Station bzw. --profil, oder INCA-T2M (bilinear, -6.5 K/km von der INCA-Pixelhöhe zur Zelle)")
+ap.add_argument("--gl-modus", choices=["unverschattet", "naechster", "bilinear"], default="unverschattet",
+                help="INCA-GL enthält den Geländeschatten des 1-km-Gitters. 'unverschattet' (Standard): je Stunde "
+                     "Median der besonnten Pixel (GL > 60 %% des Maximums im Ausschnitt); den Schatten rechnet das "
+                     "Modell selbst auf 10 m. 'naechster'/'bilinear': INCA-GL unverändert, mit 1-km-Schatten.")
+ap.add_argument("--rr-faktor", type=float, default=1.0, help="Faktor auf den Niederschlag (Sensitivität)")
+ap.add_argument("--maske", default="", help="Anderes Einzugsgebiets-Raster (gleiches Gitter wie dem_10m.tif)")
 ap.add_argument("--tag", default="", help="Zusatz für die Ausgabedateien, z. B. '_profil'")
 a = ap.parse_args()
 OUT = HERE / "out" / f"uid_{a.uid}"
@@ -68,7 +79,7 @@ print(f"{info['name']} (UID {a.uid}), Station {station} {st['name']} ({Z_ST:.0f}
 with rasterio.open(OUT / "dem_10m.tif") as s:
     z = s.read(1).astype(float); T = s.transform; res = s.res[0]; crs = s.crs
     z[z == s.nodata] = np.nan
-with rasterio.open(OUT / "catchment_mask.tif") as s:
+with rasterio.open(a.maske or OUT / "catchment_mask.tif") as s:
     mask = s.read(1) == 1
 ny, nx = z.shape
 gy, gx = np.gradient(z, res)
@@ -132,6 +143,33 @@ met["cglo"] = met["cglo"].interpolate(limit_direction="both")
 met["rr"] = met["rr"].fillna(0)
 print(f"Station: {len(met)} Stunden {met.index[0]} - {met.index[-1]}, Lücken interpoliert: {n_missing}")
 times = met.index
+inca = None
+if a.inca or a.temp == "inca":
+    import xarray as xr
+    from scipy.interpolate import RegularGridInterpolator
+    inca = xr.open_dataset(DATA / "inca_1h.nc").load().sortby("y")
+    ti = inca.time.to_index()
+    times = pd.date_range(max(times[0], ti[0]), min(times[-1], ti[-1]), freq="h")   # gemeinsamer Zeitraum
+    met = met.reindex(times)
+    inca = inca.reindex(time=times)
+    print(f"INCA: {inca.sizes['y']}x{inca.sizes['x']} Pixel, {len(times)} Stunden bis {times[-1]}, "
+          f"fehlend T2M/GL/RR: {[int(np.isnan(inca[v].values[:, 0, 0]).sum()) for v in ('T2M', 'GL', 'RR')]}")
+    t2 = inca["T2M"].values
+    inca["T2M"] = (inca["T2M"].dims, pd.DataFrame(t2.reshape(len(times), -1)).interpolate(
+        limit_direction="both").values.reshape(t2.shape))
+    # GL-Lücken: gleiche Stunde der Nachbartage, damit keine Nacht-/Tagwerte vermischt werden
+    g_ = inca["GL"].values.copy()
+    for t_ in np.nonzero(np.isnan(g_).any(axis=(1, 2)))[0]:
+        nb = [k for k in (t_ - 24, t_ + 24, t_ - 48, t_ + 48) if 0 <= k < len(g_) and np.isfinite(g_[k]).all()]
+        g_[t_] = g_[nb[:2]].mean(0) if nb else 0.0
+    inca["GL"] = (inca["GL"].dims, g_.clip(0))
+    inca["RR"] = inca["RR"].fillna(0).clip(min=0)
+    xi, yi = Transformer.from_crs(crs, 31287, always_xy=True).transform(xc, yc)
+
+    def auf_zellen(feld, method="linear"):        # (t, y, x) -> (t, Zelle)
+        f = RegularGridInterpolator((inca.y.values.astype(float), inca.x.values.astype(float)),
+                                    np.moveaxis(feld, 0, -1), method=method)
+        return f(np.column_stack([yi, xi])).T
 nt = len(times)
 Tcell = met["tl"].values[:, None] + LAPSE * (zc[None, :] - Z_ST)
 if a.profil:
@@ -157,17 +195,38 @@ if a.profil:
         v = np.where(zc > zz_[-1], tt_[-1] + LAPSE * (zc - zz_[-1]), v)
         Tcell[t_] = v; n_prof += 1
     print(f"Temperatur aus Höhenprofil in {n_prof} von {len(times)} Stunden")
-Gh = met["cglo"].values.clip(0)
-Rc = met["rr"].values.clip(0)
+if a.temp == "inca":
+    with rasterio.open(ROOT / "data/DEM/DEM_Tirol_INCAgrid_1km_epsg4326.tif") as s:
+        zpx = np.array([v[0] for v in s.sample(zip(inca.lon.values.ravel(), inca.lat.values.ravel()))], float)
+    zpx = zpx.reshape(inca.lat.shape)
+    z0 = auf_zellen(zpx[None])[0]
+    Tcell = auf_zellen(inca["T2M"].values) + LAPSE * (zc - z0)[None, :]
+    print(f"Temperatur: INCA-T2M, INCA-Höhe am Einzugsgebiet {z0.mean():.0f} m, Zellen {zc.mean():.0f} m")
+# Gh und Rc: (Stunde, Zelle) oder (Stunde, 1)
+if a.inca:
+    gl = inca["GL"].values
+    if a.gl_modus == "unverschattet":
+        mx_ = gl.max(axis=(1, 2), keepdims=True)
+        Gh = np.nanmedian(np.where(gl >= 0.6 * mx_, gl, np.nan), axis=(1, 2))[:, None]
+    else:
+        Gh = auf_zellen(gl, "nearest" if a.gl_modus == "naechster" else "linear")
+    Rc = auf_zellen(inca["RR"].values)
+    print(f"INCA: GL-Mittel {Gh.mean():.0f} W/m2 ({a.gl_modus}), RR-Summe {Rc.mean(1).sum():.0f} mm "
+          f"(Station: {np.nanmean(met['cglo']):.0f} W/m2, {met['rr'].sum():.0f} mm)")
+else:
+    Gh = met["cglo"].values.clip(0)[:, None]
+    Rc = met["rr"].values.clip(0)[:, None]
+Rc = Rc * a.rr_faktor
 RR_FAC = np.clip(1 + a.rr_gradient / 100 * (zc - Z_ST) / 100, 0, None)   # je Zelle
 if a.rr_gradient:
     print(f"Niederschlag +{a.rr_gradient:g} %/100 m: Faktor im Einzugsgebiet {RR_FAC.mean():.2f}")
 
 # ---- Strahlung auf jede Zelle -------------------------------------------------------------
 # GeoSphere klima-v2-1h: Zeitstempel = Stundenbeginn? Mittelwert der Stunde -> Sonnenstand zur Stundenmitte
-zen, saz, e0 = sun(times + pd.Timedelta(minutes=30))
+# INCA-GL ist ein Momentanwert zum Zeitstempel: Tagesschwerpunkt an klaren Tagen = Sonnenmittag (gegen 11:17 UTC)
+zen, saz, e0 = sun(times + pd.Timedelta(minutes=0 if a.inca else 30))
 cz = np.cos(zen)
-G0h = 1361 * e0 * np.clip(cz, 0, None)
+G0h = (1361 * e0 * np.clip(cz, 0, None))[:, None]
 kt = np.where(G0h > 20, np.clip(Gh / np.maximum(G0h, 1e-6), 0, 1), 1.0)
 kd = np.where(kt <= 0.22, 1 - 0.09 * kt,
      np.where(kt <= 0.8, 0.9511 - 0.1604 * kt + 4.388 * kt**2 - 16.638 * kt**3 + 12.336 * kt**4, 0.165))
@@ -179,8 +238,8 @@ sunlit = elev[:, None] > hor[:, kaz].T
 cosi = (np.cos(sc)[None, :] * cz[:, None]
         + np.sin(sc)[None, :] * np.sin(zen)[:, None] * np.cos(saz[:, None] - ac[None, :]))
 beam = np.where((elev[:, None] > np.radians(2)) & sunlit,
-                Dirh[:, None] / np.maximum(cz[:, None], 0.035) * np.clip(cosi, 0, None), 0.0)
-Gcell = beam + Dif[:, None] * svf[None, :] + GROUND_ALB * Gh[:, None] * (1 - svf[None, :])
+                Dirh / np.maximum(cz[:, None], 0.035) * np.clip(cosi, 0, None), 0.0)
+Gcell = beam + Dif * svf[None, :] + GROUND_ALB * Gh * (1 - svf[None, :])
 print(f"Strahlung: horizontal (Station) {Gh.mean():.0f} W/m2, Einzugsgebiet {Gcell.mean():.0f} W/m2 "
       f"(Verhältnis {Gcell.mean()/max(Gh.mean(), 1e-6):.2f}); direkt besonnt bei Sonne über Horizont: {sunlit[elev > 0].mean():.2f}")
 
@@ -230,7 +289,7 @@ for t in range(nt):
     cols["snowcov"][t] = has.mean()
 
 h = pd.DataFrame(cols, index=times)
-h["T_mean"] = Tcell.mean(1); h["G_h"] = Gh; h["G_cell"] = Gcell.mean(1)
+h["T_mean"] = Tcell.mean(1); h["G_h"] = Gh.mean(1); h["G_cell"] = Gcell.mean(1)
 daily = pd.DataFrame({
     "T_mean": h.T_mean.resample("D").mean(),
     "G_h_Wm2": h.G_h.resample("D").mean(), "G_cell_Wm2": h.G_cell.resample("D").mean(),
@@ -249,6 +308,9 @@ daily["melt_potential_SW_mm"] = daily.absSW_MJm2 / LF
 daily.to_csv(OUT / f"daily_catchment{a.tag}.csv", float_format="%.4f", index_label="date")
 
 summ = {"uid": a.uid, "name": info["name"], "station": f"{station} {st['name']} ({Z_ST:.0f} m)",
+        "strahlung_niederschlag": f"INCA (GL {a.gl_modus}, RR bilinear)" if a.inca else "Station",
+        "temperatur": "INCA-T2M" if a.temp == "inca" else ("Stationsprofil" if a.profil else "Station"),
+        "rr_faktor": a.rr_faktor, "ende": str(times[-1]),
         "temperatur_profil": a.profil or None, "rr_gradient_prozent_100m": a.rr_gradient,
         "area_ha": round(A / 1e4, 2), "n_cells": int(nc), "z_min": round(float(zc.min())), "z_max": round(float(zc.max())),
         "svf_mean": round(float(svf.mean()), 3),

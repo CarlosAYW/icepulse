@@ -37,12 +37,19 @@ ax[2].plot(d.index, d.T_mean, color=TEXT, lw=1.2)
 ax[2].axhline(0, color="#bbbbbb", lw=.8)
 ax[2].set_ylabel("Lufttemperatur\nEinzugsgebiet\n(°C, Tagesmittel)")
 for x in ax:
-    x.grid(axis="y", color="#eeeeee"); x.spines[["top", "right"]].set_visible(False)
+    x.set_axisbelow(True); x.grid(axis="y", color="#eeeeee"); x.spines[["top", "right"]].set_visible(False)
 ax[2].xaxis.set_major_locator(mdates.MonthLocator()); MON = "Jän Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez".split()
 ax[2].xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{MON[mdates.num2date(v).month-1]} {mdates.num2date(v):%y}"))
-fig.text(0.01, 0.005, "Modell: ETI-Schneeschmelze je 10-m-Zelle (Copernicus GLO-30). Temperatur: Stationen Kühtai Hochalter 2678 m, "
-         "Nassereither Alm 1750 m, Umhausen 1035 m.\nStrahlung und Niederschlag: Umhausen (+3 %/100 m). Ohne Versickerung und Fließzeit, "
-         "Wasser = Obergrenze dessen, was am Wandfuß ankommen kann.", fontsize=7, color="#666666")
-fig.tight_layout(rect=(0, 0.05, 1, 1))
+dem = ", ".join(json.loads((OUT / "catchment_info.json").read_text(encoding="utf-8")).get("dem", []))
+DGM = "BEV-ALS-DTM 1 m" if "DTM1m" in dem else "Copernicus GLO-30"
+INCA = str(s.get("strahlung_niederschlag", "")).startswith("INCA")
+TQ = ("INCA (1 km, auf Zellhöhe umgerechnet)" if s.get("temperatur") == "INCA-T2M"
+      else "Stationen Kühtai Hochalter 2678 m, Nassereither Alm 1750 m, Umhausen 1035 m" if s.get("temperatur_profil")
+      else f"Station {s['station']}")
+SQ = "INCA" if INCA else f"Station {s['station']} (+{s.get('rr_gradient_prozent_100m', 0):g} %/100 m)"
+fig.text(0.01, 0.005, f"Modell: ETI-Schneeschmelze je 10-m-Zelle ({DGM}). Temperatur: {TQ}.\nStrahlung und Niederschlag: {SQ}. "
+         "Ohne Versickerung und Fließzeit, Wasser = Obergrenze dessen, was am Wandfuß ankommen kann.\n"
+         + ("Data source: GeoSphere Austria - https://data.hub.geosphere.at" if INCA else ""), fontsize=6.5, color="#666666")
+fig.tight_layout(rect=(0, 0.065, 1, 1))
 fig.savefig(OUT / f"fig_saison{a.tag}_{a.start[:4]}.png", dpi=150)
 print("ok")

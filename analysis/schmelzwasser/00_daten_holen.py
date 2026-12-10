@@ -47,7 +47,7 @@ def get(url):
 
 t = get(f"{API}/station/historical/klima-v2-1h?parameters=tl,cglo,rr&station_ids={station}"
         f"&start={a.start}T00:00&end={end}&output_format=csv")
-(OUTD / f"station_{station}_1h.csv").write_text(t, encoding="utf-8")
+(OUTD / f"station_{station}_1h.csv").write_text(t.replace("\r", ""), encoding="utf-8", newline="\n")
 print(f"Station {station}: {t.count(chr(10)) - 1} Stunden")
 
 lat, lon = info["centroid_lat"], info["centroid_lon"]

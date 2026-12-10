@@ -104,38 +104,59 @@ Ohne Wasserlimit (Annahme der Webseite: Wasser immer da) wären es 33 cm. In den
 aber es war an der Wand nur knapp unter 0 °C, also gefriert nur ein kleiner Teil. In den kalten Tagen 26.–28.11.
 hätte die Wand viel gefrieren können, aber da kam kein Wasser.
 
-## UID 182 Irzweg – Irzwände (Stand 2026-12-10)
+## UID 182 Irzweg – Irzwände (Stand 2026-12-10, neu mit BEV 1 m und INCA)
 
-Kühtai, Fallkoordinate 2530 m. Im Copernicus-DGM liegt sie an der **Südseite** der Irzwände (Exposition um 200°,
-die Sonnentabelle `data/suntime/sun_uid_182.csv` gibt im November rund 7 h Sonne). Das "N" in
-`route_coordinates.csv` passt dazu nicht und sollte geprüft werden.
+Kühtai, Fallkoordinate 2530 m, **südseitig** (Carlos: komplett Süd). Das DGM bestätigt das: mittlere Exposition des
+Einzugsgebiets 201° (SSW), fast alle Zellen zwischen 135° und 270°. Das "N" in `route_coordinates.csv` ist falsch.
 
-DGM: Copernicus GLO-30 (`00b_copernicus_dem.py`, BEV-Mosaik lag in der Cloud nicht vor). Einzugsgebiet mit Wand-Auslass
-(`--wand 150 --steil 40`): **5,3 ha, 2535–2743 m**, Neigung 49°, SSW, Sky-View 0,77, Strahlung 1,3-mal so viel wie
-auf die Horizontale. Nur die Rinne direkt über dem Punkt (Snap 60 m) wären 1,3 ha. Die Wassermengen skalieren grob mit der Fläche.
+**DGM:** BEV-ALS-DTM 1 m (Einzugsgebiet zu 100 % BEV); Copernicus GLO-30 nur in den Mosaiklücken des 8-km-Fensters,
+also nur für den Horizont. **Einzugsgebiet** (`--wand 150 --steil 40`): **4,9 ha, 2539–2756 m**, Neigung 53°,
+Sky-View 0,71 (Copernicus: 5,3 ha, 49°, 0,77). Nur die Rinne (Snap 60 m): 1,2 ha, 2482–2754 m, Süd (187°).
 
-Temperatur: Profil Umhausen 1035 m / Nassereither Alm 1750 m / **Kühtai Hochalter 2678 m** (1,2 km vom Fall).
-Strahlung und Niederschlag: Umhausen, Niederschlag +3 %/100 m (Pegeltest Fundusalm), also Faktor 1,48.
+**Antrieb:** Strahlung (GL) und Niederschlag (RR) aus **INCA** (bilinear je Zelle, ohne Höhengradient).
+Temperatur im Hauptlauf `_inca` aus INCA-T2M (−6,5 K/km von der INCA-Höhe 2516 m), im Vergleichslauf `_inca_profil` aus
+Umhausen 1035 m / Nassereither Alm 1750 m / Kühtai Hochalter 2678 m.
+Data source: GeoSphere Austria - https://data.hub.geosphere.at
 
 ```
-python analysis/schmelzwasser/01_einzugsgebiet.py --uid 182 --dem glo30_uid182.tif --half 3000 --wand 150 --steil 40
-python analysis/schmelzwasser/02_schmelzwasser.py --uid 182 --station 136 --profil lwd_NASS2_LT.csv:1750,lwd_KUET1_LT.csv:2678 --rr-gradient 3 --tag _profil
-python analysis/schmelzwasser/05_saisonbild.py --uid 182 --tag _profil [--start 2026-10-01 --ende 2026-12-09]
+python analysis/schmelzwasser/00b_copernicus_dem.py --uid 182 --half 5500 --out glo30_uid182.tif <N47E010.tif> <N47E011.tif>
+python analysis/schmelzwasser/01_einzugsgebiet.py --uid 182 --fill glo30_uid182.tif --wand 150 --steil 40
+python analysis/schmelzwasser/00_daten_holen.py --uid 182 --station 136
+python analysis/schmelzwasser/00c_inca_holen.py --uid 182
+python analysis/schmelzwasser/02_schmelzwasser.py --uid 182 --station 136 --inca --temp inca --tag _inca
+python analysis/schmelzwasser/02_schmelzwasser.py --uid 182 --station 136 --inca --profil lwd_NASS2_LT.csv:1750,lwd_KUET1_LT.csv:2678 --tag _inca_profil
+python analysis/schmelzwasser/05_saisonbild.py --uid 182 --tag _inca [--start 2026-10-01 --ende 2026-12-10]
 ```
 
-| Zeitraum | Wasser | Ø L/s | Spitze Tag | Tage mit Wasser |
-|---|---|---|---|---|
-| 2025/26 Dez–Feb | 4 450 m³ | 0,57 | 11 L/s | 16 von 90 |
-| 2025/26 Nov–März | 6 740 m³ | 0,52 | 11 L/s | 27 |
-| 2025/26 April–Mai | 8 950 m³ | 1,70 | 16 L/s | 34 von 61 |
-| 2026/27 Okt bis 9.12. | 4 220 m³ | 0,70 | 9 L/s | 22 |
-| Inversion 29.11.–8.12.2026 | 920 m³ | 1,1 | 5,5 L/s | 3 |
+Je Feld: Wasser m³ / Ø L/s / stärkster Tag L/s / Tage mit Wasser.
 
-Im Hochwinter kommt das Wasser in wenigen Schüben (Mitte bis Ende Dez., Ende Feb., März), der Jänner 2026 war fast trocken.
-**Der Winter ist durch Wärme begrenzt, nicht durch Schnee:** doppelter Niederschlagsgradient (+6 %/100 m) ändert Dez–Feb nur
-von 4 450 auf 4 930 m³, ohne Gradient 3 740 m³. Im Frühjahr ist es umgekehrt (April–Mai 5 390 / 8 950 / 13 190 m³).
+| Zeitraum | **Hauptlauf INCA-Temperatur** | INCA + Stationsprofil | alter Lauf (Copernicus, Umhausen) |
+|---|---|---|---|
+| 2025/26 Dez–Feb | **730 / 0,09 / 3,2 / 7** | 4 210 / 0,54 / 11,4 / 17 | 4 450 / 0,57 / 11,0 / 16 |
+| 2025/26 Nov–März | **5 720 / 0,44 / 8,1 / 33** | 6 510 / 0,50 / 11,4 / 29 | 6 740 / 0,52 / 11,0 / 27 |
+| 2025/26 April–Mai | **15 880 / 3,0 / 15,5 / 36** | 14 400 / 2,7 / 14,0 / 36 | 8 950 / 1,7 / 16,1 / 34 |
+| 2026/27 Okt bis 10.12. | **3 340 / 0,55 / 11,3 / 17** | 5 140 / 0,84 / 9,2 / 24 | 4 220 / 0,70 / 9,3 / 22 (bis 9.12.) |
+| Inversion 29.11.–8.12.2026 | **3 / 0,00 / 0,04 / 1** | 830 / 0,97 / 5,8 / 3 | 920 / 1,1 / 5,5 / 3 |
 
-Einschränkungen: 30-m-DGM; Strahlung und Niederschlag aus dem Ötztal (12 km); ETI-Schwelle 1 °C Lufttemperatur verpasst
-Schmelze an der sonnigen Wand bei Frost (Hochwinter eher unterschätzt); laut Pegeltest beginnt die Frühjahrsschmelze im
-Modell zu früh. Kein SNOWGRID-Vergleich (API aus der Cloud gesperrt). INCA wäre für die Fläche laut Carlos okay,
-Kühtai Hochalter liegt aber näher und höher.
+**Die Temperaturquelle entscheidet über den Hochwinter.** INCA ist gegen Kühtai Hochalter (auf 2678 m umgerechnet,
+1,2 km entfernt) im Dez–Feb 1,2 K zu kalt und in der Inversion 2,5 K zu kalt (auch nachts, also kein Strahlungsfehler
+des Sensors); im April–Mai ist INCA 2 K zu warm, tagsüber bis 6 K. Über +1 °C (Schmelzschwelle) liegt INCA im Dez–Feb nur
+18 Stunden, die Station 139. Für Winter und Inversionen ist deshalb **`_inca_profil` der glaubwürdigere Lauf**.
+
+**Niederschlag:** INCA gibt im Dez–Feb 191 mm statt 112 mm (Umhausen +3 %/100 m). Das Schnee-Maximum ist damit 223 mm
+(Profil 189), SNOWGRID 249, vorher 94. Das passt viel besser. Daher auch die größere Frühjahrsschmelze.
+BEV statt Copernicus allein (gleicher Antrieb) ändert Dez–Feb von 4 450 auf 3 980 m³, vor allem über die Fläche.
+
+**INCA-Globalstrahlung hat Geländeschatten des 1-km-Gitters.** Der nächste Pixel ist im Winter oft im Schatten (an einem
+klaren Mittag rund 65 statt 350 W/m²), obwohl die Wand sonnig ist. Standard ist daher `--gl-modus unverschattet` (Median der
+besonnten Pixel im 4×4-Ausschnitt), den Schatten rechnet das Modell selbst auf 10 m. Mit INCA-Temperatur im Dez–Feb:
+unverschattet 730, nächster Pixel 570, bilinear 400 m³. INCA-GL gilt zum Zeitstempel (kein Halbstundenversatz).
+
+**Sensitivität Niederschlag × 1,5:** Dez–Feb 730 → 450 m³ (INCA-Temp.) bzw. 4 210 → 4 120 m³ (Profil): mehr Schnee hält im
+Winter mehr Schmelzwasser zurück. April–Mai 15 880 → 26 190 bzw. 14 400 → 24 280 m³. Winter durch Wärme, Frühjahr durch Schnee begrenzt.
+
+**Nur die Rinne (Snap 60 m, 1,2 ha, INCA-Temp.):** Dez–Feb 220, Nov–März 1 540, April–Mai 3 720, 2026/27 bisher 830 m³.
+
+Einschränkungen: ETI-Schwelle 1 °C Lufttemperatur verpasst Schmelze an der sonnigen Wand bei Frost; an 53° steiler Wand
+bleibt weniger Schnee liegen als gerechnet (kein Abrutschen im Modell); laut Pegeltest beginnt die Frühjahrsschmelze
+zu früh. Parameter nicht kalibriert, kein Routing, keine Versickerung. `out/uid_182/*_profil.*` ohne `inca` ist der alte Lauf.

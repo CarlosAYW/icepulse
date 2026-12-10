@@ -36,6 +36,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--uid", type=int, required=True)
 ap.add_argument("--dem", default=str(ROOT / "data/DEM/BEV_1m/mosaik/*.tif"),
                 help="GeoTIFF/VRT oder Glob-Muster mehrerer Kacheln (gleiches CRS)")
+ap.add_argument("--fill", default="", help="Zusatz-DGM für Lücken (z. B. Copernicus GLO-30 aus 00b_copernicus_dem.py)")
 ap.add_argument("--half", type=float, default=4000.0, help="halbe Fensterbreite in m")
 ap.add_argument("--res", type=float, default=10.0, help="Zielauflösung in m")
 ap.add_argument("--snap", type=float, default=60.0, help="Snap-Radius für den Auslass in m")
@@ -57,6 +58,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 RES, HALF, SNAP_R = a.res, a.half, a.snap
 
 files = sorted(glob.glob(a.dem)) or [a.dem]
+if a.fill:
+    files.append(a.fill)          # steht hinten: füllt nur, was die Hauptkacheln offen lassen
 with rasterio.open(files[0]) as s0:
     crs = s0.crs
 x0, y0 = Transformer.from_crs(4326, crs, always_xy=True).transform(LON, LAT)
@@ -189,7 +192,7 @@ info = dict(
     dem=[Path(s.name).name for s in srcs],
 )
 print(json.dumps(info, indent=2, ensure_ascii=False))
-(OUT / "catchment_info.json").write_text(json.dumps(info, indent=2, ensure_ascii=False))
+(OUT / "catchment_info.json").write_text(json.dumps(info, indent=2, ensure_ascii=False), encoding="utf-8")
 
 prof = dict(driver="GTiff", height=ny, width=nx, count=1, crs=crs, transform=tr, compress="deflate")
 with rasterio.open(OUT / "dem_10m.tif", "w", dtype="float32", nodata=-9999, **prof) as d:
