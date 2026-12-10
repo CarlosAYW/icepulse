@@ -56,6 +56,7 @@ PATH_CAP <- "data/CAP/icefall_station_cap.csv"
 PATH_CAP_V2 <- "data/CAP/cap_terrain_v2.csv"
 PATH_INV_DIR <- "data/_cache_inversion"
 PATH_INV_RDS <- file.path(PATH_INV_DIR, sprintf("inversion_%s.rds", format(END_DATE, "%Y%m%d")))
+PATH_INV_SPLIT <- file.path(PATH_INV_DIR, sprintf("inversion_%s", format(END_DATE, "%Y%m%d")))
 PATH_ELEV_DEM <- "data/DEM/DEM_Tirol_INCAgrid_1km_epsg4326.tif"
 
 PATH_INCA_DIR <- "data/inca_nordtirol/point_timeseries"
@@ -756,7 +757,24 @@ inv_cols_empty <- function(df) df %>% mutate(
   inv_z1_m = NA_real_,
   inv_ztop_m = NA_real_
 )
-inv_all <- if (file.exists(PATH_INV_RDS)) tryCatch(readRDS(PATH_INV_RDS), error = function(e) NULL) else NULL
+# Reads only this route's profile from the split cache (same list shape as the old
+# single file, which is still read if an older cache is all there is).
+read_inversion_for_uid <- function(uid) {
+  idx_path <- file.path(PATH_INV_SPLIT, "index.rds")
+  if (file.exists(idx_path)) {
+    return(tryCatch({
+      idx <- readRDS(idx_path)
+      key <- idx$map$profile_key[match(uid, idx$map$uid)]
+      data <- list()
+      if (!is.na(key) && !is.na(idx$files[key])) {
+        data[[key]] <- readRDS(file.path(PATH_INV_SPLIT, idx$files[[key]]))
+      }
+      list(map = idx$map, data = data)
+    }, error = function(e) NULL))
+  }
+  if (file.exists(PATH_INV_RDS)) tryCatch(readRDS(PATH_INV_RDS), error = function(e) NULL) else NULL
+}
+inv_all <- read_inversion_for_uid(UID_TEST)
 inv_key <- if (is.list(inv_all) && !is.null(inv_all$map)) {
   inv_all$map$profile_key[match(UID_TEST, inv_all$map$uid)]
 } else NA_character_
@@ -783,7 +801,7 @@ if (!is.na(inv_key) && !is.null(inv_all$data[[inv_key]])) {
 } else {
   wx <- inv_cols_empty(wx)
   if (is.null(inv_all)) {
-    message("Warning: inversion cache missing: ", PATH_INV_RDS, " (inv_active=FALSE)")
+    message("Warning: inversion cache missing: ", PATH_INV_SPLIT, " (inv_active=FALSE)")
   } else {
     message("No inversion profile for uid ", UID_TEST, " (constant lapse rate)")
   }

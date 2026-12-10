@@ -8,9 +8,10 @@
 #   temperatures and heights are averaged per 10-min step.
 # Icefalls with the same set of stations share one profile series.
 #
-# Output: data/_cache_inversion/inversion_YYYYMMDD.rds
-#   list(map  = tibble(uid, profile_key),
-#        data = named list profile_key -> tibble(time, inv_active, inv_class,
+# Output: data/_cache_inversion/inversion_YYYYMMDD/
+#   index.rds: list(map = tibble(uid, profile_key),
+#                   files = named chr profile_key -> "profile_NNNN.rds")
+#   profile_NNNN.rds: tibble(time, inv_active, inv_class,
 #               inv_grad_max_C_per_100m, inv_score_C, grad01_K_per_m,
 #               grad12_K_per_m, grad02_K_per_m, I01, I12, I02, z0_m, z1_m, z2_m))
 # Icefalls without a profile (outside Austria, no valley station) get no
@@ -111,10 +112,25 @@ fetch_station_tl <- function(source, station_id) {
     pull(TL)
 }
 
+# Downloads run in parallel (network-bound, one cache file per station). The result
+# list keeps the station order, so it is the same as with a serial loop.
+# INV_FETCH_CORES sets the number of parallel downloads; on Windows they run serially.
+n_fetch <- suppressWarnings(as.integer(Sys.getenv("INV_FETCH_CORES", "6")))
+if (length(n_fetch) != 1 || !is.finite(n_fetch) || n_fetch < 1) n_fetch <- 1L
+if (.Platform$OS.type == "windows") n_fetch <- 1L
+tl_raw <- parallel::mclapply(
+  seq_len(nrow(stations)),
+  function(i) fetch_station_tl(stations$source[i], stations$station_id[i]),
+  mc.cores = n_fetch, mc.preschedule = FALSE
+)
 tl <- list()
 for (i in seq_len(nrow(stations))) {
   k <- paste0(stations$source[i], ":", stations$station_id[i])
-  v <- fetch_station_tl(stations$source[i], stations$station_id[i])
+  v <- tl_raw[[i]]
+  if (inherits(v, "try-error")) {
+    message("  station ", stations$source[i], " ", stations$station_id[i], " failed: ", as.character(v))
+    next
+  }
   if (!is.null(v) && any(is.finite(v))) tl[[k]] <- v
 }
 message("Inversion: ", length(tl), " of ", nrow(stations), " stations with temperature")
@@ -205,6 +221,15 @@ message("Inversion: mean share of time with active inversion = ", round(100 * sh
 # 4) Save
 # ----------------------------
 dir.create("data/_cache_inversion", recursive = TRUE, showWarnings = FALSE)
-out_rds <- file.path("data/_cache_inversion", sprintf("inversion_%s.rds", format(END_DATE, "%Y%m%d")))
-saveRDS(list(map = keys, data = data), out_rds)
-message("Inversion cache written: ", out_rds)
+# One small file per profile plus an index: each route process (diagram_uid.R)
+# then reads only its own profile instead of all of them.
+out_dir <- file.path("data/_cache_inversion", sprintf("inversion_%s", format(END_DATE, "%Y%m%d")))
+tmp_dir <- paste0(out_dir, ".", Sys.getpid(), ".tmp")
+unlink(tmp_dir, recursive = TRUE)
+dir.create(tmp_dir, recursive = TRUE, showWarnings = FALSE)
+files <- setNames(sprintf("profile_%04d.rds", seq_along(ukeys)), ukeys)
+for (k in ukeys) saveRDS(data[[k]], file.path(tmp_dir, files[[k]]))
+saveRDS(list(map = keys, files = files), file.path(tmp_dir, "index.rds"))
+unlink(out_dir, recursive = TRUE)
+if (!file.rename(tmp_dir, out_dir)) stop("Could not write inversion cache: ", out_dir)
+message("Inversion cache written: ", out_dir, " (", length(ukeys), " profiles)")

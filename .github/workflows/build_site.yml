@@ -2,8 +2,10 @@ name: IcePulse täglich bauen
 
 on:
   schedule:
-    # 15:00 UTC = 16:00/17:00 in Österreich. GitHub kann den Start etwas verzögern.
-    - cron: "0 15 * * *"
+    # 14:41 UTC = 15:41/16:41 in Österreich. Bewusst nicht zur vollen Stunde: Dann
+    # sind GitHubs Zeitpläne am stärksten ausgelastet, und Läufe mit "0 15" starteten
+    # im Dez. 2026 meist 7 bis 14 Stunden zu spät.
+    - cron: "41 14 * * *"
 
   workflow_dispatch:
     inputs:
