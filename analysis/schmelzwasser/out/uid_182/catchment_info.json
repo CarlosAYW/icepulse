@@ -1,0 +1,28 @@
+{
+  "uid": 182,
+  "name": "Irzweg - Irzwände",
+  "lat": 47.2322424,
+  "lon": 11.0146259,
+  "crs": "EPSG:3035",
+  "outlet": "wand",
+  "wand_radius_m": 150.0,
+  "wand_min_slope_deg": 40.0,
+  "n_outlet_cells": 350,
+  "pour_x": 4397890.199592228,
+  "pour_y": 2680377.9148502178,
+  "pour_lat": 47.232242400000004,
+  "pour_lon": 11.014625899999999,
+  "pour_z": 2534.75341796875,
+  "snap_shift_m": 0.0,
+  "centroid_lat": 47.23279233891616,
+  "centroid_lon": 11.01509822839656,
+  "area_km2": 0.0526,
+  "z_min": 2534.75341796875,
+  "z_mean": 2642.079865546281,
+  "z_max": 2742.851806640625,
+  "touches_window_edge_or_gap": false,
+  "res_m": 10.0,
+  "dem": [
+    "glo30_3035_uid182.tif"
+  ]
+}

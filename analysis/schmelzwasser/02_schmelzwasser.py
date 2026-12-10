@@ -37,6 +37,8 @@ ap.add_argument("--profil", default="",
                      "'lwd_NASS2_LT.csv:1750,lwd_KUET1_LT.csv:2678' (Dateien in data/uid_<UID>/, Spalten time,value, "
                      "Zeit in MEZ wie bei der LWD Tirol). Die Zelltemperatur wird dann je Stunde linear zwischen den "
                      "Stationshöhen interpoliert, außerhalb mit -6.5 K/km.")
+ap.add_argument("--rr-gradient", type=float, default=0.0,
+                help="Niederschlagszunahme in Prozent je 100 m über der Station (Pegeltest Fundusalm: 3)")
 ap.add_argument("--tag", default="", help="Zusatz für die Ausgabedateien, z. B. '_profil'")
 a = ap.parse_args()
 OUT = HERE / "out" / f"uid_{a.uid}"
@@ -157,6 +159,9 @@ if a.profil:
     print(f"Temperatur aus Höhenprofil in {n_prof} von {len(times)} Stunden")
 Gh = met["cglo"].values.clip(0)
 Rc = met["rr"].values.clip(0)
+RR_FAC = np.clip(1 + a.rr_gradient / 100 * (zc - Z_ST) / 100, 0, None)   # je Zelle
+if a.rr_gradient:
+    print(f"Niederschlag +{a.rr_gradient:g} %/100 m: Faktor im Einzugsgebiet {RR_FAC.mean():.2f}")
 
 # ---- Strahlung auf jede Zelle -------------------------------------------------------------
 # GeoSphere klima-v2-1h: Zeitstempel = Stundenbeginn? Mittelwert der Stunde -> Sonnenstand zur Stundenmitte
@@ -180,7 +185,11 @@ print(f"Strahlung: horizontal (Station) {Gh.mean():.0f} W/m2, Einzugsgebiet {Gce
       f"(Verhältnis {Gcell.mean()/max(Gh.mean(), 1e-6):.2f}); direkt besonnt bei Sonne über Horizont: {sunlit[elev > 0].mean():.2f}")
 
 # ---- SNOWGRID ------------------------------------------------------------------------------
-sg = pd.read_csv(DATA / "snowgrid_pixel.csv", parse_dates=["date"]).set_index("date")["swe_mm"]
+if (DATA / "snowgrid_pixel.csv").exists():
+    sg = pd.read_csv(DATA / "snowgrid_pixel.csv", parse_dates=["date"]).set_index("date")["swe_mm"]
+else:   # ohne SNOWGRID: Start ohne Schnee am 1.10., keine Vergleichswerte
+    print("Kein snowgrid_pixel.csv: Start mit SWE 0, ohne SNOWGRID-Vergleich")
+    sg = pd.Series([0.0, 0.0], index=pd.to_datetime(["1990-09-01", "1990-09-02"]), name="swe_mm")
 
 
 def season_of(ts):
@@ -194,14 +203,14 @@ day = None
 for t in range(nt):
     ts = times[t]
     if t == 0 or (ts.month == 10 and ts.day == 1 and ts.hour == 0):
-        swe0 = float(sg.asof(ts.normalize())) if ts.normalize() >= sg.index[0] else 0.0
+        swe0 = float(sg.asof(ts.normalize())) if sg.index[0] <= ts.normalize() <= sg.index[-1] + pd.Timedelta(days=1) else 0.0
         SWE = np.full(nc, swe0); LWC = np.zeros(nc); Tacc = np.zeros(nc); tmax_day = np.full(nc, -99.)
         day = ts.date()
     if ts.date() != day:
         Tacc += np.maximum(tmax_day, 0); tmax_day[:] = -99.; day = ts.date()
     Tt = Tcell[t]; tmax_day = np.maximum(tmax_day, Tt)
     fs = np.clip((T_RAIN - Tt) / (T_RAIN - T_SNOW), 0, 1)
-    snow = Rc[t] * fs; rain = Rc[t] * (1 - fs)
+    snow = Rc[t] * RR_FAC * fs; rain = Rc[t] * RR_FAC * (1 - fs)
     SWE += snow
     Tacc = np.where(snow > 0.5, 0.0, Tacc)
     alb = np.clip(BROCK_P1 - BROCK_P2 * np.log10(np.maximum(Tacc, 1.0)), ALB_MIN, ALB_MAX)
@@ -240,7 +249,7 @@ daily["melt_potential_SW_mm"] = daily.absSW_MJm2 / LF
 daily.to_csv(OUT / f"daily_catchment{a.tag}.csv", float_format="%.4f", index_label="date")
 
 summ = {"uid": a.uid, "name": info["name"], "station": f"{station} {st['name']} ({Z_ST:.0f} m)",
-        "temperatur_profil": a.profil or None,
+        "temperatur_profil": a.profil or None, "rr_gradient_prozent_100m": a.rr_gradient,
         "area_ha": round(A / 1e4, 2), "n_cells": int(nc), "z_min": round(float(zc.min())), "z_max": round(float(zc.max())),
         "svf_mean": round(float(svf.mean()), 3),
         "radiation_ratio_cell_vs_horizontal": round(float(Gcell.mean() / max(Gh.mean(), 1e-6)), 3),
@@ -279,6 +288,9 @@ sgd["season"] = [season_of(d) for d in sgd.index]
 djf = sgd[sgd.index.month.isin([12, 1, 2])].groupby("season").rel.sum()
 mx = sgd.groupby("season").swe.max()
 full_seasons = [s for s in mx.index if s >= 1992 and s <= 2026]
+if len(full_seasons) == 0:
+    (OUT / f"summary{a.tag}.json").write_text(json.dumps(summ, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(summ, indent=2, ensure_ascii=False)); raise SystemExit
 summ["SNOWGRID_Klimatologie"] = {
     "Saisons": f"{min(full_seasons)-1}/{str(min(full_seasons))[2:]} bis {max(full_seasons)-1}/{str(max(full_seasons))[2:]}",
     "SWE_max_Median_mm": round(float(mx.loc[full_seasons].median()), 0),

@@ -103,3 +103,39 @@ Strahlungsschmelze an der Wand). Gefroren wird je Tag höchstens das angebotene 
 Ohne Wasserlimit (Annahme der Webseite: Wasser immer da) wären es 33 cm. In den Inversionstagen war viel Wasser da,
 aber es war an der Wand nur knapp unter 0 °C, also gefriert nur ein kleiner Teil. In den kalten Tagen 26.–28.11.
 hätte die Wand viel gefrieren können, aber da kam kein Wasser.
+
+## UID 182 Irzweg – Irzwände (Stand 2026-12-10)
+
+Kühtai, Fallkoordinate 2530 m. Im Copernicus-DGM liegt sie an der **Südseite** der Irzwände (Exposition um 200°,
+die Sonnentabelle `data/suntime/sun_uid_182.csv` gibt im November rund 7 h Sonne). Das "N" in
+`route_coordinates.csv` passt dazu nicht und sollte geprüft werden.
+
+DGM: Copernicus GLO-30 (`00b_copernicus_dem.py`, BEV-Mosaik lag in der Cloud nicht vor). Einzugsgebiet mit Wand-Auslass
+(`--wand 150 --steil 40`): **5,3 ha, 2535–2743 m**, Neigung 49°, SSW, Sky-View 0,77, Strahlung 1,3-mal so viel wie
+auf die Horizontale. Nur die Rinne direkt über dem Punkt (Snap 60 m) wären 1,3 ha. Die Wassermengen skalieren grob mit der Fläche.
+
+Temperatur: Profil Umhausen 1035 m / Nassereither Alm 1750 m / **Kühtai Hochalter 2678 m** (1,2 km vom Fall).
+Strahlung und Niederschlag: Umhausen, Niederschlag +3 %/100 m (Pegeltest Fundusalm), also Faktor 1,48.
+
+```
+python analysis/schmelzwasser/01_einzugsgebiet.py --uid 182 --dem glo30_uid182.tif --half 3000 --wand 150 --steil 40
+python analysis/schmelzwasser/02_schmelzwasser.py --uid 182 --station 136 --profil lwd_NASS2_LT.csv:1750,lwd_KUET1_LT.csv:2678 --rr-gradient 3 --tag _profil
+python analysis/schmelzwasser/05_saisonbild.py --uid 182 --tag _profil [--start 2026-10-01 --ende 2026-12-09]
+```
+
+| Zeitraum | Wasser | Ø L/s | Spitze Tag | Tage mit Wasser |
+|---|---|---|---|---|
+| 2025/26 Dez–Feb | 4 450 m³ | 0,57 | 11 L/s | 16 von 90 |
+| 2025/26 Nov–März | 6 740 m³ | 0,52 | 11 L/s | 27 |
+| 2025/26 April–Mai | 8 950 m³ | 1,70 | 16 L/s | 34 von 61 |
+| 2026/27 Okt bis 9.12. | 4 220 m³ | 0,70 | 9 L/s | 22 |
+| Inversion 29.11.–8.12.2026 | 920 m³ | 1,1 | 5,5 L/s | 3 |
+
+Im Hochwinter kommt das Wasser in wenigen Schüben (Mitte bis Ende Dez., Ende Feb., März), der Jänner 2026 war fast trocken.
+**Der Winter ist durch Wärme begrenzt, nicht durch Schnee:** doppelter Niederschlagsgradient (+6 %/100 m) ändert Dez–Feb nur
+von 4 450 auf 4 930 m³, ohne Gradient 3 740 m³. Im Frühjahr ist es umgekehrt (April–Mai 5 390 / 8 950 / 13 190 m³).
+
+Einschränkungen: 30-m-DGM; Strahlung und Niederschlag aus dem Ötztal (12 km); ETI-Schwelle 1 °C Lufttemperatur verpasst
+Schmelze an der sonnigen Wand bei Frost (Hochwinter eher unterschätzt); laut Pegeltest beginnt die Frühjahrsschmelze im
+Modell zu früh. Kein SNOWGRID-Vergleich (API aus der Cloud gesperrt). INCA wäre für die Fläche laut Carlos okay,
+Kühtai Hochalter liegt aber näher und höher.
