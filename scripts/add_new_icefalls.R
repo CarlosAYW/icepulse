@@ -1060,6 +1060,13 @@ run_cap_update <- function(affected_uids) {
   new_pairs <- read_csv_if_exists(path_pairs)
   write_csv_safe(merge_cap_index(old_index, new_index), path_index)
   write_csv_safe(merge_uid_table(old_pairs, new_pairs, affected_uids), path_pairs)
+
+  # CAP v2 (terrain at the point; drives CAP correction and cold retention).
+  # The script upserts the affected icefalls and their stations.
+  py <- Sys.getenv("ICEFALL_PYTHON", "python")
+  v2 <- "analysis/cold_air_pooling/06_cap_terrain_v2.py"
+  st <- system2(py, c(v2, paste0("--uids=", paste(affected_uids, collapse = ","))))
+  if (!identical(st, 0L)) warning("CAP v2 update failed (", v2, "); run it by hand.")
 }
 
 # ---------------------------------------------------------------------
