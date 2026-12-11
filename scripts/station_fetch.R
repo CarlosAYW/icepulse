@@ -188,7 +188,8 @@ lwd_at_region <- function(station_id) {
 }
 
 read_smet_tlrf <- function(url) {
-  tmp <- tempfile(fileext = ".smet.gz")
+  # PID in the name: parallel (forked) downloads must not share a temp file.
+  tmp <- tempfile(pattern = paste0("smet", Sys.getpid(), "_"), fileext = ".smet.gz")
   on.exit(unlink(tmp), add = TRUE)
   resp <- request(url) |>
     req_user_agent("icefall-model/1.0 (R httr2)") |>
