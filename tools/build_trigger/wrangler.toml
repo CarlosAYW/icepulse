@@ -1,0 +1,7 @@
+name = "icepulse-build-trigger"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+# 02:07 UTC = 03:07 Wiener Winterzeit (04:07 Sommerzeit)
+crons = ["7 2 * * *"]
