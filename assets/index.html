@@ -241,6 +241,33 @@
       background: var(--ice-soft); padding: 4px 9px; border-radius: 8px; white-space: nowrap;
     }
     .pill-num.zero { color: var(--ink-3); background: #eef1f5; }
+    .pill-num.l1 { color: #6b7a90; background: #eef1f5; }
+    .pill-num.l3 { color: #fff; background: #0b4d78; }
+    .pill-lvl { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; text-align: right; margin-top: 4px; color: var(--ink-3); white-space: nowrap; }
+
+    /* Climbability levels (15 cm climbable, 30 cm very good) */
+    .lvl { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; border-radius: 6px; padding: 2px 8px; margin-top: 6px; }
+    .lvl.l1 { color: #44546a; background: #eef1f5; }
+    .lvl.l2 { color: #0a6aa6; background: #e3f1fb; }
+    .lvl.l3 { color: #fff; background: #0b4d78; }
+    .climb-bar { display: grid; grid-template-columns: 15fr 15fr 20fr; margin-top: 30px; border-radius: 10px; overflow: hidden; height: 16px; }
+    .climb-bar span:nth-child(1) { background: linear-gradient(90deg, #eef1f5, #c9d3de); }
+    .climb-bar span:nth-child(2) { background: linear-gradient(90deg, #8fd3f5, #3fa9e0); }
+    .climb-bar span:nth-child(3) { background: linear-gradient(90deg, #1f86c9, #0b4d78); }
+    .climb-ticks { position: relative; height: 22px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+    .climb-ticks b { position: absolute; top: 3px; transform: translateX(-50%); white-space: nowrap; }
+    .climb-ticks b:first-child { transform: none; }
+    .climb-ticks b:last-child { transform: translateX(-100%); }
+    .climb { display: grid; grid-template-columns: 15fr 15fr 20fr; gap: 14px; margin-top: 10px; }
+    .climb > div { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; border-top: 4px solid var(--c); }
+    .climb h3 { margin: 0 0 2px; font-size: 17px; }
+    .climb .rng { font-size: 13px; font-weight: 800; color: var(--c); letter-spacing: .02em; }
+    .climb p { margin: 8px 0 0; font-size: 14.5px; color: var(--ink-2); }
+    .evid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .evid > div { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: #fbfdff; }
+    .evid b { display: block; font-size: 22px; letter-spacing: -.01em; color: var(--ice); line-height: 1.2; }
+    .evid p { margin: 4px 0 0; font-size: 13.5px; color: var(--ink-2); }
+    @media (max-width: 900px) { .climb, .evid { grid-template-columns: 1fr; } }
     .gallery-more { text-align: center; margin-top: 24px; }
     .empty { color: var(--ink-3); padding: 30px 0; }
 
@@ -504,6 +531,7 @@
             <div class="big-num">
               <b id="featureNum">–</b>
               <span>estimated ice today</span>
+              <span class="lvl" id="featureLvl" hidden></span>
             </div>
           </div>
           <div class="chart-frame skeleton" id="featureChart"></div>
@@ -518,8 +546,8 @@
     <div class="wrap">
       <div class="stats" aria-label="Key figures">
         <div class="stat"><b id="sCount">–</b><span>icefalls tracked daily</span></div>
-        <div class="stat"><b id="sIce">–</b><span>with 30 cm or more ice</span></div>
-        <div class="stat"><b id="sAny">–</b><span>with some ice</span></div>
+        <div class="stat"><b id="sClimb">–</b><span>climbable today (15 cm +)</span></div>
+        <div class="stat"><b id="sIce">–</b><span>very good (30 cm +)</span></div>
         <div class="stat"><b id="sUpdate">–</b><span>last update</span></div>
       </div>
     </div>
@@ -536,7 +564,7 @@
           </div>
           <div class="q-step">
             <div class="q-ico" aria-hidden="true"><span>2</span>🧊</div>
-            <div><h3>Read the number</h3><p>How thick the ice probably is today – <b>calculated from weather data</b>, not measured.</p><span class="ex">e.g. 45 cm</span></div>
+            <div><h3>Read the number</h3><p>How thick the ice probably is today – <b>calculated from weather data</b>, not measured.</p><span class="ex">15 cm + climbable · 30 cm + very good</span> <a href="#climb" style="font-size:13.5px">more ↓</a></div>
           </div>
           <div class="q-step">
             <div class="q-ico" aria-hidden="true"><span>3</span>📈</div>
@@ -552,6 +580,40 @@
           </div>
         </div>
         <div class="note-safe"><span aria-hidden="true">⚠️</span><span>A model estimate of potential ice, not a safety rating. Always judge the ice on site.</span></div>
+      </div>
+    </section>
+
+    <!-- When is the ice climbable? -->
+    <section class="block" id="climb">
+      <div class="wrap">
+        <div class="kicker">Reading the number</div>
+        <h2>From 15 cm the ice is climbable</h2>
+        <p class="sub">The thickness tells you how far an icefall has built up. Two marks help: <b>15 cm</b> – climbable, <b>30 cm</b> – very good. The thin line at 15 cm is drawn in every chart.</p>
+        <div class="climb-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="climb-ticks" aria-hidden="true"><b style="left:0">0</b><b style="left:30%">15 cm</b><b style="left:60%">30 cm</b><b style="left:100%">50 cm +</b></div>
+        <div class="climb">
+          <div style="--c:#6b7a90">
+            <div class="rng">under 15 cm</div>
+            <h3>Not yet climbable</h3>
+            <p>Little or patchy ice, thin pillars, ice only in places. Early in the season it is still growing, late in the season it is falling apart.</p>
+            <p>After a warm spell the model can be too pessimistic at high, shaded icefalls – there may still be more ice than shown.</p>
+          </div>
+          <div style="--c:#1f86c9">
+            <div class="rng">15 – 30 cm</div>
+            <h3>Climbable</h3>
+            <p>The icefall has probably formed a continuous line. Expect thin spots, a weak first pitch or pillars that do not reach the ground yet.</p>
+          </div>
+          <div style="--c:#0b4d78">
+            <div class="rng">30 cm and more</div>
+            <h3>Very good</h3>
+            <p>Well built up, with reserve for a few warm days. The thickness cannot tell whether the ice is brittle, wet or hollow – judge the quality on site.</p>
+          </div>
+        </div>
+        <div class="evid">
+          <div><b>15 cm</b><p>is the threshold of the master thesis: a day with at least 15 cm of modelled ice counts as a climbable-ice day. It comes from ice-climbing experience.</p></div>
+          <div><b>84 of 93</b><p>days with climbers’ reports of medium or good conditions in winter 2025/26 had 15 cm or more in the model. Five of the nine misses fell in the second half of December, after a warm spell.</p></div>
+          <div><b>41 vs 43 cm</b><p>median model ice on days reported as “medium” and as “good”. Above 30 cm the model shows that ice is there, not how good it is.</p></div>
+        </div>
       </div>
     </section>
 
@@ -1017,6 +1079,9 @@
       const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const cm = (m) => (isFinite(m) ? Math.round(m * 100) : NaN);
       const fmtIce = (m) => (isFinite(m) && m > 0.005 ? `${cm(m)}<small>cm</small>` : "no ice");
+      // Climbability levels: from 15 cm climbable (threshold of the thesis), from 30 cm very good
+      const CLIMB = 0.15, GOOD = 0.3;
+      const level = (m) => (m >= GOOD ? { n: 3, label: "very good" } : m >= CLIMB ? { n: 2, label: "climbable" } : { n: 1, label: "not yet climbable" });
       const metaLine = (r) => [r.difficulty, isFinite(num(r.elev_m)) ? `${Math.round(num(r.elev_m))} m` : null, r.aspect_cardinal ? `${r.aspect_cardinal}-facing` : null].filter(Boolean).map(esc).join(" · ");
 
       function chartImg(frame, r) {
@@ -1198,7 +1263,7 @@
         $("sCount").textContent = rows.length.toLocaleString("en");
         $("heroCount").textContent = rows.length.toLocaleString("en");
         $("sIce").textContent = withT.filter((r) => r._t >= 0.3).length.toLocaleString("en");
-        $("sAny").textContent = withT.filter((r) => r._t > 0.005).length.toLocaleString("en");
+        $("sClimb").textContent = withT.filter((r) => r._t >= CLIMB).length.toLocaleString("en");
 
         // Featured (hero): a random icefall below 2500 m with more than 15 cm of ice
         const MAX_ELEV = 2500;
@@ -1210,6 +1275,10 @@
           $("featureName").textContent = feat.name || `UID ${feat.uid}`;
           $("featureMeta").innerHTML = metaLine(feat);
           $("featureNum").innerHTML = fmtIce(feat._t);
+          const fl = level(feat._t);
+          $("featureLvl").className = `lvl l${fl.n}`;
+          $("featureLvl").textContent = fl.label;
+          $("featureLvl").hidden = false;
           chartImg($("featureChart"), feat);
         }
 
@@ -1252,7 +1321,7 @@
                   <div class="card-name">${esc(r.name || "UID " + r.uid)}</div>
                   <div class="card-meta">${metaLine(r)}${esc(sunTxt)}</div>
                 </div>
-                <span class="pill-num${has ? "" : " zero"}">${has ? cm(r._t) + " cm" : "no ice"}</span>
+                <span><span class="pill-num${has ? " l" + level(r._t).n : " zero"}">${has ? cm(r._t) + " cm" : "no ice"}</span>${has ? `<span class="pill-lvl">${level(r._t).label}</span>` : ""}</span>
               </div>
               <div class="chart-frame skeleton"></div>`;
             grid.appendChild(a);
