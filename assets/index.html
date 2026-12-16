@@ -245,7 +245,7 @@
     .pill-num.l3 { color: #fff; background: #0b4d78; }
     .pill-lvl { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; text-align: right; margin-top: 4px; color: var(--ink-3); white-space: nowrap; }
 
-    /* Climbability levels (15 cm climbable, 30 cm very good) */
+    /* Climbability levels (15 cm climbable, 30 cm well built up) */
     .lvl { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; border-radius: 6px; padding: 2px 8px; margin-top: 6px; }
     .lvl.l1 { color: #44546a; background: #eef1f5; }
     .lvl.l2 { color: #0a6aa6; background: #e3f1fb; }
@@ -547,7 +547,7 @@
       <div class="stats" aria-label="Key figures">
         <div class="stat"><b id="sCount">–</b><span>icefalls tracked daily</span></div>
         <div class="stat"><b id="sClimb">–</b><span>climbable today (15 cm +)</span></div>
-        <div class="stat"><b id="sIce">–</b><span>very good (30 cm +)</span></div>
+        <div class="stat"><b id="sIce">–</b><span>well built up (30 cm +)</span></div>
         <div class="stat"><b id="sUpdate">–</b><span>last update</span></div>
       </div>
     </div>
@@ -564,7 +564,7 @@
           </div>
           <div class="q-step">
             <div class="q-ico" aria-hidden="true"><span>2</span>🧊</div>
-            <div><h3>Read the number</h3><p>How thick the ice probably is today – <b>calculated from weather data</b>, not measured.</p><span class="ex">15 cm + climbable · 30 cm + very good</span> <a href="#climb" style="font-size:13.5px">more ↓</a></div>
+            <div><h3>Read the number</h3><p>How thick the ice probably is today – <b>calculated from weather data</b>, not measured.</p><span class="ex">15 cm + climbable · 30 cm + well built up</span> <a href="#climb" style="font-size:13.5px">more ↓</a></div>
           </div>
           <div class="q-step">
             <div class="q-ico" aria-hidden="true"><span>3</span>📈</div>
@@ -588,7 +588,7 @@
       <div class="wrap">
         <div class="kicker">Reading the number</div>
         <h2>From 15 cm the ice is climbable</h2>
-        <p class="sub">The thickness tells you how far an icefall has built up. Two marks help: <b>15 cm</b> – climbable, <b>30 cm</b> – very good. The thin line at 15 cm is drawn in every chart.</p>
+        <p class="sub">The thickness tells you how far an icefall has built up. Two marks help: <b>15 cm</b> – climbable, <b>30 cm</b> – well built up. The thin line at 15 cm is drawn in every chart.</p>
         <div class="climb-bar" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="climb-ticks" aria-hidden="true"><b style="left:0">0</b><b style="left:30%">15 cm</b><b style="left:60%">30 cm</b><b style="left:100%">50 cm +</b></div>
         <div class="climb">
@@ -605,8 +605,8 @@
           </div>
           <div style="--c:#0b4d78">
             <div class="rng">30 cm and more</div>
-            <h3>Very good</h3>
-            <p>Well built up, with reserve for a few warm days. The thickness cannot tell whether the ice is brittle, wet or hollow – judge the quality on site.</p>
+            <h3>Well built up</h3>
+            <p>The icefall has had time to grow and has reserve for a few warm days. The thickness cannot tell whether the ice is brittle, wet or hollow – judge the quality on site.</p>
           </div>
         </div>
         <div class="evid">
@@ -1079,9 +1079,9 @@
       const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const cm = (m) => (isFinite(m) ? Math.round(m * 100) : NaN);
       const fmtIce = (m) => (isFinite(m) && m > 0.005 ? `${cm(m)}<small>cm</small>` : "no ice");
-      // Climbability levels: from 15 cm climbable (threshold of the thesis), from 30 cm very good
+      // Climbability levels: from 15 cm climbable (threshold of the thesis), from 30 cm well built up
       const CLIMB = 0.15, GOOD = 0.3;
-      const level = (m) => (m >= GOOD ? { n: 3, label: "very good" } : m >= CLIMB ? { n: 2, label: "climbable" } : { n: 1, label: "not yet climbable" });
+      const level = (m) => (m >= GOOD ? { n: 3, label: "well built up" } : m >= CLIMB ? { n: 2, label: "climbable" } : { n: 1, label: "not yet climbable" });
       const metaLine = (r) => [r.difficulty, isFinite(num(r.elev_m)) ? `${Math.round(num(r.elev_m))} m` : null, r.aspect_cardinal ? `${r.aspect_cardinal}-facing` : null].filter(Boolean).map(esc).join(" · ");
 
       function chartImg(frame, r) {

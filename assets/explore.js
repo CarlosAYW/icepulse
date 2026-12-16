@@ -6,8 +6,8 @@
   const CLASSES = [
     { key: "thick", label: "50 cm +", min: 0.5 },
     { key: "good", label: "30–50 cm", min: 0.3 },
-    { key: "mid", label: "10–30 cm", min: 0.1 },
-    { key: "thin", label: "under 10 cm", min: -Infinity },
+    { key: "mid", label: "15–30 cm", min: 0.15 },
+    { key: "thin", label: "under 15 cm", min: -Infinity },
     { key: "none", label: "not modeled", min: null }
   ];
   const COLORS = { thick: "#0b4d78", good: "#1f86c9", mid: "#6cc0ec", thin: "#bfe3f7", none: "#c2cbd5" };
