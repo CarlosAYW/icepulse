@@ -45,6 +45,8 @@ ap.add_argument("--wand", type=float, default=0.0,
                 help="Radius in m: statt eines Auslasspunkts alle steilen Wandzellen (> --steil) in diesem "
                      "Umkreis, die höher als die Fallkoordinate liegen, als Auslass nehmen (Eis an einer Felsstufe "
                      "ohne eigenen Bach). 0 = Auslass wie beim Zwingenfall auf die größte Akkumulation schnappen.")
+ap.add_argument("--tag", default="", help="Zusatz für catchment_mask/-info; das Fenster bleibt dann auf der Fallkoordinate, "
+                "damit die Maske auf dem Gitter von dem_10m.tif liegt (für 02_schmelzwasser.py --maske)")
 ap.add_argument("--steil", type=float, default=45.0, help="Mindestneigung der Wandzellen in Grad (für --wand)")
 a = ap.parse_args()
 
@@ -63,7 +65,9 @@ if a.fill:
 with rasterio.open(files[0]) as s0:
     crs = s0.crs
 x0, y0 = Transformer.from_crs(4326, crs, always_xy=True).transform(LON, LAT)
-bounds = (x0 - HALF, y0 - HALF, x0 + HALF, y0 + HALF)
+xw, yw = (Transformer.from_crs(4326, crs, always_xy=True).transform(float(row.longitude), float(row.latitude))
+          if a.tag else (x0, y0))
+bounds = (xw - HALF, yw - HALF, xw + HALF, yw + HALF)
 srcs = []
 for f in files:
     s = rasterio.open(f)
@@ -192,12 +196,12 @@ info = dict(
     dem=[Path(s.name).name for s in srcs],
 )
 print(json.dumps(info, indent=2, ensure_ascii=False))
-(OUT / "catchment_info.json").write_text(json.dumps(info, indent=2, ensure_ascii=False), encoding="utf-8")
+(OUT / f"catchment_info{a.tag}.json").write_text(json.dumps(info, indent=2, ensure_ascii=False), encoding="utf-8")
 
 prof = dict(driver="GTiff", height=ny, width=nx, count=1, crs=crs, transform=tr, compress="deflate")
 with rasterio.open(OUT / "dem_10m.tif", "w", dtype="float32", nodata=-9999, **prof) as d:
     d.write(np.nan_to_num(z, nan=-9999).astype("float32"), 1)
-with rasterio.open(OUT / "catchment_mask.tif", "w", dtype="uint8", nodata=0, **prof) as d:
+with rasterio.open(OUT / f"catchment_mask{a.tag}.tif", "w", dtype="uint8", nodata=0, **prof) as d:
     d.write(mask.astype("uint8"), 1)
 with rasterio.open(OUT / "flowacc_10m.tif", "w", dtype="float32", **prof) as d:
     d.write(acc.astype("float32"), 1)

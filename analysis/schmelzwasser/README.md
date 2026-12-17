@@ -207,3 +207,21 @@ dort mit −6,5 K/km von St. Leonhard und ist zu kalt).
 
 Einschränkungen wie oben (ETI-Parameter nicht kalibriert, kein Routing, keine Versickerung). Bei 1,85 km² ist der
 Basisabfluss wahrscheinlich nicht null, also ist "kein Wasser" in Frostphasen eine Untergrenze.
+
+### Nachtrag 2026-12-17: die zwei Säulen (von Carlos auf der Lagekarte markiert)
+
+Säule 1: 47.04065, 10.83749 (2202 m), Säule 2: 47.04094, 10.83652 (2206 m). Beide hängen **nicht am Hauptbach**, sondern an
+den zwei steilen Rinnen westlich davon. `01_einzugsgebiet.py --lat/--lon --snap 30 --tag _saeule<N>` (neu: `--tag` lässt das Fenster
+auf der Fallkoordinate, die Maske liegt damit auf dem Gitter von dem_10m.tif), dann `02_schmelzwasser.py --maske ... --tag ..._saeule<N>`.
+
+| | Säule 1 | Säule 2 |
+|---|---|---|
+| Einzugsgebiet | 10 ha, 2220–2772 m, Exposition N (11°) | 33 ha, 2201–3102 m, NO (60°) |
+| Wasser 1.–19.11.2026 (Profil / INCA) | 1 830 / 1 590 m³ | 6 180 / 4 780 m³ |
+| Wasser 1.–19.11.2025 (INCA) | 4 040 m³ | 11 170 m³ |
+| Wasser 20.11.–16.12.2026 (Profil) | 930 m³, nur 2.–6.12. | 3 710 m³ |
+| Eis 15.10.–19.11. (Wasserlimit, 100 m²) | 0,2 cm | 1,0 cm |
+| Eis 20.11.–16.12. mit Wasserlimit / ohne | 3,3 / 96 cm | 4,8 / 96 cm |
+
+Bis 19.11. war es an der Wand zu warm (Eis auch ohne Wasserlimit 0 cm). Ab 20.11. wäre genug Kälte da, aber das Schmelzwasser
+kommt nur an den milden Tagen (2.–6.12.), an denen die Wand kaum gefriert. Ohne Quelle oder Basisabfluss bleiben die Säulen dünn.
