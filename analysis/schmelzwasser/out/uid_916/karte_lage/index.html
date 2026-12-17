@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piösmesfälle Lagekarte</title>
+<meta name="claude:search" content="Lagekarte der Piösmesfälle im Pitztal zum Einzeichnen der Eissäulen. Umschaltbar zwischen Satellitenbild, Wanderkarte, Schummerung, Hangneigung und Exposition, dazu Einzugsgebiet und Bäche. Ein Klick setzt einen Punkt mit Koordinate und Höhe, die sich kopieren lässt.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#14161a,#e8eaed);--mut:light-dark(#5b6470,#9aa3ad);--acc:#0b5d63;--line:light-dark(#d9dde2,#2b3138)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto}
+header{padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-bottom:1px solid var(--line)}
+h1{font-size:19px;margin:0;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button,.btn{font:inherit;font-size:14px;min-height:38px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+label{font-size:14px;display:flex;align-items:center;gap:6px}
+input[type=range]{width:110px}
+#map{min-height:300px;background:#ccc}
+footer{padding:8px 14px;border-top:1px solid var(--line);display:grid;gap:6px}
+#pts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.pt{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.pt b{color:var(--acc)}
+.pt button{border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;min-height:28px}
+.leg{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.sw{display:inline-block;width:14px;height:12px;border:1px solid #0003;vertical-align:-2px;margin-right:3px}
+.lbl{background:var(--acc);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font:600 13px Inter,sans-serif;border:2px solid #fff;box-shadow:0 1px 3px #0008}
+.small{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Piösmesfälle: wo hängen die Säulen?</h1>
+  <div class="seg" id="lay"></div>
+  <label>Deckkraft <input type="range" id="op" min="0" max="100" value="100"></label>
+  <label><input type="checkbox" id="ez" checked> Einzugsgebiet</label>
+  <label><input type="checkbox" id="ba" checked> Bäche</label>
+</header>
+<div id="map"></div>
+<footer>
+  <div id="pts"><span class="small">Tippe in die Karte, um eine Säule zu markieren. Punkte lassen sich verschieben.</span></div>
+  <div class="leg" id="leg"></div>
+  <div class="small">Orthofoto: basemap.at (CC BY 4.0). Wanderkarte: OpenTopoMap (CC-BY-SA), Daten © OpenStreetMap-Mitwirkende, Wege: Waymarked Trails. Gelände: BEV ALS-DTM 1 m (CC BY 4.0). Grau = keine Geländedaten.</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const L_ = [
+  ["satellit","Satellit"],["wanderkarte","Wanderkarte"],["schummerung","Schummerung"],
+  ["hangneigung","Hangneigung"],["exposition","Exposition"]];
+const LEG = {
+  hangneigung: [["#fff","< 25°"],["#fff176","25–30°"],["#ffb43c","30–35°"],["#f05a28","35–40°"],["#c81e3c","40–45°"],["#8c288c","45–55°"],["#3c286e","> 55°"]].map(([c,t])=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`).join(''),
+  exposition: [["N",0],["NO",45],["O",90],["SO",135],["S",180],["SW",225],["W",270],["NW",315]].map(([t,h])=>`<span><i class="sw" style="background:hsl(${h},100%,62%)"></i>${t}</span>`).join('')+'<span><i class="sw" style="background:#c8c8c8"></i>flach</span>',
+};
+const map = L.map('map',{preferCanvas:true,zoomSnap:0.25});
+let D, Z, base = 'satellit', top = null, imgs = {}, ez, ba, pts = [];
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seg = document.getElementById('lay');
+seg.innerHTML = L_.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k==='satellit'}">${t}</button>`).join('');
+
+function show(k){
+  base = k;
+  for (const b of seg.children) b.setAttribute('aria-pressed', b.dataset.k===k);
+  for (const [n,o] of Object.entries(imgs)) {
+    if (n==='satellit') { o.setOpacity(1); continue; }
+    o.setOpacity(n===k ? document.getElementById('op').value/100 : 0);
+  }
+  document.getElementById('leg').innerHTML = LEG[k] || '';
+  try{localStorage.setItem('pioesmes_layer',k)}catch(e){}
+}
+seg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
+document.getElementById('op').addEventListener('input', () => show(base));
+
+function hoehe(lat,lon){
+  if (!Z) return null;
+  const [lo0,la0,lo1,la1] = D.bbox, m = v => Math.log(Math.tan(Math.PI/4+v*Math.PI/360));
+  const fx = (lon-lo0)/(lo1-lo0), fy = (m(la1)-m(lat))/(m(la1)-m(la0));
+  const c = Math.floor(fx*D.hoehe.w), r = Math.floor(fy*D.hoehe.h);
+  if (c<0||r<0||c>=D.hoehe.w||r>=D.hoehe.h) return null;
+  const v = Z[r*D.hoehe.w+c]; return v>0 ? v : null;
+}
+function txt(p,i){ const h = hoehe(p.lat,p.lng); return `Säule ${i+1}: ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}${h?`, ${h} m`:''}`; }
+function save(){ try{localStorage.setItem('pioesmes_pts',JSON.stringify(pts.map(m=>m.getLatLng())))}catch(e){} }
+function list(){
+  const el = document.getElementById('pts');
+  if (!pts.length){ el.innerHTML = '<span class="small">Tippe in die Karte, um eine Säule zu markieren. Punkte lassen sich verschieben.</span>'; return; }
+  el.innerHTML = pts.map((m,i)=>`<span class="pt"><b>${i+1}</b>${esc(txt(m.getLatLng(),i).replace(/^Säule \d+: /,''))}<button data-i="${i}" aria-label="Punkt ${i+1} löschen">×</button></span>`).join('')
+    + '<button class="btn" id="cp">Koordinaten kopieren</button><span class="small" id="cpok"></span>';
+}
+function icon(i){ return L.divIcon({className:'',html:`<div class="lbl">${i+1}</div>`,iconSize:[24,24],iconAnchor:[12,12]}); }
+function add(ll){
+  const m = L.marker(ll,{draggable:true,icon:icon(pts.length)}).addTo(map);
+  m.on('dragend',()=>{list();save()}); pts.push(m); list(); save();
+}
+document.getElementById('pts').addEventListener('click', async e => {
+  if (e.target.dataset.i !== undefined) {
+    const i = +e.target.dataset.i; map.removeLayer(pts[i]); pts.splice(i,1);
+    pts.forEach((m,j)=>m.setIcon(icon(j))); list(); save();
+  } else if (e.target.id === 'cp') {
+    const t = pts.map((m,i)=>txt(m.getLatLng(),i)).join('\n');
+    try { await navigator.clipboard.writeText(t); document.getElementById('cpok').textContent = 'kopiert'; }
+    catch(err){ document.getElementById('cpok').textContent = 'Kopieren ging nicht, bitte abschreiben: ' + t; }
+  }
+});
+map.on('click', e => add(e.latlng));
+
+fetch('daten.json').then(r=>r.json()).then(d => {
+  D = d;
+  const [lo0,la0,lo1,la1] = d.bbox, B = [[la0,lo0],[la1,lo1]];
+  map.fitBounds([[d.pour[0]-0.006,d.pour[1]-0.01],[d.pour[0]+0.006,d.pour[1]+0.01]]);
+  map.setMaxBounds(L.latLngBounds(B).pad(0.2)); map.setMinZoom(13);
+  for (const [k] of L_) imgs[k] = L.imageOverlay(k+'.jpg', B, {opacity: k==='satellit'?1:0}).addTo(map);
+  ez = L.geoJSON(d.geo,{style:{color:'#00e5ff',weight:2,fill:false,dashArray:'6 4'}}).addTo(map);
+  ba = L.layerGroup(d.bach.map(([x,y,a]) => L.circleMarker([y,x],{radius:a>1?2.6:a>0.1?1.8:1.2,stroke:false,fillColor:'#1e88ff',fillOpacity:0.85,interactive:false}))).addTo(map);
+  L.circleMarker([d.lat,d.lon],{radius:7,color:'#fff',weight:2,fillColor:'#e53935',fillOpacity:1})
+    .bindTooltip(() => `Koordinate in IcePulse (UID ${d.uid})${hoehe(d.lat,d.lon)?`, ${hoehe(d.lat,d.lon)} m`:''}`).addTo(map);
+  L.control.scale({imperial:false}).addTo(map);
+  for (const [id,l] of [['ez',ez],['ba',ba]]) document.getElementById(id).addEventListener('change',e=>e.target.checked?l.addTo(map):map.removeLayer(l));
+  let k = 'satellit'; try{ k = localStorage.getItem('pioesmes_layer') || k }catch(e){}
+  show(L_.some(x=>x[0]===k)?k:'satellit');
+  try{ for (const p of JSON.parse(localStorage.getItem('pioesmes_pts')||'[]')) add(p) }catch(e){}
+  return fetch('hoehe.json');
+}).then(r=>r.json()).then(j => { const s = atob(j.i16le_b64), u = new Uint8Array(s.length); for (let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); Z = new Int16Array(u.buffer); list(); });
+map.attributionControl.setPrefix(false);
+}
+</script>
+</body>
+</html>

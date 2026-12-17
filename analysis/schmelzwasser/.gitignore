@@ -2,3 +2,4 @@
 out/*/dem_10m.tif
 out/*/flowacc_10m.tif
 __pycache__/
+data/_kacheln/
