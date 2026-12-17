@@ -225,3 +225,14 @@ auf der Fallkoordinate, die Maske liegt damit auf dem Gitter von dem_10m.tif), d
 
 Bis 19.11. war es an der Wand zu warm (Eis auch ohne Wasserlimit 0 cm). Ab 20.11. wäre genug Kälte da, aber das Schmelzwasser
 kommt nur an den milden Tagen (2.–6.12.), an denen die Wand kaum gefriert. Ohne Quelle oder Basisabfluss bleiben die Säulen dünn.
+
+### Nachtrag 2026-12-17: Säulen mit oberem und unterem Ende
+
+Carlos' Punkte: Säule 1 unten 47.04067, 10.83744 (2197 m), oben 47.04050, 10.83704 (2242 m); Säule 2 unten 47.04096, 10.83653
+(2203 m), oben 47.04086, 10.83637 (2235 m). Einzugsgebiet jetzt ab dem oberen Ende (`--snap 15 --tag _oben<N>`, mit 30 m gleich):
+
+- Säule 1: **0,9 ha**, 2235–2412 m (vorher 10 ha: der Snap vom unteren Ende hatte die Nachbarrinne erwischt). Bei 10-m-Raster unsicher.
+- Säule 2: **31 ha**, 2203–3318 m (wie vorher).
+- Wasser 1.–19.11.2026 (Profil): 205 bzw. 4 120 m³; 20.11.–16.12.: 94 bzw. 855 m³, nur 2.–6.12.
+- Eis (100 m²) am 19.11. bei beiden 0 cm, am 16.12. etwa 3 cm (`fig_eisdicke_2026-10-01_oben.png`). Begrenzt hat an den
+  Wassertagen die Kälte, an den kalten Tagen das Wasser. Bild: `fig_einzugsgebiete_saeulen.png`.
