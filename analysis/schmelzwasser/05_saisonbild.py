@@ -43,8 +43,10 @@ ax[2].xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{
 dem = ", ".join(json.loads((OUT / "catchment_info.json").read_text(encoding="utf-8")).get("dem", []))
 DGM = "BEV-ALS-DTM 1 m" if "DTM1m" in dem else "Copernicus GLO-30"
 INCA = str(s.get("strahlung_niederschlag", "")).startswith("INCA")
+PROFIL = {"lwd_NASS2_LT.csv:1750,lwd_KUET1_LT.csv:2678": "Kühtai Hochalter 2678 m, Nassereither Alm 1750 m, Umhausen 1035 m",
+          "lwd_SLSE1_LT.csv:2410": "Seirlöcher Kogel 2410 m, St. Leonhard im Pitztal 1454 m"}
 TQ = ("INCA (1 km, auf Zellhöhe umgerechnet)" if s.get("temperatur") == "INCA-T2M"
-      else "Stationen Kühtai Hochalter 2678 m, Nassereither Alm 1750 m, Umhausen 1035 m" if s.get("temperatur_profil")
+      else ("Stationen " + PROFIL.get(s["temperatur_profil"], s["temperatur_profil"])) if s.get("temperatur_profil")
       else f"Station {s['station']}")
 SQ = "INCA" if INCA else f"Station {s['station']} (+{s.get('rr_gradient_prozent_100m', 0):g} %/100 m)"
 fig.text(0.01, 0.005, f"Modell: ETI-Schneeschmelze je 10-m-Zelle ({DGM}). Temperatur: {TQ}.\nStrahlung und Niederschlag: {SQ}. "

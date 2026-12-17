@@ -160,3 +160,50 @@ Winter mehr Schmelzwasser zurück. April–Mai 15 880 → 26 190 bzw. 14 400 →
 Einschränkungen: ETI-Schwelle 1 °C Lufttemperatur verpasst Schmelze an der sonnigen Wand bei Frost; an 53° steiler Wand
 bleibt weniger Schnee liegen als gerechnet (kein Abrutschen im Modell); laut Pegeltest beginnt die Frühjahrsschmelze
 zu früh. Parameter nicht kalibriert, kein Routing, keine Versickerung. `out/uid_182/*_profil.*` ohne `inca` ist der alte Lauf.
+
+## UID 916 Piösmesfälle, Pitztal (Stand 2026-12-17)
+
+Anlass: Carlos war am 19.11.2026 dort (Tag mit Franz am Flotter Dreier) und fand kaum Eis, "weil auch das Wasser
+aus Schneeschmelze gefehlt hat, kaum Schnee da". Das IcePulse-Modell zeigte an dem Tag 1,5 cm.
+
+**Lage.** Laut Climbers Paradise zwei Eissäulen oberhalb der Arzler Alm am Fuß der Rofelewand. Die Fallkoordinate
+(2217 m) liegt direkt am Bach, der Snap trifft ihn 57 m weiter nördlich auf 2192 m. Das ist ein echter Bach:
+**Einzugsgebiet 1,85 km², 2192–3346 m (Mittel 2688 m)**, bis zur Rofelewand. Westlich (300–440 m) gibt es zwei steile
+NO-Rinnen mit nur 0,15 und 0,31 km²; falls die Säulen dort hängen, ist das Wasser grob flächenanteilig kleiner (8 bzw. 17 %).
+
+```
+python analysis/schmelzwasser/01_einzugsgebiet.py --uid 916 --dem "<IcePulse>/data/DEM/BEV_1m/mosaik/*.tif"
+python analysis/schmelzwasser/00_daten_holen.py --uid 916 --station 210
+python analysis/schmelzwasser/00c_inca_holen.py --uid 916
+# lwd_SLSE1_LT.csv: Stundenmittel aus data/_cache_weather/station_LWD_SLSE1_20261001.rds (MEZ), erst ab 1.10.2026
+python analysis/schmelzwasser/02_schmelzwasser.py --uid 916 --station 210 --inca --temp inca --tag _inca
+python analysis/schmelzwasser/02_schmelzwasser.py --uid 916 --station 210 --inca --profil lwd_SLSE1_LT.csv:2410 --tag _inca_profil
+python analysis/schmelzwasser/04_eisaufbau.py --uid 916 --start 2026-10-15 --ende 2026-11-19 --profil lwd_SLSE1_LT.csv:2410 --z-station 1454 --tag _inca_profil --flaechen 200,500,1000
+python analysis/schmelzwasser/05_saisonbild.py --uid 916 --tag _inca_profil --start 2026-10-01 --ende 2026-12-16
+```
+
+Temperatur im Profillauf: St. Leonhard 1454 m (GeoSphere 210) und Seirlöcher Kogel 2410 m (LWD SLSE1, 1,1 km entfernt),
+also echte Stationen. SLSE1 gibt es erst ab 1.10.2026: **Für 2025/26 gilt nur der INCA-Lauf** (der Profillauf rechnet
+dort mit −6,5 K/km von St. Leonhard und ist zu kalt).
+
+| Zeitraum | INCA-Temp.: Wasser m³ / Ø L/s / Schneefall mm / Schnee am Ende mm | Stationsprofil |
+|---|---|---|
+| 1.–19.11.2025 | 75 060 / 46 / 32 / 15 | – |
+| 1.–19.11.2026 | 13 610 / 8 / 36 / 49 | 30 630 / 19 / 32 / 28 |
+| 20.11.–16.12.2026 | 100 / 0,04 / 103 / 152 | 16 570 / 7 / 103 / 122 |
+
+**Vergleich mit dem Bericht vom 19.11.2026**
+- Wenig Schnee: stimmt. Im Einzugsgebiet lagen am 19.11. nur 28–49 mm Wasserwert (SNOWGRID 38 mm), also grob 20–40 cm
+  Schnee, und vor dem 9.11. fast nichts. Der Schnee kam erst danach (26.11.: +26 mm, 9.–14.12.: +60 mm).
+- Wasser war im November trotzdem da, aber nur an warmen Tagen (5.–6., 10.–12., 15. und 17.11., bis 87 L/s Tagesmittel).
+  An den Frosttagen (13., 18., 19.11.) kam praktisch nichts. Kälte und Wasser kamen nie zusammen.
+- An der Wand (2192 m, Profil) gab es vom 15.10. bis 19.11. nur 684 Kältegradstunden gegen 2 161 Wärmegradstunden.
+  Selbst mit unbegrenzt Wasser bleibt die Eisbilanz bei 0 cm; mit dem Wasserangebot gefriert < 0,1 %.
+  **Der Mangel war vor allem Kälte, und an den kalten Tagen zusätzlich Wasser.** Das passt zum IcePulse-Wert (≈ 0–1,5 cm).
+- Im Vergleich zum Vorjahr (INCA) kam vom 1.–19.11.2026 nur etwa ein Fünftel des Wassers (13 600 gegen 75 100 m³).
+- Danach (20.11.–1.12.) war es kalt, aber laut Rechnung kam kein Schmelzwasser; erst 2.–6.12. wieder Pulse (20–60 L/s).
+  Das IcePulse-Modell (Wasser immer da) steigt in dieser Zeit auf 24 cm. Ob das stimmt, hängt am Grundwasser- bzw.
+  Basisabfluss des Bachs, den diese Rechnung nicht kennt (kein Routing, keine Speicherung, keine Quelle).
+
+Einschränkungen wie oben (ETI-Parameter nicht kalibriert, kein Routing, keine Versickerung). Bei 1,85 km² ist der
+Basisabfluss wahrscheinlich nicht null, also ist "kein Wasser" in Frostphasen eine Untergrenze.

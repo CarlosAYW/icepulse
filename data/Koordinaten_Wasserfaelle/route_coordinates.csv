@@ -411,7 +411,7 @@ uid;name;latitude;longitude;elevation_dgm5m;aspect_deg;aspect_cardinal;difficult
 473;Gran Paradiso - Nordwestwand;45.52120000;7.26441000;3649.04541015625;321;NW;55° / WI3;https://www.bergsteigen.com/touren/eisklettern/gran-paradiso-nordwestwand/;bergsteigen.com;
 474;Grandes Jorasses - direktes Leichentuch;45.87290000;6.98651000;3356.791748046875;3;N;90°;https://www.bergsteigen.com/touren/eisklettern/grandes-jorasses-direktes-leichentuch/;bergsteigen.com;
 475;Grießbachfall;47.20630000;12.73140000;1455.614;27;NE;WI5;https://www.bergsteigen.com/touren/eisklettern/griessbachfall/;bergsteigen.com;366
-477;Großer Knallstein - Urquell (N-Wand);47.32029920;13.97577210;2597.4443359375;316;NW;50° / WI4+ / WI4- / 2;https://www.bergsteigen.com/touren/eisklettern/grosser-knallstein-urquell-n-wand/;bergsteigen.com;
+477;Großer Knallstein - Urquell (N-Wand);47.32526000;13.98508000;1951.047;29;NE;50° / WI4+ / WI4- / 2;https://www.bergsteigen.com/touren/eisklettern/grosser-knallstein-urquell-n-wand/;bergsteigen.com;
 478;Grosser und Kleiner Prissianer Eisfall;46.50594200;11.19084000;;15;N;WI5+;https://www.bergsteigen.com/touren/eisklettern/grosser-und-kleiner-prissianer-eisfall/;bergsteigen.com;
 479;Großlaabfall - Mallnitzer Tauerntal;46.99440400;13.11118400;1785.7388916015625;312;NW;WI5+;https://www.bergsteigen.com/touren/eisklettern/grosslaabfall-mallnitzer-tauerntal/;bergsteigen.com;
 480;Grotte Gampenpass;46.53140000;11.13820000;;15;N;M12;https://www.bergsteigen.com/touren/eisklettern/grotte-gampenpass/;bergsteigen.com;
@@ -761,3 +761,93 @@ uid;name;latitude;longitude;elevation_dgm5m;aspect_deg;aspect_cardinal;difficult
 867;Himmelspforte - Am Himmel;47.98180000;15.54136900;689.0139;302;NW;WI3 / WI6-;https://www.bergsteigen.com/touren/eisklettern/himmelspforte-am-himmel/;bergsteigen.com;
 868;Mirafall - Am Himmel;47.98037100;15.53989600;653.5687;314;NW;WI5 / WI6-;https://www.bergsteigen.com/touren/eisklettern/mirafall-am-himmel/;bergsteigen.com;
 869;Bahnarena - Hieflau Gesäuse;47.59784200;14.72696200;542.9241;317;NW;WI5- / WI7-;https://www.bergsteigen.com/touren/eisklettern/bahnarena-hieflau-gesaeuse/;bergsteigen.com;
+870;Angst vor Lust - Kaunertal;46.99031;10.74546;1634.313;279;W;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/angst-vor-lust-kaunertal;climbers-paradise.com;
+871;Blässefall;47.45824;10.48902;1188.501;74;E;WI2-WI3;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/blaessefall;climbers-paradise.com;
+872;Mauchelebodenfall - Boden;47.10044;10.81344;1381.557;120;SE;WI4-WI5;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/boden-mauchelebodenfall;climbers-paradise.com;
+873;Bodenbach Fall - Kaunertal;47.05101;10.75649;1304;235;SW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/bodenbach-fall-kaunertal;climbers-paradise.com;
+874;Eggenstallfall - Eggenstall;47.07419;10.8462;1476.467;204;SW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/eggenstall-eggenstallfall;climbers-paradise.com;
+875;Pfitschenfall - Eggenstall;47.06811;10.84101;1392.263;90;E;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/eggenstall-pfitschenfall;climbers-paradise.com;
+876;Eisfall Alfredo Gföll;47.09827;10.4849;977.67;315;NW;WI3-WI4;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/eisfall-alfredo-gfoell;climbers-paradise.com;
+877;Eisfall Benzinbrüder Holdernach;47.06851;10.40929;1165.574;355;N;WI3-WI4;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/eisfall-benzinbrueder-holdernach;climbers-paradise.com;
+878;Eisfall Bergliswand;47.04654;10.48302;2043.776;1;N;WI3-WI5;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/eisfall-bergliswand;climbers-paradise.com;
+879;Eisfall Fernando Gföll;47.09906;10.48641;975.924;254;W;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/eisfall-fernando-gfoell;climbers-paradise.com;
+880;Eisfall Ladylike Holdernach;47.06964;10.41416;1130.641;334;NW;WI1-WI4;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/eisfall-ladylike-holdernach;climbers-paradise.com;
+881;Eissäule Unterhäuser - Kaunertal;47.03745;10.7552;1355.674;280;W;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/eissaeule-unterhaeuser-kaunertal;climbers-paradise.com;
+882;Goldzahn - Kaunertal;46.99509;10.75126;2070.346;318;NW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/goldzahn-kaunertal;climbers-paradise.com;
+883;Grasler - Graslehn;47.13505;10.75256;991.602;53;NE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/graslehn-grasler;climbers-paradise.com;
+884;Softy - Graslehn;47.13441;10.75403;994.766;13;N;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/graslehn-softy;climbers-paradise.com;
+885;Wasserleitungsfall - Graslehn;47.13368;10.75625;998.75;195;S;WI4-WI5;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/graslehn-wasserleitungsfall;climbers-paradise.com;
+886;Grottendach - Kaunertal;47.05479;10.75717;1330.25;273;W;WI5-WI6;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/grottendach-kaunertal;climbers-paradise.com;
+887;Gsallbachfall - Kaunertal;47.04497;10.75888;1515.902;265;W;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/gsallbachfall-kaunertal;climbers-paradise.com;
+888;Hengst - Pfunds;46.95046;10.50188;1137.856;30;NE;WI4-WI5;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/hengst-pfunds;climbers-paradise.com;
+889;Alzenlehnerfall - Inner Ötztal;46.94509;11.03228;1686.169;220;SW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/inner-oetztal-alzenlehnerfall;climbers-paradise.com;
+890;Bockgartenfall - Inner Ötztal;46.94034;11.02769;1452.03;340;N;WI4-WI6;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/inner-oetztal-bockgartenfall;climbers-paradise.com;
+891;Dorfbach Jerzens - Jerzens;47.14987;10.74202;1027.218;273;W;WI1-WI3;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/jerzens-dorfbach-jerzens;climbers-paradise.com;
+892;Kajetanfall - Pfunds;46.94873;10.51065;1026.157;323;NW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/kajetanfall;climbers-paradise.com;
+893;Kappl Sinsner Eissäule;47.0487;10.36041;1464.479;300;NW;WI5;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/kappl-sinsner-eissaeule;climbers-paradise.com;
+894;Forelle Blau - Köfels;47.00117;10.86569;1567.858;357;N;WI3-WI4;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/koefels-forelle-blau;climbers-paradise.com;
+895;Kombi-Trak - Kaunertal;46.99678;10.74554;1579.803;278;W;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/kombi-trak-kaunertal;climbers-paradise.com;
+896;Bachfalle - Längenfeld;47.04177;10.98516;1389.842;203;SW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-bachfalle;climbers-paradise.com;
+897;Bachfallenzapfen - Längenfeld;47.09262;10.956;1156.776;231;SW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-bachfallenzapfen;climbers-paradise.com;
+898;Burgsteiner - Längenfeld;47.061;10.96668;1183.587;286;W;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-burgsteiner;climbers-paradise.com;
+899;Das gelbe vom Ei - Längenfeld;47.10536;10.953;1145.152;298;NW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-das-gelbe-vom-ei;climbers-paradise.com;
+900;Eisenlehnfall - Längenfeld;47.09285;10.93358;1463.415;149;SE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-eisenlehnfall;climbers-paradise.com;
+901;Eispanzer - Längenfeld;47.07819;10.94894;1163.504;46;NE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-eispanzer;climbers-paradise.com;
+902;Esso - Längenfeld;47.06879;10.97085;1186.688;300;NW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-esso;climbers-paradise.com;
+903;Griesslehnfall - Längenfeld;47.06177;10.95671;1250.143;163;S;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-griesslehnfall;climbers-paradise.com;
+904;Hochdurenrinnele - Längenfeld;47.07326;10.97559;1196.734;319;NW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-hochdurenrinnele;climbers-paradise.com;
+905;Koner - Längenfeld;47.09436;10.96015;1194.325;163;S;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-koner;climbers-paradise.com;
+906;Mürbihl - Längenfeld;47.07448;10.95298;1178.066;26;NE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-muerbihl;climbers-paradise.com;
+907;Maierhofer Bach - Kaunertal;47.0217;10.73615;1416.87;143;SE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/maierhofer-bach-kaunertal;climbers-paradise.com;
+908;Minizwirn - Kaunertal;47.01861;10.73507;1468.791;95;E;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/minizwirn-kaunertal;climbers-paradise.com;
+909;Rote Mure - Mittelberg;46.94901;10.89252;2026.811;302;NW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/mittelberg-rote-mure;climbers-paradise.com;
+910;Moos Eisfall Holdernach;47.06861;10.40704;1129.661;341;N;WI3;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/moos-eisfall-holdernach;climbers-paradise.com;
+911;Mühlbachfall - Kaunertal;47.03276;10.75119;1308.849;270;W;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/muehlbachfall-kaunertal;climbers-paradise.com;
+912;Medusa - Neurur;47.02051;10.86113;1631.275;98;E;WI4-WI6;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/neurur-medusa;climbers-paradise.com;
+913;Pfaffenfälle - Neurur;47.0171;10.86007;1662.005;53;NE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/neurur-pfaffenfaelle;climbers-paradise.com;
+914;Pflanzgarten - Pfunds;46.95503;10.52453;1116.721;355;N;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/pflanzgarten-pfunds;climbers-paradise.com;
+915;Fallebachfall - Piösmes;47.05262;10.84932;1552.079;176;S;WI3-WI5;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/pioesmes-fallebachfall;climbers-paradise.com;
+916;Piösmesfälle - Piösmes;47.03988;10.84199;2217.65;24;NE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/pioesmes-pioesmesfaelle;climbers-paradise.com;
+917;Bachtrattle - Plangeroß;46.9875;10.8773;1906.64;295;NW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/plangeross-bachtrattle;climbers-paradise.com;
+918;Hexenbesen (Shark) - Plangeroß;46.98258;10.88133;2239.676;254;W;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/plangeross-hexenbesen-auch-shark-genannt;climbers-paradise.com;
+919;Rübezahl (Das Problem);46.92496;10.4927;1323.113;2;N;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/ruebezahl-das-problem;climbers-paradise.com;
+920;Sagmühlfall - Kaunertal;47.07524;10.68199;927.824;309;NW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/sagmuehlfall-kaunertal;climbers-paradise.com;
+921;Sautrog Eisfall;47.19279;11.1641;1331.324;290;W;WI2-WI3;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/sautrog-eisfall;climbers-paradise.com;
+922;Lonesomeboy - Scheibrand;47.09838;10.82912;1456.557;229;SW;WI1-WI4;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/scheibrand-lonesomeboy;climbers-paradise.com;
+923;Mauerköpflfall - Scheibrand;47.09251;10.83132;1623.848;196;S;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/scheibrand-mauerkoepflfall;climbers-paradise.com;
+924;Mixedroute Mauerköpflfall - Scheibrand;47.09698;10.82928;1451.212;216;SW;WI5-WI7;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/scheibrand-mixedroute-mauerkoepflfall;climbers-paradise.com;
+925;Stallkogelfall - Scheibrand;47.08753;10.82237;1487.376;4;N;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/scheibrand-stallkogelfall;climbers-paradise.com;
+926;Stuibenfall - Schön;47.13432;10.7678;1266.21;235;SW;WI2-WI5;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/schoen-stuibenfall;climbers-paradise.com;
+927;Glasur l'amour - See;47.08114;10.46828;1184.41;331;NW;WI5-WI6;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/see-eisfall-glasur-iamour;climbers-paradise.com;
+928;Wildmoosfall - Sölden;46.95457;11.01267;1405.909;312;NW;WI2-WI6;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/soelden-wildmoosfall;climbers-paradise.com;
+929;Garstiges Liesele - St. Leonhard;47.06872;10.84722;1408.797;32;NE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/st-leonhard-garstiges-liesele;climbers-paradise.com;
+930;Klockelefall - Stillebach;47.04515;10.867;1573.78;230;SW;WI3-WI4;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/stillebach-klockelefall;climbers-paradise.com;
+931;Mattl - Trenkwald;47.01057;10.86911;1584.673;308;NW;WI2-WI5;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/trenkwald-mattl;climbers-paradise.com;
+932;Murlehnfall - Trenkwald;47.00856;10.87062;1622.255;329;NW;WI3-WI5;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/trenkwald-murlehnfall;climbers-paradise.com;
+933;Dr. Jekyll - Tumpen;47.15902;10.90818;986.9965;152;SE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/tumpen-dr-jekyll;climbers-paradise.com;
+934;Grubenbachfall - Tumpen;47.17808;10.9029;941.15;180;S;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/tumpen-grubenbachfall;climbers-paradise.com;
+935;Kriseila - Tumpen;47.16947;10.91793;989.7988;155;SE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/tumpen-kriseila;climbers-paradise.com;
+936;Meister Proper - Tumpen;47.16886;10.90358;1000.912;50;NE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/tumpen-meister-proper;climbers-paradise.com;
+937;Mr. Hyde - Tumpen;47.1541;10.90648;1013.143;109;E;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/tumpen-mr-hyde;climbers-paradise.com;
+938;Mühlbachfall - Tumpen;47.17516;10.90163;1109.986;137;SE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/tumpen-muehlbachfall;climbers-paradise.com;
+939;Spiel mit dem Feuer - Weixmannstall;47.03743;10.87315;1753.473;306;NW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/weixmannstall-spiel-mit-dem-feuer;climbers-paradise.com;
+940;Wiesafleck 1 - Pfunds;46.98857;10.57791;1072.363;243;SW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/wiesafleck-1-pfunds;climbers-paradise.com;
+941;Wiesafleck 2 - Pfunds;46.98565;10.57416;1105.121;342;N;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/wiesafleck-2-pfunds;climbers-paradise.com;
+942;Wiesafleck 3 - Pfunds;46.98349;10.57137;1078.826;291;W;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/wiesafleck-3-pfunds;climbers-paradise.com;
+943;Wiesafleck 4 - Pfunds;46.97852;10.56431;1019.277;327;NW;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/wiesafleck-4-pfunds;climbers-paradise.com;
+944;Obere Wiese - Wiese;47.11313;10.79194;1264.461;56;NE;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/wiese-obere-wiese;climbers-paradise.com;
+945;Wolfskehr - Kaunertal;47.00133;10.74506;1463.237;267;W;WI4-WI5;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/wolfskehr-kaunertal;climbers-paradise.com;
+946;Zollwachgully - Pfunds;46.94706;10.51287;1117.268;349;N;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/zollwachgully;climbers-paradise.com;
+947;Zwirn - Kaunertal;47.01531;10.73514;1563.203;81;E;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/zwirn-kaunertal;climbers-paradise.com;
+948;Galeriefälle - Zwischen Weixmannstall und Neurur;47.03021;10.87119;1618.755;175;S;WI3-WI5;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/zwischen-weixmannstall-und-neurur-galeriefaelle;climbers-paradise.com;
+949;Eisfall Josè Gföll;47.09771;10.48443;;;;WI1-WI3;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/eisfall-jose-gfoell;climbers-paradise.com;876
+950;Eisgarten - Kaunertal;47.05575;10.75715;;;;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/eisgarten-kaunertal;climbers-paradise.com;886
+951;Eiszwillinge - Kaunertal;46.99118;10.74568;;;;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/eiszwillinge-kaunertal;climbers-paradise.com;870
+952;Gullygalerie;46.92553;10.49179;;;;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/gullygalerie;climbers-paradise.com;919
+953;Krampus - Kaunertal;47.05512;10.75709;;;;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/krampus-kaunertal;climbers-paradise.com;886
+954;Honigschlecker - Längenfeld;47.07815;10.94899;;;;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-honigschlecker;climbers-paradise.com;901
+955;Solrinne - Längenfeld;47.07325;10.97563;;;;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/laengenfeld-solrinne;climbers-paradise.com;904
+956;Nadelöhr - Kaunertal;47.0161;10.73506;;;;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/nadeloehr-kaunertal;climbers-paradise.com;947
+957;Silberkönig - Schön;47.13392;10.75628;;;;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/schoen-silberkoenig;climbers-paradise.com;885
+958;Verschneidung - Kaunertal;46.96783;10.74385;;;;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/verschneidung-kaunertal;climbers-paradise.com;118
+959;Zehn Sterne Fall - Kaunertal;46.96893;10.74343;;;;;https://www.climbers-paradise.com/kletterdisziplinen/eisklettern/zehn-sterne-fall-kaunertal;climbers-paradise.com;118
