@@ -236,3 +236,9 @@ Carlos' Punkte: Säule 1 unten 47.04067, 10.83744 (2197 m), oben 47.04050, 10.83
 - Wasser 1.–19.11.2026 (Profil): 205 bzw. 4 120 m³; 20.11.–16.12.: 94 bzw. 855 m³, nur 2.–6.12.
 - Eis (100 m²) am 19.11. bei beiden 0 cm, am 16.12. etwa 3 cm (`fig_eisdicke_2026-10-01_oben.png`). Begrenzt hat an den
   Wassertagen die Kälte, an den kalten Tagen das Wasser. Bild: `fig_einzugsgebiete_saeulen.png`.
+
+Korrektur Carlos (15:28): Säule 1 oben 47.04046, 10.83752 (2232 m). Säule 1 liegt genau an einer Verzweigung der Fließwege.
+Im 3-m-Raster (`--res 3 --half 1500`, nur Fläche, im Scratch gerechnet): alter oberer Punkt 11 ha bis 3030 m, neuer Punkt 0,1 ha
+(Snap 8 m) oder 5 ha bis 2660 m (Snap 15 m); Säule 2 robust 24 ha bis 3320 m (`fig_einzugsgebiete_3m.png`).
+Für die Eisdicke ist das fast egal: Mit 10 ha und mit 0,9 ha kommen am 16.12. jeweils etwa 3 cm heraus, weil an den Tagen mit
+Wasser die Kälte begrenzt.

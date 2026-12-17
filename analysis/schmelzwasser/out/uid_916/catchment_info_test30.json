@@ -1,0 +1,29 @@
+{
+  "uid": 916,
+  "name": "Piösmesfälle - Piösmes",
+  "lat": 47.04046,
+  "lon": 10.83752,
+  "crs": "EPSG:3035",
+  "outlet": "punkt",
+  "wand_radius_m": 0.0,
+  "wand_min_slope_deg": null,
+  "n_outlet_cells": 1,
+  "pour_x": 4384728.1056150645,
+  "pour_y": 2658901.808654467,
+  "pour_lat": 47.04040723075953,
+  "pour_lon": 10.837856830245011,
+  "pour_z": 2219.6455078125,
+  "snap_shift_m": 26.279816592153548,
+  "centroid_lat": 47.03656486535227,
+  "centroid_lon": 10.833222412653111,
+  "area_km2": 0.0997,
+  "z_min": 2219.6455078125,
+  "z_mean": 2526.5424388399574,
+  "z_max": 2771.764892578125,
+  "touches_window_edge_or_gap": false,
+  "res_m": 10.0,
+  "dem": [
+    "DTM1m_N2650000E4380000.tif",
+    "DTM1m_N2660000E4380000.tif"
+  ]
+}
