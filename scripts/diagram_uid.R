@@ -64,13 +64,6 @@ source("scripts/weather_cache.R")
 
 PATH_OUT      <- sprintf("data/ModelRuns/model_uid%s.csv", UID_TEST)
 
-# Routes that always use the measured station profile between valley and ridge,
-# not only during an inversion. UID 855 (Seigesbachfall, 1027 m) lies 449 m above
-# its station Innsbruck airport: the constant lapse rate made it too cold
-# (since 14 Dec 2026: -0.8 K against Neustift/Milders at 1007 m, with the profile
-# 0.0 K) and left too much ice after the warm spell.
-PROFILE_ALWAYS_UIDS <- c(855L)
-
 DEFAULT_SOLAR_TILT_DEG <- 65
 MIN_SOLAR_TILT_DEG <- 45
 MAX_SOLAR_TILT_DEG <- 85
@@ -989,11 +982,15 @@ wx <- wx %>%
   mutate(
     dz_raw = dz_m,
     
-    # Apply the physical profile only when inversion is active and station elevation is known.
-    use_prof = inv_active & is.finite(z_aws) & is.finite(dz_m) &
-      is.finite(grad01_K_per_m),
-    use_prof = use_prof | (UID_TEST %in% PROFILE_ALWAYS_UIDS & is.finite(z_aws) &
-      is.finite(dz_m) & is.finite(grad01_K_per_m)),
+    # Always use the measured station profile (valley / slope / ridge) between
+    # station and icefall, not only during an inversion, whenever the route has
+    # one. A constant 0.65 K/100 m made routes above a valley station too cold
+    # and routes below a mountain station too warm: in winter the real lapse
+    # rate is usually smaller. Neighbouring icefalls on different stations then
+    # differed by ~2 K (Grawa 33 cm against 0 cm 300 m away, Dec 2026). Season
+    # 2025/26 against the reports: 30 instead of 29 of 80 classes exact.
+    # Outside the profile's height range the normal lapse rate still applies.
+    use_prof = is.finite(z_aws) & is.finite(dz_m) & is.finite(grad01_K_per_m),
     
     # Target elevation from station elevation + dz (also works if ice_alt_m is missing).
     z_target_m = z_aws + dz_m,
@@ -1031,8 +1028,8 @@ wx <- wx %>%
     ),
     
     # Temperature at icefall elevation:
-    # - Default: constant lapse
-    # - If inv_active: physical profile (also for dz > 0 and dz < 0)
+    # - Without a station profile: constant lapse
+    # - With a station profile: measured gradients (also for dz > 0 and dz < 0)
     TLz_raw = TL - coef$lapse_K_per_m * dz_raw,
     TLz_base = if_else(use_prof, TL + dT_prof, TLz_raw),
     FF_eff = pmin(coef$wind_cap_ms, pmax(0, FF)),

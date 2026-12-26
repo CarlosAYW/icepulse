@@ -231,5 +231,15 @@ files <- setNames(sprintf("profile_%04d.rds", seq_along(ukeys)), ukeys)
 for (k in ukeys) saveRDS(data[[k]], file.path(tmp_dir, files[[k]]))
 saveRDS(list(map = keys, files = files), file.path(tmp_dir, "index.rds"))
 unlink(out_dir, recursive = TRUE)
-if (!file.rename(tmp_dir, out_dir)) stop("Could not write inversion cache: ", out_dir)
+if (!file.rename(tmp_dir, out_dir)) {
+  # OneDrive can keep the (now empty) old folder locked, so the rename fails
+  # and every route silently runs without inversion. Copy into it instead.
+  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+  src <- list.files(tmp_dir, full.names = TRUE)
+  ok <- all(file.copy(src, out_dir, overwrite = TRUE))
+  if (!ok || !file.exists(file.path(out_dir, "index.rds"))) {
+    stop("Could not write inversion cache: ", out_dir)
+  }
+  unlink(tmp_dir, recursive = TRUE)
+}
 message("Inversion cache written: ", out_dir, " (", length(ukeys), " profiles)")
