@@ -64,6 +64,13 @@ source("scripts/weather_cache.R")
 
 PATH_OUT      <- sprintf("data/ModelRuns/model_uid%s.csv", UID_TEST)
 
+# Routes that always use the measured station profile between valley and ridge,
+# not only during an inversion. UID 855 (Seigesbachfall, 1027 m) lies 449 m above
+# its station Innsbruck airport: the constant lapse rate made it too cold
+# (since 14 Dec 2026: -0.8 K against Neustift/Milders at 1007 m, with the profile
+# 0.0 K) and left too much ice after the warm spell.
+PROFILE_ALWAYS_UIDS <- c(855L)
+
 DEFAULT_SOLAR_TILT_DEG <- 65
 MIN_SOLAR_TILT_DEG <- 45
 MAX_SOLAR_TILT_DEG <- 85
@@ -985,6 +992,8 @@ wx <- wx %>%
     # Apply the physical profile only when inversion is active and station elevation is known.
     use_prof = inv_active & is.finite(z_aws) & is.finite(dz_m) &
       is.finite(grad01_K_per_m),
+    use_prof = use_prof | (UID_TEST %in% PROFILE_ALWAYS_UIDS & is.finite(z_aws) &
+      is.finite(dz_m) & is.finite(grad01_K_per_m)),
     
     # Target elevation from station elevation + dz (also works if ice_alt_m is missing).
     z_target_m = z_aws + dz_m,
